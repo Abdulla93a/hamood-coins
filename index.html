@@ -545,7 +545,8 @@ function startPresence(){
 }
 function presenceBar(){
   if(!db)return'';const P=S.presence||{},me_=myRole();
-  return `<div class="pres">${PEOPLE.filter(p=>p[0]!==me_).map(([k,e,n])=>{const x=P[k];const on=x&&x.on;
+  const NAMES=me_==='hamood'?{baba:'بابا',mama:'ماما'}:{baba:'أبو حمود',mama:'أم حمود',hamood:'حمود'};
+  return `<div class="pres">${PEOPLE.filter(p=>p[0]!==me_).map(([k,e,n0])=>{const n=NAMES[k]||n0;const x=P[k];const on=x&&x.on;
     return `<span class="pchip ${on?'on':''}"><i></i>${e} ${n} <small>${on?'متصل الآن':x&&x.t?'آخر ظهور '+ago(x.t):'لم يدخل بعد'}</small></span>`}).join('')}</div>`;
 }
 const trial=()=>!!db&&isParent()&&!isKid(); // بابا وماما: تجربة فقط، لا يُحفظ شيء
