@@ -763,29 +763,31 @@ function vLog(){
 function badgeList(){
   const E=S.earned||0,L=Object.keys(CURRICULUM),LD=S.lessonDone||{};
   const ok=id=>LD[id]&&LD[id].status==='done';
-  const stars=L.reduce((a,id)=>a+starsOf(id),0),full=L.some(id=>{const l=S.lessons[id];return l&&l.levels&&starsOf(id)===l.levels.length*3});
-  const earns=list(S.log).filter(l=>l.kind==='earn').length,ords=list(S.orders),deliv=ords.filter(o=>o.status==='delivered').length;
-  const favs=Object.keys(S.favs||{}).length,msgs=list(S.msgs).length,recs=list(S.recordings).length;
+  const stars=L.reduce((a,id)=>a+starsOf(id),0),maxStars=L.reduce((a,id)=>a+CURRICULUM[id].levels.length*3,0);
+  const perfectLv=L.reduce((a,id)=>a+Object.values(prog(id)).filter(v=>v===3).length,0);
+  const perfectLessons=L.filter(id=>starsOf(id)===CURRICULUM[id].levels.length*3).length;
+  const earnLogs=list(S.log).filter(l=>l.kind==='earn'),earns=earnLogs.length;
+  const dk=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+  const days=[...new Set(earnLogs.map(l=>dk(l.t)))].sort((x,y)=>x-y);
+  let best=0,run=0;days.forEach((d,i)=>{run=i&&d===days[i-1]+1?run+1:1;best=Math.max(best,run)});
+  const deliv=list(S.orders).filter(o=>o.status==='delivered').length,msgs=list(S.msgs).length,recs=list(S.recordings).length;
   return [
-   ['🪙','أول عملة','اجمع أول عملة',Math.min(E,1),1],
-   ['💯','جامع المئة','اجمع ١٠٠ عملة',E,100],
    ['💰','صاحب الألف','اجمع ١٠٠٠ عملة',E,1000],
    ['🏦','خزنة الذهب','اجمع ٥٠٠٠ عملة',E,5000],
-   ['📚','أول درس','أنهِ أول درس',L.filter(ok).length,1],
-   ['🎓','المتفوّق','أنهِ كل الدروس',L.filter(ok).length,L.length],
-   ['⭐','أول نجمة','احصل على أول نجمة',Math.min(stars,1),1],
-   ['🌟','جامع النجوم','اجمع ٣٠ نجمة',stars,30],
-   ['🏅','العلامة الكاملة','٣ نجوم في كل مهمات درس',full?1:0,1],
-   ['🔤','بطل حرف العين','أنهِ درس حرف العين',ok('c_ain')?1:0,1],
-   ['➖','بطل الطرح','أنهِ درس الطرح',ok('c_sub')?1:0,1],
-   ['🐠','مستكشف البحار','أنهِ درس الحياة البحرية',ok('c_sea')?1:0,1],
-   ['🎙️','القارئ الصغير','سجّل قراءتك',Math.min(recs,1),1],
-   ['🎯','النشيط','احصل على ١٠ مكافآت',earns,10],
-   ['🚀','لا يتوقّف','احصل على ٥٠ مكافأة',earns,50],
-   ['🎁','أول هدية','استلم أول هدية',Math.min(deliv,1),1],
-   ['🛍️','المتسوّق','اطلب ٥ هدايا',ords.length,5],
-   ['❤️','يعرف ما يريد','ضع ٣ هدايا في المفضّلة',favs,3],
-   ['💌','المحبوب','وصلتك ٥ رسائل',msgs,5],
+   ['💎','الثريّ الصغير','اجمع ١٠٠٠٠ عملة',E,10000],
+   ['🎓','المتفوّق','أنهِ كل دروس المنهج',L.filter(ok).length,L.length],
+   ['🌟','جامع النجوم','اجمع ٤٠ نجمة',stars,40],
+   ['🏆','النجوم الكاملة','كل النجوم في كل الدروس',stars,maxStars],
+   ['🧠','بلا أخطاء','٣ نجوم في ١٠ مهمات',perfectLv,10],
+   ['🏅','العلامة الكاملة','٣ نجوم في كل مهمات درسين',perfectLessons,2],
+   ['🔥','المواظب','اجمع عملات ٧ أيام متتالية',best,7],
+   ['☄️','لا يتعب','اجمع عملات ١٤ يومًا متتالية',best,14],
+   ['📅','شهر النشاط','اجمع عملات في ٢٥ يومًا',days.length,25],
+   ['🎯','بطل المهام','احصل على ٥٠ مكافأة',earns,50],
+   ['🚀','لا يتوقّف','احصل على ١٥٠ مكافأة',earns,150],
+   ['🎙️','القارئ الماهر','سجّل قراءتك ٥ مرات',recs,5],
+   ['🎁','صاحب الهدايا','استلم ١٠ هدايا',deliv,10],
+   ['💌','المحبوب','وصلتك ٢٠ رسالة',msgs,20],
   ];
 }
 function vBadges(){
