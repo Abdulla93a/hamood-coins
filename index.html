@@ -449,7 +449,6 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
   <button data-t="learn"><span>📚</span>تعلّم</button>
   <button data-t="tasks"><span>🎯</span>المهام</button>
   <button data-t="shop"><span>🛒</span>المتجر</button>
-  <button data-t="badges"><span>🏅</span>أوسمتي</button>
   <button data-t="log"><span>📜</span>السجل</button>
   <button data-t="parent"><span>🔒</span>الوالدان</button>
 </div></nav>
@@ -657,8 +656,8 @@ function header(){
 }
 function coinBox(){
   const L=level();
-  return `<div class="coinbox"><div class="lbl">رصيدك</div><div class="num" id="coinnum"><span class="c">🪙</span>${S.points||0}</div>
-  <div class="lvl" onclick="go('badges')" style="cursor:pointer">${L.e} المستوى ${ar(L.n)}: <b>${L.name}</b> · تبقّى ${L.left} عملة${L.next?' ليصبح '+L.next[1]:''}</div><div class="bar"><i style="width:${L.p}%"></i></div></div>`;
+  return `<div class="coinbox" onclick="go('badges')" style="cursor:pointer"><div class="lbl">رصيدك <small style="opacity:.85">· اضغط لترى أوسمتك 🏅</small></div><div class="num" id="coinnum"><span class="c">🪙</span>${S.points||0}</div>
+  <div class="lvl">${L.e} المستوى ${ar(L.n)}: <b>${L.name}</b> · تبقّى ${L.left} عملة${L.next?' ليصبح '+L.next[1]:''}</div><div class="bar"><i style="width:${L.p}%"></i></div></div>`;
 }
 
 /* ----- الرئيسية ----- */
@@ -792,7 +791,7 @@ function badgeList(){
 }
 function vBadges(){
   const L=level(),bs=badgeList(),got=bs.filter(b=>b[3]>=b[4]).length;
-  return header()+`<div class="sec card rankcard"><div class="rk">${L.e}</div><div style="flex:1"><small>المستوى ${ar(L.n)}</small><b>${L.name}</b>
+  return header()+`<button class="btn g" style="margin-top:10px" onclick="go('home')">→ الرئيسية</button><div class="sec card rankcard"><div class="rk">${L.e}</div><div style="flex:1"><small>المستوى ${ar(L.n)}</small><b>${L.name}</b>
    <div class="bar dark"><i style="width:${L.next?L.p:100}%"></i></div><small>${L.next?`تبقّى ${L.left} عملة لتصبح ${L.next[0]} ${L.next[1]}`:'وصلتَ إلى أعلى مستوى! 🏆'}</small></div></div>
   <div class="sec"><h2>🏅 أوسمتي <small style="color:var(--muted);font-size:15px">(${frac(got,bs.length)})</small></h2><div class="badges">${bs.map(([e,n,d,v,t])=>{const on=v>=t;
     return `<div class="bdg ${on?'on':''}"><div class="be">${on?e:'🔒'}</div><b>${n}</b><small>${d}</small>${on?'<span class="bok">✅ حصلتَ عليه</span>':`<div class="bar dark"><i style="width:${Math.min(100,v/t*100)}%"></i></div><small>${frac(Math.min(v,t),t)}</small>`}</div>`}).join('')}</div></div>
@@ -884,7 +883,7 @@ function render(){
   document.querySelector('.nav [data-t=parent]').classList.toggle('hide',kidOnly);
   if(kidOnly&&tab==='parent') tab='home';
   app.innerHTML={home:vHome,learn:vLearn,shop:vShop,tasks:vTasks,log:vLog,badges:vBadges,parent:vParent}[tab]();
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===(tab==='badges'?'home':tab)));
   const n=list(S.tasks).filter(t=>t.status==='pending').length+list(S.orders).filter(o=>o.status==='pending').length+list(S.lessonDone).filter(d=>d.status==='pending').length;
   document.querySelector('.nav [data-t=parent] span').textContent=n?'🔔':'🔒';
 }
