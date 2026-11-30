@@ -807,14 +807,14 @@ function vSurah(){
   setTimeout(bindQuranRec,0);
   return `<div class="viewer th-quran"><div class="head"><button class="iconbtn" onclick="closeSurah()">→</button><h2>📖 سورة ${esc(s.name)}</h2></div>
    ${trial()?'<div class="trialbar">👀 تجربة للوالدين: لا يُرسل التسجيل</div>':''}${st}
-   <div class="mushaf"><div class="stitle">سُورَةُ ${esc(s.name)}</div><div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
-   <p>${s.v.map((v,i)=>`${esc(v)} <span class="ayn">﴿${ar(i+1)}﴾</span>`).join(' ')}</p>
-   <div class="sadaq">صَدَقَ ٱللَّهُ ٱلْعَلِيُّ ٱلْعَظِيمُ</div></div>
-   ${d&&d.status==='done'?'':d?'':`<div class="recbox" id="qrec"><div class="rectime" dir="ltr">٠:٠٠</div>
+   ${d&&d.status==='done'?'':d?'':`<div class="recbox" id="qrec" style="margin-bottom:12px;position:sticky;top:6px;z-index:6"><div class="rectime" dir="ltr">٠:٠٠</div>
     <div class="row" style="justify-content:center"><button class="btn r recgo">🎙️ ابدأ التسجيل</button></div>
     <audio class="recplay hide" controls></audio>
     <div class="row recafter hide" style="justify-content:center"><button class="btn g recagain">🔁 أعد التسجيل</button><button class="btn recsend">📨 أرسل القراءة</button></div>
-    <div class="note qtip">اضغط «ابدأ التسجيل» واقرأ السورة كاملة، ثم اضغط «إيقاف»</div></div>`}</div>`;
+    <div class="note qtip">اضغط «ابدأ التسجيل» واقرأ السورة كاملة، ثم اضغط «إيقاف»</div></div>`}
+   <div class="mushaf"><div class="stitle">سُورَةُ ${esc(s.name)}</div><div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+   <p>${s.v.map((v,i)=>`${esc(v)} <span class="ayn">﴿${ar(i+1)}﴾</span>`).join(' ')}</p>
+   <div class="sadaq">صَدَقَ ٱللَّهُ ٱلْعَلِيُّ ٱلْعَظِيمُ</div></div></div>`;
 }
 function bindQuranRec(){
   const el=document.getElementById('qrec');if(!el||el.dataset.b)return;el.dataset.b=1;
