@@ -460,6 +460,11 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .qst{border-radius:16px;padding:10px;margin-top:10px;font-weight:800;text-align:center}.qst.ok{background:#D4F7E4}.qst.wait{background:#FFF4D1}
 @media (min-width:700px){.mushaf p{font-size:32px}}
 @font-face{font-family:'AQ';src:url(aq.woff2) format('woff2');font-display:swap}
+.qrec{position:sticky;top:6px;z-index:6;background:#fff;border-radius:18px;padding:8px 10px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
+.qrow{display:flex;align-items:center;gap:8px}.qrow+.qrow{margin-top:6px}
+.qrec .btn{padding:8px 14px;font-size:15px}.qrec .rectime{font-weight:800;font-size:17px;min-width:42px}
+.qrec .qtip{flex:1;color:var(--muted);font-weight:700;font-size:13px;text-align:left}
+.qrec audio{width:100%;height:36px}.qrec .recafter2 .btn{flex:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -807,11 +812,9 @@ function vSurah(){
   setTimeout(bindQuranRec,0);
   return `<div class="viewer th-quran"><div class="head"><button class="iconbtn" onclick="closeSurah()">→</button><h2>📖 سورة ${esc(s.name)}</h2></div>
    ${trial()?'<div class="trialbar">👀 تجربة للوالدين: لا يُرسل التسجيل</div>':''}${st}
-   ${d&&d.status==='done'?'':d?'':`<div class="recbox" id="qrec" style="margin-bottom:12px;position:sticky;top:6px;z-index:6"><div class="rectime" dir="ltr">٠:٠٠</div>
-    <div class="row" style="justify-content:center"><button class="btn r recgo">🎙️ ابدأ التسجيل</button></div>
-    <audio class="recplay hide" controls></audio>
-    <div class="row recafter hide" style="justify-content:center"><button class="btn g recagain">🔁 أعد التسجيل</button><button class="btn recsend">📨 أرسل القراءة</button></div>
-    <div class="note qtip">اضغط «ابدأ التسجيل» واقرأ السورة كاملة، ثم اضغط «إيقاف»</div></div>`}
+   ${d&&d.status==='done'?'':d?'':`<div class="qrec" id="qrec"><div class="qrow"><button class="btn r recgo">🎙️ سجّل</button><span class="rectime" dir="ltr">0:00</span><span class="qtip">اقرأ السورة كاملة</span></div>
+    <div class="qrow recafter hide"><audio class="recplay" controls></audio></div>
+    <div class="qrow recafter2 hide"><button class="btn g recagain">🔁 أعد</button><button class="btn recsend">📨 أرسل</button></div></div>`}
    <div class="mushaf"><div class="stitle">سُورَةُ ${esc(s.name)}</div><div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
    <p>${s.v.map((v,i)=>`${esc(v)} <span class="ayn">﴿${ar(i+1)}﴾</span>`).join(' ')}</p>
    <div class="sadaq">صَدَقَ ٱللَّهُ ٱلْعَلِيُّ ٱلْعَظِيمُ</div></div></div>`;
@@ -821,7 +824,7 @@ function bindQuranRec(){
   const s=AMMA.find(x=>x.n===quranView.n),id='q'+s.n;
   const go=el.querySelector('.recgo'),tm=el.querySelector('.rectime'),pl=el.querySelector('.recplay'),af=el.querySelector('.recafter'),tip=el.querySelector('.qtip');
   let rec=null,chunks=[],blob=null,t0=0,iv=null,stream=null,secs=0;
-  const fmt=x=>ar(Math.floor(x/60))+':'+ar(String(x%60).padStart(2,'0'));
+  const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');const af2=el.querySelector('.recafter2');
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){go.outerHTML='<p class="note">اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح</p>';return}
   quranView.stop=()=>{try{if(rec&&rec.state==='recording')rec.stop()}catch(e){}};
   go.onclick=async()=>{
@@ -829,11 +832,11 @@ function bindQuranRec(){
     try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tip.textContent='🎙️ لم نستطع تشغيل الميكروفون، اسمح له من إعدادات المتصفح';return}
     chunks=[];rec=new MediaRecorder(stream);
     rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-    rec.onstop=()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());secs=Math.round((Date.now()-t0)/1000);blob=new Blob(chunks,{type:rec.mimeType||'audio/mp4'});pl.src=URL.createObjectURL(blob);pl.classList.remove('hide');af.classList.remove('hide');go.textContent='🎙️ ابدأ التسجيل';go.classList.remove('pulse');tip.textContent='🎧 استمع لقراءتك، ثم أرسلها'};
-    rec.start();t0=Date.now();go.textContent='⏹️ إيقاف';go.classList.add('pulse');pl.classList.add('hide');af.classList.add('hide');tip.textContent='🔴 يُسجَّل الآن… اقرأ بهدوء';
+    rec.onstop=()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());secs=Math.round((Date.now()-t0)/1000);blob=new Blob(chunks,{type:rec.mimeType||'audio/mp4'});pl.src=URL.createObjectURL(blob);af.classList.remove('hide');af2.classList.remove('hide');go.textContent='🎙️ سجّل';go.classList.remove('pulse');tip.textContent='🎧 استمع ثم أرسل'};
+    rec.start();t0=Date.now();go.textContent='⏹️ إيقاف';go.classList.add('pulse');af.classList.add('hide');af2.classList.add('hide');tip.textContent='🔴 يسجّل…';
     iv=setInterval(()=>{const x=Math.floor((Date.now()-t0)/1000);tm.textContent=fmt(x);if(x>=480)rec.stop()},300);
   };
-  el.querySelector('.recagain').onclick=()=>{blob=null;pl.classList.add('hide');af.classList.add('hide');tm.textContent='٠:٠٠';go.click()};
+  el.querySelector('.recagain').onclick=()=>{blob=null;af.classList.add('hide');af2.classList.add('hide');tm.textContent='0:00';go.click()};
   el.querySelector('.recsend').onclick=async()=>{
     if(!blob)return;if(trial())return toast('👀 تجربة: لم يُرسل التسجيل');
     const b=el.querySelector('.recsend');b.disabled=true;b.textContent='⏳ جارٍ الإرسال…';
@@ -844,7 +847,7 @@ function bindQuranRec(){
       await upd({['recordings/'+rid]:{lesson:id,title:'سورة '+s.name,t:Date.now(),by:me(),secs}});
       await upd({['lessonDone/'+id]:{status:'pending',score:0,total:0,t:Date.now()}});
       celebrate();modal(`<div class="em">📨</div><h3>أحسنت يا بطل!</h3><p>أرسلنا قراءتك لسورة ${esc(s.name)} إلى بابا وماما 🎧</p><button class="btn y" onclick="closeModal()">رائع! 😍</button>`);render();
-    }catch(e){b.disabled=false;b.textContent='📨 أرسل القراءة';toast('لم يُرسل، حاول مرة أخرى')}
+    }catch(e){b.disabled=false;b.textContent='📨 أرسل';toast('لم يُرسل، حاول مرة أخرى')}
   };
 }
 
