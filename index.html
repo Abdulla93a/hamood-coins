@@ -409,6 +409,10 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .fb{font-weight:800;font-size:19px}.fb.ok{color:#14895A}.fb.bad{color:#DB7D22}
 .trialbar{background:#FFF0C2;color:#8A6200;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;margin:8px 0;text-align:center}
 .wordok{background:var(--tc3);border:4px solid var(--tc);border-radius:20px;padding:0 18px;color:var(--ink)}
+.pres{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.pchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:14px;padding:5px 10px;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--line)}
+.pchip i{width:9px;height:9px;border-radius:50%;background:#C9C2B2}.pchip.on i{background:var(--green);box-shadow:0 0 0 3px #2ECC8A33}
+.pchip small{color:var(--muted);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -529,6 +533,21 @@ let db=null, S={}, first=true, prevLog=[], prevMsg=[], online=false, user=null;
 const isParent=()=>!!(user&&user.email&&PARENT_EMAILS.includes(user.email.toLowerCase()));
 const isKid=()=>!!(user&&user.email&&user.email.toLowerCase()===KID_EMAIL);
 const isMember=()=>isParent()||isKid();
+const myRole=()=>{if(!user||!user.email)return null;const e=user.email.toLowerCase();if(e===KID_EMAIL)return'hamood';if(e===PARENT_EMAILS[0])return'baba';if(PARENT_EMAILS.slice(1).includes(e))return'mama';return null};
+const PEOPLE=[['baba','👨','بابا'],['mama','👩','ماما'],['hamood','🦸','حمود']];
+let presenceOn=false;
+function startPresence(){
+  if(presenceOn||!db||!myRole())return;presenceOn=true;
+  const ref=db.ref(ROOT+'/presence/'+myRole()),TS=firebase.database.ServerValue.TIMESTAMP;
+  db.ref('.info/connected').on('value',x=>{if(!x.val())return;ref.onDisconnect().set({on:false,t:TS}).then(()=>ref.set({on:true,t:TS})).catch(()=>{})});
+  document.addEventListener('visibilitychange',()=>{ref.set({on:document.visibilityState==='visible',t:TS}).catch(()=>{})});
+  setInterval(()=>{if(!lessonView&&tab==='home')render()},60000);
+}
+function presenceBar(){
+  if(!db)return'';const P=S.presence||{},me_=myRole();
+  return `<div class="pres">${PEOPLE.filter(p=>p[0]!==me_).map(([k,e,n])=>{const x=P[k];const on=x&&x.on;
+    return `<span class="pchip ${on?'on':''}"><i></i>${e} ${n} <small>${on?'متصل الآن':x&&x.t?'آخر ظهور '+ago(x.t):'لم يدخل بعد'}</small></span>`}).join('')}</div>`;
+}
 const trial=()=>!!db&&isParent()&&!isKid(); // بابا وماما: تجربة فقط، لا يُحفظ شيء
 function getDeep(o,p){return p.split('/').reduce((a,k)=>a&&a[k],o)}
 function setDeep(o,p,v){const ks=p.split('/');let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=='object'||!a[k])a[k]={};a=a[k]});if(v===null)delete a[ks[ks.length-1]];else a[ks[ks.length-1]]=v}
@@ -558,6 +577,7 @@ function start(){
     let listening=false;
     firebase.auth().onAuthStateChanged(u=>{
       user=u; parentOK=isParent();
+      if(isMember())startPresence();
       if(isMember()&&!listening){listening=true;
         db.ref(ROOT).on('value',snap=>{
           S=snap.val()||{}; mergeFile();
@@ -614,7 +634,7 @@ function vHome(){
   const newLessons=list(S.lessons).filter(l=>l.week===weekKey()&&!(S.lessonDone||{})[l.id]).length;
   const pend=list(S.orders).filter(o=>o.status==='pending');
   const favs=list(S.rewards).filter(r=>(S.favs||{})[r.id]).sort((a,b)=>a.cost-b.cost);
-  return header()+coinBox()+
+  return header()+presenceBar()+coinBox()+
   `<div class="sec row" style="gap:10px"><button class="btn v" style="flex:1" onclick="go('learn')">📚 دروس الأسبوع (${newLessons})</button><button class="btn y" style="flex:1" onclick="go('tasks')">🎯 مهام اليوم (${openTasks})</button></div>`+
   `<div class="sec"><h2>💌 رسائل لك</h2>${msgs.length?'<div class="msgs">'+msgs.map(m=>`<div class="msg"><div class="e">${esc(m.e||'💖')}</div><div><b>${esc(m.text)}</b><small>من ${esc(m.by)} · ${ago(m.t)}</small></div></div>`).join('')+'</div>':'<div class="card empty">ستصلك هنا رسائل جميلة 😍</div>'}</div>`+
   `<div class="sec"><h2>❤️ هداياي المفضّلة</h2>${favs.length?'<div class="favs">'+favs.map(r=>{const p=S.points||0,can=p>=r.cost;return `<div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="font-size:42px">${esc(r.e)}</div><div style="flex:1"><b>${esc(r.name)}</b><div class="bar dark"><i style="width:${Math.min(100,p/r.cost*100)}%"></i></div><small style="color:var(--muted);font-weight:600">${can?'رصيدك يكفي! 🎉':'تبقّى '+(r.cost-p)+' عملة'} · 🪙 ${r.cost}</small></div>${can?`<button class="btn y" onclick="buy('${r.id}')">اشترِ</button>`:''}</div>`}).join('')+'</div>':'<div class="card empty">اضغط ❤️ على هدية في المتجر لتظهر هنا</div>'}</div>`+
@@ -717,7 +737,7 @@ function vParent(){
   const tasks=list(S.tasks).sort((a,b)=>(a.ord||0)-(b.ord||0));
   const lessons=list(S.lessons).sort((a,b)=>(b.t||0)-(a.t||0));
   return `<div class="top"><div class="brand"><div class="avatar" style="background:var(--blue);box-shadow:0 4px 0 #1E93CF">👨‍👩‍👦</div><div><h1>لوحة الوالدين</h1><small>رصيد حمود: 🪙 ${S.points||0}</small></div></div><button class="iconbtn" onclick="lock()">🔓</button></div>
-  ${db?`<div class="note" style="margin:-6px 0 10px">مسجّل الدخول باسم: <b>${me()}</b> (${esc(user&&user.email)})</div>`:''}
+  ${presenceBar()}${db?`<div class="note" style="margin:-6px 0 10px">مسجّل الدخول باسم: <b>${me()}</b> (${esc(user&&user.email)})</div>`:''}
 
   ${(pendTasks.length||orders.length||pendLessons.length)?`<div class="sec"><h2>🔔 بانتظار ردّك</h2>
    ${pendLessons.map(d=>{const l=(S.lessons||{})[d.id]||{title:'درس محذوف',pts:0};return `<div class="order"><div class="em">${esc(l.e||'📚')}</div><div class="d"><b>${esc(l.title)}</b><small>أنهى الدرس بنتيجة ${d.score} من ${d.total} · +${l.pts}</small></div><button class="btn" onclick="approveLesson('${d.id}')">✅</button><button class="x" onclick="rejectLesson('${d.id}')">✖</button></div>`}).join('')}
