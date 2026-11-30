@@ -379,9 +379,9 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .lens{width:150px;height:150px;border-radius:50%;border:10px solid #6B4E2E;background:#fff;margin:0 auto 8px;display:grid;place-items:center;font-size:62px;white-space:nowrap;overflow:hidden;line-height:1;box-shadow:0 6px 0 #0002}
 .rescue{position:relative;height:320px;border-radius:22px;background:linear-gradient(#5CC6F2,#1E7FB8)}
 .turtle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:80px;transition:transform 1.2s}.turtle.free{transform:translate(-50%,-50%) scale(1.3) rotate(-10deg)}
-.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin-bottom:10px}
+.pstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:center;margin-bottom:10px}
 .pstats div{background:#FFF8E1;border-radius:14px;padding:8px 2px}.pstats b{display:block;font-size:18px}.pstats small{color:var(--muted);font-weight:700;font-size:12px}
-.psub{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0}
+.psub{display:grid;grid-template-columns:120px 1fr 62px;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0}
 @media (max-width:420px){.street{grid-template-columns:repeat(3,minmax(0,1fr))}.forms{grid-template-columns:repeat(2,minmax(0,1fr))}.lvrow.l{padding-left:4%}.lvrow.r{padding-right:4%}.nbtn{width:72px;height:72px;font-size:30px}}
 
 
@@ -416,17 +416,20 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .kpis div{background:#fff;border-radius:16px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 var(--line);cursor:pointer}
 .kpis b{display:block;font-size:17px}.kpis small{color:var(--muted);font-weight:700;font-size:12px}.kpis .hot{background:#FFF0C2}
-.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 0 8px;position:sticky;top:0;z-index:5;background:var(--bg)}
-.ptabs::-webkit-scrollbar{display:none}
-.ptabs button{padding:8px 4px;border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--line);font-weight:800;font-size:12.5px;color:var(--ink);line-height:1.3}
+.pbal{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#8E6BFF,#6A3DF0);color:#fff;border-radius:22px;padding:14px 18px;margin:4px 0 12px;box-shadow:0 5px 0 #4E25C9;cursor:pointer}
+.pbal .zero{color:#fff}.pbal small{display:block;font-weight:700;opacity:.85;font-size:13px}.pbal b{font-size:34px;line-height:1.1}
+.prk{background:#ffffff26;border-radius:16px;padding:8px 12px;text-align:center;font-weight:800;font-size:16px}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 0 8px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.ptabs button{position:relative;padding:8px 4px;border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--line);font-weight:800;font-size:14px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px}
+.ptabs button span{font-size:22px}
 .ptabs button.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 #1E93CF}
-.ptabs i{font-style:normal;background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}.ptabs i.g{background:var(--green)}
+.ptabs i{position:absolute;top:4px;left:6px;font-style:normal;background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
 .ph{font-size:19px;margin-bottom:8px}.ph2{font-size:16px;margin:14px 0 6px;color:var(--muted)}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .seg button{padding:8px 12px;border-radius:12px;background:#F6F0E2;font-weight:700;font-size:14px;color:var(--ink)}
 .seg button.on{background:var(--yellow);box-shadow:0 2px 0 #E0A800}
 .order .btn{font-size:14px;padding:8px 10px}
-@media (min-width:700px){.ptabs{grid-template-columns:repeat(7,minmax(0,1fr))}.ptabs button{font-size:14px}}
+@media (min-width:700px){.ptabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .zero{color:var(--red);font-weight:800}
 .lesson .zero,.maphead .zero{color:#fff;background:#E94B4B;padding:0 6px;border-radius:8px}
 .kpis b{white-space:nowrap;font-size:15px}
@@ -801,7 +804,7 @@ function vBadges(){
 /* ----- الوالدان ----- */
 let pAmt=20, pReason='', pE='⭐';
 let ptab='pending', newTaskRep='daily', newRwCat='toys', plogF='all';
-const PTABS=[['pending','🔔','بانتظار ردّك'],['coins','🪙','عملات ورسائل'],['progress','📈','التقدّم'],['rec','🎙️','التسجيلات'],['tasks','🎯','المهام'],['store','🛒','المتجر'],['plog','📋','سجل الوالدين']];
+const PTABS=[['pending','🔔','الطلبات'],['coins','🪙','العملات'],['progress','📈','التقدّم'],['tasks','🎯','المهام'],['store','🛒','المتجر'],['plog','📋','القرارات']];
 function vParent(){
   if(db&&!parentOK) return header()+`<div class="pin"><div style="font-size:60px">🔒</div><h2>صفحة الوالدين</h2><p style="color:var(--muted);font-weight:600">هذه الصفحة للوالدين فقط 🙂</p></div>`;
   if(!parentOK) return header()+`<div class="pin"><div style="font-size:60px">🔒</div><h2>صفحة الوالدين</h2><p style="color:var(--muted);font-weight:600">اكتب الرقم السري (في النسخة التجريبية: 1234)</p>
@@ -813,8 +816,8 @@ function vParent(){
   const L=Object.keys(CURRICULUM),doneL=L.filter(id=>(S.lessonDone||{})[id]).length,stars=L.reduce((a,id)=>a+starsOf(id),0);
   const head=`<div class="top"><div class="brand"><div class="avatar" style="background:var(--blue);box-shadow:0 4px 0 #1E93CF">👨‍👩‍👦</div><div><h1>لوحة الوالدين</h1><small>${db?V('مسجّل الدخول: ','مسجّلة الدخول: ')+who(me()):'نسخة تجريبية'}</small></div></div><button class="iconbtn" onclick="lock()">🔓</button></div>
   ${presenceBar()}
-  <div class="kpis"><div><b>🪙 ${S.points||0}</b><small>رصيد حمود</small></div><div class="${nPend?'hot':''}" onclick="setPtab('pending')"><b>🔔 ${Z(nPend)}</b><small>بانتظار ردّك</small></div><div onclick="setPtab('progress')"><b>📚 ${frac(doneL,L.length)}</b><small>دروس</small></div><div onclick="setPtab('progress')"><b>⭐ ${Z(stars)}</b><small>نجوم</small></div></div>
-  <div class="ptabs">${PTABS.map(([k,e,n])=>`<button class="${ptab===k?'on':''}" onclick="setPtab('${k}')">${e} ${n}${k==='pending'&&nPend?` <i>${nPend}</i>`:k==='rec'&&nRec?` <i class="g">${nRec}</i>`:''}</button>`).join('')}</div>`;
+  <div class="pbal" onclick="setPtab('coins')"><div><small>رصيد حمود</small><b>🪙 ${S.points?S.points:Z(0)}</b></div><div class="prk">${level().e} ${level().name}<small>المستوى ${ar(level().n)}</small></div></div>
+  <div class="ptabs">${PTABS.map(([k,e,n])=>{const c=k==='pending'?nPend:0;return `<button class="${ptab===k?'on':''}" onclick="setPtab('${k}')"><span>${e}</span>${n}${c?`<i>${ar(c)}</i>`:''}</button>`}).join('')}</div>`;
   let body='';
   if(ptab==='pending'){
     body=nPend?`<div class="sec">
@@ -835,8 +838,7 @@ function vParent(){
      <input class="f" id="msg" placeholder="اكتب له كلامًا جميلًا…"><button class="btn p" style="width:100%" onclick="sendMsg()">أرسل 💖</button>
     </div></div>`;
   }
-  if(ptab==='progress') body=vProgress();
-  if(ptab==='rec') body=vRecordings()||'<div class="card empty" style="margin-top:14px">🎙️ لا توجد تسجيلات بعد</div>';
+  if(ptab==='progress') body=vProgress()+(vRecordings()||'<div class="card empty" style="margin-top:14px">🎙️ لا توجد تسجيلات قراءة بعد</div>');
   if(ptab==='tasks'){
     const tasks=list(S.tasks).sort((a,b)=>(a.ord||0)-(b.ord||0));
     body=`<div class="sec card"><h2 class="ph">🎯 المهام</h2>
@@ -1455,9 +1457,9 @@ function vProgress(){
   const done=L.filter(l=>(S.lessonDone||{})[l.id]).length;
   const cur=L.find(l=>levelsDone(l.id)<l.levels.length);
   const stars=L.reduce((a,l)=>a+starsOf(l.id),0),acts=L.reduce((a,l)=>a+levelsDone(l.id),0),tot=L.reduce((a,l)=>a+l.levels.length,0);
-  const bys=Object.entries(SUBJ).map(([k,s])=>{const ls=L.filter(l=>l.subj===k),d=ls.reduce((a,l)=>a+levelsDone(l.id),0),t=ls.reduce((a,l)=>a+l.levels.length,0);return `<div class="psub"><span>${s.e} ${s.name}</span><div class="bar dark"><i style="width:${t?d/t*100:0}%"></i></div><small>${ar(d)}/${ar(t)}</small></div>`}).join('');
+  const bys=Object.entries(SUBJ).map(([k,s])=>{const ls=L.filter(l=>l.subj===k),d=ls.reduce((a,l)=>a+levelsDone(l.id),0),t=ls.reduce((a,l)=>a+l.levels.length,0);return `<div class="psub"><span>${s.e} ${s.name}</span><div class="bar dark"><i style="width:${t?d/t*100:0}%"></i></div><small>${frac(d,t)}</small></div>`}).join('');
   return `<div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">📈 تقدّم حمود في المنهج</h2>
-   <div class="pstats"><div><b>${frac(done,L.length)}</b><small>دروس مكتملة</small></div><div><b>${frac(acts,tot)}</b><small>مهمات</small></div><div><b>⭐ ${Z(stars)}</b><small>نجوم</small></div><div><b>🪙 ${S.earned||0}</b><small>مجموع العملات</small></div></div>
+   <div class="pstats"><div><b>${frac(done,L.length)}</b><small>دروس مكتملة</small></div><div><b>${frac(acts,tot)}</b><small>مهمات</small></div><div><b>⭐ ${Z(stars)}</b><small>نجوم</small></div><div><b>🪙 ${S.earned?S.earned:Z(0)}</b><small>مجموع العملات</small></div></div>
    ${bys}<div class="note">الدرس الحالي: <b>${cur?esc(cur.title):'أنهى كل الدروس 🎉'}</b></div></div>`;
 }
 
