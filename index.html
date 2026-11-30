@@ -441,6 +441,22 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .bdg.on{opacity:1;background:#FFF6D6;box-shadow:0 4px 0 #F2C94C}
 .bdg .be{font-size:40px}.bdg b{display:block;font-size:15px}.bdg small{display:block;color:var(--muted);font-weight:600;font-size:12px}
 .bdg .bar{margin:6px 0 2px}.bok{font-size:12px;font-weight:800;color:var(--green)}
+.th-quran h3{color:#0E8F6A}.th-quran h3 small{font-size:14px;color:var(--muted)}
+.surahs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:700px){.surahs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.surah{position:relative;background:#E8FBF3;border-radius:18px;padding:10px 4px 8px;box-shadow:0 4px 0 #B6EBD5;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px}
+.surah b{font-size:16px}.surah small{color:var(--muted);font-weight:700;font-size:12px}
+.surah .sn{position:absolute;top:5px;right:8px;font-size:11px;color:#0E8F6A;font-weight:800}.surah i{font-style:normal;font-size:16px}
+.surah.ok{background:#D4F7E4;box-shadow:0 4px 0 #2ECC8A}.surah.wait{background:#FFF4D1;box-shadow:0 4px 0 #F2C94C}
+.mushaf{background:#FFFDF5;border:3px solid #E8D9A8;border-radius:24px;padding:16px 14px;margin-top:10px;box-shadow:0 5px 0 #E8D9A8}
+.mushaf p{font-family:'AQ',serif;font-size:27px;line-height:2.3;text-align:center;color:#1d1a12}
+.stitle{background:#0E8F6A;color:#fff;border-radius:14px;text-align:center;font-weight:800;font-size:20px;padding:6px;margin-bottom:8px}
+.basm,.sadaq{font-family:'AQ',serif;text-align:center;font-size:25px;line-height:2.2;color:#0E8F6A}
+.sadaq{border-top:2px dashed #E8D9A8;margin-top:6px;padding-top:6px;font-size:22px}
+.ayn{color:#0E8F6A;font-size:.8em;white-space:nowrap}
+.qst{border-radius:16px;padding:10px;margin-top:10px;font-weight:800;text-align:center}.qst.ok{background:#D4F7E4}.qst.wait{background:#FFF4D1}
+@media (min-width:700px){.mushaf p{font-size:32px}}
+@font-face{font-family:'AQ';src:url(aq.woff2) format('woff2');font-display:swap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -685,6 +701,7 @@ function lessonRow(l,i){
   return `<div class="lesson c${i%6}" onclick="openLesson('${l.id}')">${st}<div class="tile">${esc(l.e||'📘')}</div><div class="info"><span class="pill">الدرس ${ar(pad2(i+1))} · ${esc(l.subject||'')}</span><b>${esc(l.title)}</b>${lv}</div><div class="go">◀</div></div>`;
 }
 function vLearn(){
+  if(quranView) return vSurah();
   if(lessonView) return vLesson();
   const all=list(S.lessons).sort((a,b)=>(a.t||0)-(b.t||0));
   const cur=all.filter(l=>l.levels).sort((a,b)=>a.ord-b.ord), extra=all.filter(l=>!l.levels);
@@ -693,7 +710,7 @@ function vLearn(){
     return `<div class="world ${sj.cls}"><h3>${sj.e} عالم ${sj.name}</h3><div class="lessons">${ls.map(l=>lessonRow(l,n++)).join('')}</div></div>`}).join('');
   return header()+`<div class="sec"><h2>📚 دروس هذا الأسبوع</h2>${worlds||'<div class="card empty">لا توجد دروس بعد 📭</div>'}</div>`+
   (extra.length?`<div class="sec"><h2>🗂️ دروس إضافية</h2><div class="lessons">${extra.map(l=>lessonRow(l,n++)).join('')}</div></div>`:'')+
-  `<div class="note">العب مهمات كل درس واجمع النجوم ⭐، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`;
+  vAmma()+`<div class="note">العب مهمات كل درس واجمع النجوم ⭐، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`;
 }
 function openLesson(id){const l=S.lessons[id];if(!l)return;if(l.levels){lessonView={id,step:'map'};render();scrollTo({top:0});return}lessonView={id,step:'cards',i:0,qi:0,score:0,answered:false,opts:null};render();scrollTo({top:0})}
 function closeLesson(){if(curGame)curGame.alive=false;curGame=null;lessonView=null;render()}
@@ -761,6 +778,73 @@ function vLog(){
 }
 
 
+
+/* ======================= جزء عمّ ======================= */
+const QURAN_PTS=50; let AMMA=null, quranView=null, ammaLoading=false;
+function loadAmma(){if(AMMA||ammaLoading)return;ammaLoading=true;fetch('quran-amma.json').then(r=>r.json()).then(d=>{AMMA=d;if(tab==='learn'||ptab==='pending')render()}).catch(()=>{ammaLoading=false})}
+function linfo(id){
+  if(/^q\d+$/.test(id)){const n=+id.slice(1),s=AMMA&&AMMA.find(x=>x.n===n);return{quran:true,title:'سورة '+(s?s.name:n),pts:QURAN_PTS,e:'📖'}}
+  return (S.lessons||{})[id];
+}
+function vAmma(){
+  loadAmma();
+  if(!AMMA) return `<div class="world th-quran"><h3>📖 جزء عمّ</h3><div class="card empty">⏳ جارٍ التحميل…</div></div>`;
+  const LD=S.lessonDone||{},done=AMMA.filter(s=>LD['q'+s.n]&&LD['q'+s.n].status==='done').length;
+  const list_=AMMA.slice().reverse();
+  return `<div class="world th-quran"><h3>📖 جزء عمّ <small>(${frac(done,AMMA.length)} سورة)</small></h3>
+   <div class="note" style="margin:0 0 8px">اقرأ السورة وسجّلها 🎙️، وإذا كانت قراءتك صحيحة تحصل على 🪙 ${QURAN_PTS} عملة</div>
+   <div class="surahs">${list_.map((s,i)=>{const d=LD['q'+s.n],st=d?(d.status==='done'?'ok':'wait'):'';
+     return `<button class="surah ${st}" onclick="openSurah(${s.n})"><span class="sn">${ar(i+1)}</span><b>${esc(s.name)}</b><small>${ar(s.v.length)} آيات</small><i>${st==='ok'?'✅':st==='wait'?'⏳':'🎙️'}</i></button>`}).join('')}</div></div>`;
+}
+function openSurah(n){quranView={n};render();scrollTo({top:0})}
+function closeSurah(){if(quranView&&quranView.stop)quranView.stop();quranView=null;render()}
+function vSurah(){
+  const s=AMMA.find(x=>x.n===quranView.n),id='q'+s.n,d=(S.lessonDone||{})[id];
+  const st=d?(d.status==='done'?'<div class="qst ok">✅ قراءتك صحيحة، حصلتَ على العملات</div>':'<div class="qst wait">⏳ أُرسل تسجيلك، بانتظار الموافقة</div>'):'';
+  setTimeout(bindQuranRec,0);
+  return `<div class="viewer th-quran"><div class="head"><button class="iconbtn" onclick="closeSurah()">→</button><h2>📖 سورة ${esc(s.name)}</h2></div>
+   ${trial()?'<div class="trialbar">👀 تجربة للوالدين: لا يُرسل التسجيل</div>':''}${st}
+   <div class="mushaf"><div class="stitle">سُورَةُ ${esc(s.name)}</div><div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+   <p>${s.v.map((v,i)=>`${esc(v)} <span class="ayn">﴿${ar(i+1)}﴾</span>`).join(' ')}</p>
+   <div class="sadaq">صَدَقَ ٱللَّهُ ٱلْعَلِيُّ ٱلْعَظِيمُ</div></div>
+   ${d&&d.status==='done'?'':d?'':`<div class="recbox" id="qrec"><div class="rectime" dir="ltr">٠:٠٠</div>
+    <div class="row" style="justify-content:center"><button class="btn r recgo">🎙️ ابدأ التسجيل</button></div>
+    <audio class="recplay hide" controls></audio>
+    <div class="row recafter hide" style="justify-content:center"><button class="btn g recagain">🔁 أعد التسجيل</button><button class="btn recsend">📨 أرسل القراءة</button></div>
+    <div class="note qtip">اضغط «ابدأ التسجيل» واقرأ السورة كاملة، ثم اضغط «إيقاف»</div></div>`}</div>`;
+}
+function bindQuranRec(){
+  const el=document.getElementById('qrec');if(!el||el.dataset.b)return;el.dataset.b=1;
+  const s=AMMA.find(x=>x.n===quranView.n),id='q'+s.n;
+  const go=el.querySelector('.recgo'),tm=el.querySelector('.rectime'),pl=el.querySelector('.recplay'),af=el.querySelector('.recafter'),tip=el.querySelector('.qtip');
+  let rec=null,chunks=[],blob=null,t0=0,iv=null,stream=null,secs=0;
+  const fmt=x=>ar(Math.floor(x/60))+':'+ar(String(x%60).padStart(2,'0'));
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){go.outerHTML='<p class="note">اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح</p>';return}
+  quranView.stop=()=>{try{if(rec&&rec.state==='recording')rec.stop()}catch(e){}};
+  go.onclick=async()=>{
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tip.textContent='🎙️ لم نستطع تشغيل الميكروفون، اسمح له من إعدادات المتصفح';return}
+    chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    rec.onstop=()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());secs=Math.round((Date.now()-t0)/1000);blob=new Blob(chunks,{type:rec.mimeType||'audio/mp4'});pl.src=URL.createObjectURL(blob);pl.classList.remove('hide');af.classList.remove('hide');go.textContent='🎙️ ابدأ التسجيل';go.classList.remove('pulse');tip.textContent='🎧 استمع لقراءتك، ثم أرسلها'};
+    rec.start();t0=Date.now();go.textContent='⏹️ إيقاف';go.classList.add('pulse');pl.classList.add('hide');af.classList.add('hide');tip.textContent='🔴 يُسجَّل الآن… اقرأ بهدوء';
+    iv=setInterval(()=>{const x=Math.floor((Date.now()-t0)/1000);tm.textContent=fmt(x);if(x>=480)rec.stop()},300);
+  };
+  el.querySelector('.recagain').onclick=()=>{blob=null;pl.classList.add('hide');af.classList.add('hide');tm.textContent='٠:٠٠';go.click()};
+  el.querySelector('.recsend').onclick=async()=>{
+    if(!blob)return;if(trial())return toast('👀 تجربة: لم يُرسل التسجيل');
+    const b=el.querySelector('.recsend');b.disabled=true;b.textContent='⏳ جارٍ الإرسال…';
+    const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
+    const rid=uid();
+    try{
+      if(db)await db.ref('hamood_audio/'+rid).set(data);else REC_MEM[rid]=data;
+      await upd({['recordings/'+rid]:{lesson:id,title:'سورة '+s.name,t:Date.now(),by:me(),secs}});
+      await upd({['lessonDone/'+id]:{status:'pending',score:0,total:0,t:Date.now()}});
+      celebrate();modal(`<div class="em">📨</div><h3>أحسنت يا بطل!</h3><p>أرسلنا قراءتك لسورة ${esc(s.name)}.<br>إذا كانت صحيحة تحصل على 🪙 ${QURAN_PTS} عملة</p><button class="btn y" onclick="closeModal()">رائع! 😍</button>`);render();
+    }catch(e){b.disabled=false;b.textContent='📨 أرسل القراءة';toast('لم يُرسل، حاول مرة أخرى')}
+  };
+}
+
 /* ----- الأوسمة ----- */
 function badgeList(){
   const E=S.earned||0,L=Object.keys(CURRICULUM),LD=S.lessonDone||{};
@@ -772,6 +856,7 @@ function badgeList(){
   const dk=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
   const days=[...new Set(earnLogs.map(l=>dk(l.t)))].sort((x,y)=>x-y);
   let best=0,run=0;days.forEach((d,i)=>{run=i&&d===days[i-1]+1?run+1:1;best=Math.max(best,run)});
+  const quranDone=Object.keys(LD).filter(k=>/^q\d+$/.test(k)&&LD[k].status==='done').length;
   const deliv=list(S.orders).filter(o=>o.status==='delivered').length,msgs=list(S.msgs).length,recs=list(S.recordings).length;
   return [
    ['💰','صاحب الألف','اجمع ١٠٠٠ عملة',E,1000],
@@ -787,6 +872,8 @@ function badgeList(){
    ['📅','شهر النشاط','اجمع عملات في ٢٥ يومًا',days.length,25],
    ['🎯','بطل المهام','احصل على ٥٠ مكافأة',earns,50],
    ['🚀','لا يتوقّف','احصل على ١٥٠ مكافأة',earns,150],
+   ['📖','قارئ القرآن','اقرأ ١٠ سور من جزء عمّ',quranDone,10],
+   ['🕌','ختم جزء عمّ','اقرأ كل سور جزء عمّ',quranDone,37],
    ['🎙️','القارئ الماهر','سجّل قراءتك ٥ مرات',recs,5],
    ['🎁','صاحب الهدايا','استلم ١٠ هدايا',deliv,10],
    ['💌','المحبوب','وصلتك ٢٠ رسالة',msgs,20],
@@ -810,7 +897,7 @@ function vParent(){
   if(!parentOK) return header()+`<div class="pin"><div style="font-size:60px">🔒</div><h2>صفحة الوالدين</h2><p style="color:var(--muted);font-weight:600">اكتب الرقم السري (في النسخة التجريبية: 1234)</p>
    <input id="pin" type="password" inputmode="numeric" maxlength="8" onkeyup="if(event.key==='Enter')checkPin()"><br><br><button class="btn y" style="width:100%" onclick="checkPin()">دخول</button></div>`;
   const pendTasks=list(S.tasks).filter(t=>t.status==='pending');
-  const pendLessons=list(S.lessonDone).filter(d=>d.status==='pending');
+  loadAmma(); const pendLessons=list(S.lessonDone).filter(d=>d.status==='pending');
   const orders=list(S.orders).filter(o=>o.status==='pending').sort((a,b)=>a.t-b.t);
   const nPend=pendTasks.length+pendLessons.length+orders.length, nRec=list(S.recordings).length;
   const L=Object.keys(CURRICULUM),doneL=L.filter(id=>(S.lessonDone||{})[id]).length,stars=L.reduce((a,id)=>a+starsOf(id),0);
@@ -821,7 +908,7 @@ function vParent(){
   let body='';
   if(ptab==='pending'){
     body=nPend?`<div class="sec">
-     ${pendLessons.map(d=>{const l=(S.lessons||{})[d.id]||{title:'درس محذوف',pts:0};return `<div class="order"><div class="em">${esc(l.e||'📚')}</div><div class="d"><b>${esc(l.title)}</b><small>أنهى الدرس · ⭐ ${ar(d.score)} من ${ar(d.total)} · +${l.pts} عملة</small></div><button class="btn" onclick="approveLesson('${d.id}')">✅ قبول</button><button class="x" onclick="rejectLesson('${d.id}')">✖</button></div>`}).join('')}
+     ${pendLessons.map(d=>{const l=linfo(d.id)||{title:'درس محذوف',pts:0};if(l.quran){const r=list(S.recordings).filter(x=>x.lesson===d.id).sort((a,b)=>b.t-a.t)[0];return `<div class="order" style="flex-wrap:wrap"><div class="em">📖</div><div class="d"><b>${esc(l.title)}</b><small>تسجيل قراءة · +${l.pts} عملة</small></div>${r?`<button class="btn b" onclick="playRec('${r.id}')">▶️</button>`:''}<button class="btn" onclick="approveLesson('${d.id}')">✅ صحيحة</button><button class="x" onclick="rejectLesson('${d.id}')">✖</button>${r?`<div id="au_${r.id}" style="width:100%"></div>`:''}</div>`}return `<div class="order"><div class="em">${esc(l.e||'📚')}</div><div class="d"><b>${esc(l.title)}</b><small>أنهى الدرس · ⭐ ${ar(d.score)} من ${ar(d.total)} · +${l.pts} عملة</small></div><button class="btn" onclick="approveLesson('${d.id}')">✅ قبول</button><button class="x" onclick="rejectLesson('${d.id}')">✖</button></div>`}).join('')}
      ${pendTasks.map(t=>`<div class="order"><div class="em">${esc(t.e||'🎯')}</div><div class="d"><b>${esc(t.title)}</b><small>يقول إنه أنجزها · +${t.pts} عملة</small></div><button class="btn" onclick="approveTask('${t.id}')">✅ قبول</button><button class="x" onclick="rejectTask('${t.id}')">✖</button></div>`).join('')}
      ${orders.map(o=>`<div class="order"><div class="em">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>طلبه بـ ${o.cost} عملة · ${ago(o.t)}</small></div><button class="btn" onclick="deliver('${o.id}')">🎁 سلّمتُه</button><button class="x" onclick="refund('${o.id}')">إلغاء</button></div>`).join('')}
     </div>`:'<div class="card empty" style="margin-top:14px">✅ لا يوجد شيء بانتظار ردّك</div>';
@@ -889,7 +976,7 @@ function render(){
   const n=list(S.tasks).filter(t=>t.status==='pending').length+list(S.orders).filter(o=>o.status==='pending').length+list(S.lessonDone).filter(d=>d.status==='pending').length;
   document.querySelector('.nav [data-t=parent] span').textContent=n?'🔔':'🔒';
 }
-function go(t){tab=t;if(curGame)curGame.alive=false;curGame=null;lessonView=null;render();scrollTo({top:0,behavior:'smooth'})}
+function go(t){if(quranView&&quranView.stop)quranView.stop();quranView=null;tab=t;if(curGame)curGame.alive=false;curGame=null;lessonView=null;render();scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 function setCat(c){cat=c;render()}
 
@@ -936,11 +1023,11 @@ async function approveTask(id){
 }
 function rejectTask(id){const t=S.tasks[id];upd({['tasks/'+id+'/status']:null});plogAdd('reject','✖',`${V('رفض','رفضت')} مهمة «${t.title}»`)}
 async function approveLesson(id){
-  const l=(S.lessons||{})[id], pts=l?l.pts:0;
-  if(pts){await changePoints(pts);await addLog(pts,'أنهى درس: '+l.title,l.e||'📚','earn')}
-  await upd({['lessonDone/'+id+'/status']:'done'}); plogAdd('approve','✅',`${V('قبل','قبلت')} درس «${l?l.title:id}» (+${pts})`); toast('تمّت الموافقة ✅');
+  const l=linfo(id), pts=l?l.pts:0;
+  if(pts){await changePoints(pts);await addLog(pts,(l.quran?'قرأ ':'أنهى درس: ')+l.title,l.e||'📚','earn')}
+  await upd({['lessonDone/'+id+'/status']:'done'}); plogAdd('approve','✅',`${V('قبل','قبلت')} ${l&&l.quran?'قراءة':'درس'} «${l?l.title:id}» (+${pts})`); toast('تمّت الموافقة ✅');
 }
-function rejectLesson(id){ask('رفض النتيجة؟ (يستطيع حمود إعادة الدرس)',()=>{const l=(S.lessons||{})[id];upd({['lessonDone/'+id]:null});plogAdd('reject','✖',`${V('رفض','رفضت')} نتيجة درس «${l?l.title:id}»`)})}
+function rejectLesson(id){ask('رفض النتيجة؟ (يستطيع حمود إعادة الدرس)',()=>{const l=linfo(id);upd({['lessonDone/'+id]:null});plogAdd('reject','✖',`${V('رفض','رفضت')} نتيجة درس «${l?l.title:id}»`)})}
 function deliver(id){const o=S.orders[id];upd({['orders/'+id+'/status']:'delivered'});plogAdd('deliver','🎁',`${V('سلّم','سلّمت')} «${o.name}»`);toast('تمّ التسليم 🎁')}
 function ask(text,fn){window._ask=fn;modal(`<div class="em">❓</div><h3>${esc(text)}</h3><p></p><div class="row"><button class="btn r" onclick="closeModal();window._ask()">نعم</button><button class="btn g" onclick="closeModal()">لا</button></div>`)}
 function refund(id){const o=S.orders[id];ask('إلغاء الطلب وإرجاع '+o.cost+' عملة؟',()=>doRefund(id))}
@@ -1460,7 +1547,7 @@ function vProgress(){
   const bys=Object.entries(SUBJ).map(([k,s])=>{const ls=L.filter(l=>l.subj===k),d=ls.reduce((a,l)=>a+levelsDone(l.id),0),t=ls.reduce((a,l)=>a+l.levels.length,0);return `<div class="psub"><span>${s.e} ${s.name}</span><div class="bar dark"><i style="width:${t?d/t*100:0}%"></i></div><small>${frac(d,t)}</small></div>`}).join('');
   return `<div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">📈 تقدّم حمود في المنهج</h2>
    <div class="pstats"><div><b>${frac(done,L.length)}</b><small>دروس مكتملة</small></div><div><b>${frac(acts,tot)}</b><small>مهمات</small></div><div><b>⭐ ${Z(stars)}</b><small>نجوم</small></div><div><b>🪙 ${S.earned?S.earned:Z(0)}</b><small>مجموع العملات</small></div></div>
-   ${bys}<div class="note">الدرس الحالي: <b>${cur?esc(cur.title):'أنهى كل الدروس 🎉'}</b></div></div>`;
+   ${bys}${(()=>{const LD=S.lessonDone||{},q=Object.keys(LD).filter(k=>/^q\d+$/.test(k)&&LD[k].status==='done').length;return `<div class="psub"><span>📖 جزء عمّ</span><div class="bar dark"><i style="width:${q/37*100}%"></i></div><small>${frac(q,37)}</small></div>`})()}<div class="note">الدرس الحالي: <b>${cur?esc(cur.title):'أنهى كل الدروس 🎉'}</b></div></div>`;
 }
 
 start();
