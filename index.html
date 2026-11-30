@@ -413,6 +413,20 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .pchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:14px;padding:5px 10px;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--line)}
 .pchip i{width:9px;height:9px;border-radius:50%;background:#C9C2B2}.pchip.on i{background:var(--green);box-shadow:0 0 0 3px #2ECC8A33}
 .pchip small{color:var(--muted);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.kpis div{background:#fff;border-radius:16px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 var(--line);cursor:pointer}
+.kpis b{display:block;font-size:17px}.kpis small{color:var(--muted);font-weight:700;font-size:12px}.kpis .hot{background:#FFF0C2}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 0 8px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{padding:8px 4px;border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--line);font-weight:800;font-size:12.5px;color:var(--ink);line-height:1.3}
+.ptabs button.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 #1E93CF}
+.ptabs i{font-style:normal;background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}.ptabs i.g{background:var(--green)}
+.ph{font-size:19px;margin-bottom:8px}.ph2{font-size:16px;margin:14px 0 6px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{padding:8px 12px;border-radius:12px;background:#F6F0E2;font-weight:700;font-size:14px;color:var(--ink)}
+.seg button.on{background:var(--yellow);box-shadow:0 2px 0 #E0A800}
+.order .btn{font-size:14px;padding:8px 10px}
+@media (min-width:700px){.ptabs{grid-template-columns:repeat(7,minmax(0,1fr))}.ptabs button{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -727,6 +741,8 @@ function vLog(){
 
 /* ----- الوالدان ----- */
 let pAmt=20, pReason='', pE='⭐';
+let ptab='pending', newTaskRep='daily', newRwCat='toys', plogF='all';
+const PTABS=[['pending','🔔','بانتظار ردّك'],['coins','🪙','عملات ورسائل'],['progress','📈','التقدّم'],['rec','🎙️','التسجيلات'],['tasks','🎯','المهام'],['store','🛒','المتجر'],['plog','📋','سجل الوالدين']];
 function vParent(){
   if(db&&!parentOK) return header()+`<div class="pin"><div style="font-size:60px">🔒</div><h2>صفحة الوالدين</h2><p style="color:var(--muted);font-weight:600">هذه الصفحة لبابا وماما فقط 🙂</p></div>`;
   if(!parentOK) return header()+`<div class="pin"><div style="font-size:60px">🔒</div><h2>صفحة الوالدين</h2><p style="color:var(--muted);font-weight:600">اكتب الرقم السري (في النسخة التجريبية: 1234)</p>
@@ -734,56 +750,66 @@ function vParent(){
   const pendTasks=list(S.tasks).filter(t=>t.status==='pending');
   const pendLessons=list(S.lessonDone).filter(d=>d.status==='pending');
   const orders=list(S.orders).filter(o=>o.status==='pending').sort((a,b)=>a.t-b.t);
-  const rewards=list(S.rewards).sort((a,b)=>(a.cat>b.cat?1:a.cat<b.cat?-1:0)||(a.cost-b.cost));
-  const tasks=list(S.tasks).sort((a,b)=>(a.ord||0)-(b.ord||0));
-  const lessons=list(S.lessons).sort((a,b)=>(b.t||0)-(a.t||0));
-  return `<div class="top"><div class="brand"><div class="avatar" style="background:var(--blue);box-shadow:0 4px 0 #1E93CF">👨‍👩‍👦</div><div><h1>لوحة الوالدين</h1><small>رصيد حمود: 🪙 ${S.points||0}</small></div></div><button class="iconbtn" onclick="lock()">🔓</button></div>
-  ${presenceBar()}${db?`<div class="note" style="margin:-6px 0 10px">مسجّل الدخول باسم: <b>${me()}</b> (${esc(user&&user.email)})</div>`:''}
-
-  ${(pendTasks.length||orders.length||pendLessons.length)?`<div class="sec"><h2>🔔 بانتظار ردّك</h2>
-   ${pendLessons.map(d=>{const l=(S.lessons||{})[d.id]||{title:'درس محذوف',pts:0};return `<div class="order"><div class="em">${esc(l.e||'📚')}</div><div class="d"><b>${esc(l.title)}</b><small>أنهى الدرس بنتيجة ${d.score} من ${d.total} · +${l.pts}</small></div><button class="btn" onclick="approveLesson('${d.id}')">✅</button><button class="x" onclick="rejectLesson('${d.id}')">✖</button></div>`}).join('')}
-   ${pendTasks.map(t=>`<div class="order"><div class="em">${esc(t.e||'🎯')}</div><div class="d"><b>${esc(t.title)}</b><small>يقول إنه أنجزها · +${t.pts}</small></div><button class="btn" onclick="approveTask('${t.id}')">✅</button><button class="x" onclick="rejectTask('${t.id}')">✖</button></div>`).join('')}
-   ${orders.map(o=>`<div class="order"><div class="em">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>اشتراه بـ ${o.cost} عملة · ${ago(o.t)}</small></div><button class="btn" onclick="deliver('${o.id}')">سلّمتُه</button><button class="x" onclick="refund('${o.id}')">إلغاء</button></div>`).join('')}
-  </div>`:''}
-
-  ${vProgress()}${vRecordings()}
-  <div class="parentcols"><div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">➕ أعطِه عملات</h2>
-   <div class="chips">${EARN_PRESETS.map((p,i)=>`<button class="chip ${pReason===p[1]?'on':''}" onclick="preset(${i})">${p[0]} ${p[1]}</button>`).join('')}</div>
-   <input class="f" id="reason" placeholder="السبب… مثلًا: ساعد أخاه" value="${esc(pReason)}" oninput="pReason=this.value">
-   <div class="pts">${[10,20,50,100,200,500].map(n=>`<button class="${pAmt===n?'on':''}" onclick="pAmt=${n};render()">${n}</button>`).join('')}</div>
-   <div class="row"><input class="f" id="amt" type="number" inputmode="numeric" value="${pAmt}" style="flex:1;margin:0" oninput="pAmt=+this.value||0"><button class="btn" onclick="give(1)">➕ إضافة</button><button class="btn r" onclick="give(-1)">➖ خصم</button></div>
-  </div>
-
-  <div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">💌 رسالة تشجيع</h2>
-   <div class="chips">${PRAISE.map((p,i)=>`<button class="chip" onclick="document.getElementById('msg').value=PRAISE[${i}]">${p}</button>`).join('')}</div>
-   <input class="f" id="msg" placeholder="اكتب له كلامًا جميلًا…"><button class="btn p" style="width:100%" onclick="sendMsg()">أرسل 💖</button>
-  </div></div>
-
-  <details class="sec card"><summary>📚 إدارة الدروس (إضافة / حذف)</summary><br>
-   ${lessons.map(l=>`<div class="rw"><div class="em">${esc(l.e||'📘')}</div><div class="nm">${esc(l.title)}<br><small style="color:var(--muted)">${esc(l.subject||'')} · ${l.week===weekKey()?'هذا الأسبوع':'أسبوع '+esc(l.week)} · ${(l.cards||[]).length} بطاقات · ${(l.quiz||[]).length} أسئلة</small></div>${(l.fromFile||l.fromCode)?'<span class="badge">📘 منهج</span>':`<input type="number" value="${l.pts}" onchange="upd({'lessons/${l.id}/pts':+this.value||0})"><button class="x" onclick="delLesson('${l.id}')">🗑</button>`}</div>`).join('')||'<div class="empty">لا توجد دروس</div>'}
-   <br><h3 style="font-size:17px">درس جديد لهذا الأسبوع</h3>
-   <div class="row" style="margin-top:6px"><input class="f" id="le" placeholder="📘" style="width:60px;margin:0;text-align:center"><input class="f" id="lt" placeholder="عنوان الدرس" style="flex:1;margin:0"></div>
-   <div class="row" style="margin-top:8px"><select class="f" id="ls" style="flex:1;margin:0">${SUBJECTS.map(s=>`<option>${s}</option>`).join('')}</select><input class="f" id="lp" type="number" placeholder="العملات" value="30" style="width:100px;margin:0"></div>
-   <label class="l" style="margin-top:10px">البطاقات: كل سطر = الرمز | الكلمة | المعنى</label>
-   <textarea class="f" id="lc" placeholder="🐘 | Elephant | فيل&#10;🦁 | Lion | أسد"></textarea>
-   <label class="l">الأسئلة: كل سطر = السؤال | الإجابة الصحيحة | خطأ | خطأ</label>
-   <textarea class="f" id="lq" placeholder="ما معنى Lion؟ | أسد | فيل | زرافة"></textarea>
-   <button class="btn v" style="width:100%" onclick="addLesson()">أضف الدرس 📚</button>
-  </details>
-
-  <details class="sec card" open><summary>🎯 إدارة المهام (إضافة / حذف)</summary><br>
-   ${tasks.map(t=>`<div class="rw"><div class="em">${esc(t.e||'🎯')}</div><div class="nm">${esc(t.title)}<br><small style="color:var(--muted)">${t.repeat==='daily'?'كل يوم':'مرة واحدة'}</small></div><input type="number" value="${t.pts}" onchange="upd({'tasks/${t.id}/pts':+this.value||0})"><button class="x" onclick="delTask('${t.id}')">🗑</button></div>`).join('')}
-   <br><div class="row"><input class="f" id="te" placeholder="🎯" style="width:60px;margin:0;text-align:center"><input class="f" id="tt" placeholder="المهمة الجديدة" style="flex:1;margin:0"></div>
-   <div class="row" style="margin-top:8px"><input class="f" id="tp" type="number" placeholder="العملات" style="width:100px;margin:0"><select class="f" id="tr" style="flex:1;margin:0"><option value="daily">🔁 كل يوم</option><option value="once">⭐ مرة واحدة</option></select><button class="btn" onclick="addTask()">أضف</button></div>
-  </details>
-
-  <details class="sec card"><summary>🛒 إدارة المتجر (إضافة / حذف / أسعار)</summary><br>
-   ${rewards.map(r=>`<div class="rw"><div class="em">${esc(r.e)}</div><div class="nm">${esc(r.name)}</div><input type="number" value="${r.cost}" onchange="upd({'rewards/${r.id}/cost':+this.value||0})"><button class="x" onclick="delReward('${r.id}')">🗑</button></div>`).join('')}
-   <br><div class="row"><input class="f" id="re" placeholder="🎁" style="width:60px;margin:0;text-align:center"><input class="f" id="rn" placeholder="اسم المكافأة" style="flex:1;margin:0"></div>
-   <div class="row" style="margin-top:8px"><input class="f" id="rc" type="number" placeholder="السعر" style="width:100px;margin:0"><select class="f" id="rcat" style="flex:1;margin:0">${CATS.slice(1).map(c=>`<option value="${c.id}">${c.e} ${c.name}</option>`).join('')}</select><button class="btn" onclick="addReward()">أضف</button></div>
-   <div class="note">عند تغيير السعر يتحدّث عند حمود فورًا.</div>
-  </details>`;
+  const nPend=pendTasks.length+pendLessons.length+orders.length, nRec=list(S.recordings).length;
+  const L=Object.keys(CURRICULUM),doneL=L.filter(id=>(S.lessonDone||{})[id]).length,stars=L.reduce((a,id)=>a+starsOf(id),0);
+  const head=`<div class="top"><div class="brand"><div class="avatar" style="background:var(--blue);box-shadow:0 4px 0 #1E93CF">👨‍👩‍👦</div><div><h1>لوحة الوالدين</h1><small>${db?'مسجّل الدخول: '+me():'نسخة تجريبية'}</small></div></div><button class="iconbtn" onclick="lock()">🔓</button></div>
+  ${presenceBar()}
+  <div class="kpis"><div><b>🪙 ${S.points||0}</b><small>رصيد حمود</small></div><div class="${nPend?'hot':''}" onclick="setPtab('pending')"><b>🔔 ${nPend}</b><small>بانتظار ردّك</small></div><div onclick="setPtab('progress')"><b>📚 ${ar(doneL)}/${ar(L.length)}</b><small>دروس</small></div><div onclick="setPtab('progress')"><b>⭐ ${ar(stars)}</b><small>نجوم</small></div></div>
+  <div class="ptabs">${PTABS.map(([k,e,n])=>`<button class="${ptab===k?'on':''}" onclick="setPtab('${k}')">${e} ${n}${k==='pending'&&nPend?` <i>${nPend}</i>`:k==='rec'&&nRec?` <i class="g">${nRec}</i>`:''}</button>`).join('')}</div>`;
+  let body='';
+  if(ptab==='pending'){
+    body=nPend?`<div class="sec">
+     ${pendLessons.map(d=>{const l=(S.lessons||{})[d.id]||{title:'درس محذوف',pts:0};return `<div class="order"><div class="em">${esc(l.e||'📚')}</div><div class="d"><b>${esc(l.title)}</b><small>أنهى الدرس · ⭐ ${ar(d.score)} من ${ar(d.total)} · +${l.pts} عملة</small></div><button class="btn" onclick="approveLesson('${d.id}')">✅ قبول</button><button class="x" onclick="rejectLesson('${d.id}')">✖</button></div>`}).join('')}
+     ${pendTasks.map(t=>`<div class="order"><div class="em">${esc(t.e||'🎯')}</div><div class="d"><b>${esc(t.title)}</b><small>يقول إنه أنجزها · +${t.pts} عملة</small></div><button class="btn" onclick="approveTask('${t.id}')">✅ قبول</button><button class="x" onclick="rejectTask('${t.id}')">✖</button></div>`).join('')}
+     ${orders.map(o=>`<div class="order"><div class="em">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>طلبه بـ ${o.cost} عملة · ${ago(o.t)}</small></div><button class="btn" onclick="deliver('${o.id}')">🎁 سلّمتُه</button><button class="x" onclick="refund('${o.id}')">إلغاء</button></div>`).join('')}
+    </div>`:'<div class="card empty" style="margin-top:14px">✅ لا يوجد شيء بانتظار ردّك</div>';
+  }
+  if(ptab==='coins'){
+    body=`<div class="parentcols"><div class="sec card"><h2 class="ph">➕ أعطِه عملات أو اخصم</h2>
+     <div class="chips">${EARN_PRESETS.map((p,i)=>`<button class="chip ${pReason===p[1]?'on':''}" onclick="preset(${i})">${p[0]} ${p[1]}</button>`).join('')}</div>
+     <input class="f" id="reason" placeholder="السبب… مثلًا: ساعد أخاه" value="${esc(pReason)}" oninput="pReason=this.value">
+     <div class="pts">${[10,20,50,100,200,500].map(n=>`<button class="${pAmt===n?'on':''}" onclick="pAmt=${n};render()">${n}</button>`).join('')}</div>
+     <div class="row"><input class="f" id="amt" type="number" inputmode="numeric" value="${pAmt}" style="flex:1;margin:0" oninput="pAmt=+this.value||0"><button class="btn" onclick="give(1)">➕ إضافة</button><button class="btn r" onclick="give(-1)">➖ خصم</button></div>
+    </div>
+    <div class="sec card"><h2 class="ph">💌 رسالة تشجيع</h2>
+     <div class="chips">${PRAISE.map((p,i)=>`<button class="chip" onclick="document.getElementById('msg').value=PRAISE[${i}]">${p}</button>`).join('')}</div>
+     <input class="f" id="msg" placeholder="اكتب له كلامًا جميلًا…"><button class="btn p" style="width:100%" onclick="sendMsg()">أرسل 💖</button>
+    </div></div>`;
+  }
+  if(ptab==='progress') body=vProgress();
+  if(ptab==='rec') body=vRecordings()||'<div class="card empty" style="margin-top:14px">🎙️ لا توجد تسجيلات بعد</div>';
+  if(ptab==='tasks'){
+    const tasks=list(S.tasks).sort((a,b)=>(a.ord||0)-(b.ord||0));
+    body=`<div class="sec card"><h2 class="ph">🎯 المهام</h2>
+     ${tasks.map(t=>`<div class="rw"><div class="em">${esc(t.e||'🎯')}</div><div class="nm">${esc(t.title)}<br><small style="color:var(--muted)">${t.repeat==='daily'?'كل يوم':'مرة واحدة'}</small></div><input type="number" value="${t.pts}" onchange="setTaskPts('${t.id}',this.value)"><button class="x" onclick="delTask('${t.id}')">🗑</button></div>`).join('')||'<div class="empty">لا توجد مهام</div>'}
+     <h3 class="ph2">➕ مهمة جديدة</h3>
+     <div class="row"><input class="f" id="te" placeholder="🎯" style="width:60px;margin:0;text-align:center"><input class="f" id="tt" placeholder="اسم المهمة" style="flex:1;margin:0"><input class="f" id="tp" type="number" placeholder="العملات" style="width:90px;margin:0"></div>
+     <div class="seg">${[['daily','🔁 كل يوم'],['once','⭐ مرة واحدة']].map(([k,n])=>`<button class="${newTaskRep===k?'on':''}" onclick="newTaskRep='${k}';document.querySelectorAll('.segt button').forEach(b=>b.classList.toggle('on',b.dataset.k==='${k}'))" data-k="${k}">${n}</button>`).join('')}</div>
+     <button class="btn" style="width:100%" onclick="addTask()">أضف المهمة</button></div>`;
+    body=body.replace('class="seg"','class="seg segt"');
+  }
+  if(ptab==='store'){
+    const rewards=list(S.rewards).sort((a,b)=>(a.cat>b.cat?1:a.cat<b.cat?-1:0)||(a.cost-b.cost));
+    body=`<div class="sec card"><h2 class="ph">➕ هدية جديدة</h2>
+     <div class="row"><input class="f" id="re" placeholder="🎁" style="width:60px;margin:0;text-align:center"><input class="f" id="rn" placeholder="اسم الهدية" style="flex:1;margin:0"><input class="f" id="rc" type="number" placeholder="السعر" style="width:90px;margin:0"></div>
+     <div class="seg segc">${CATS.slice(1).map(c=>`<button class="${newRwCat===c.id?'on':''}" data-k="${c.id}" onclick="newRwCat='${c.id}';document.querySelectorAll('.segc button').forEach(b=>b.classList.toggle('on',b.dataset.k==='${c.id}'))">${c.e} ${c.name}</button>`).join('')}</div>
+     <button class="btn" style="width:100%" onclick="addReward()">أضف الهدية</button></div>
+    <div class="sec card"><h2 class="ph">🛒 الهدايا والأسعار</h2><div class="note" style="margin:-4px 0 6px">غيّر السعر ويتحدّث عند حمود فورًا.</div>
+     ${CATS.slice(1).map(c=>{const rs=rewards.filter(r=>r.cat===c.id);return rs.length?`<h3 class="ph2">${c.e} ${c.name}</h3>`+rs.map(r=>`<div class="rw"><div class="em">${esc(r.e)}</div><div class="nm">${esc(r.name)}</div><input type="number" value="${r.cost}" onchange="setCost('${r.id}',this.value)"><button class="x" onclick="delReward('${r.id}')">🗑</button></div>`).join(''):''}).join('')}</div>`;
+  }
+  if(ptab==='plog'){
+    const F=[['all','الكل'],['ok','✅ قبول'],['no','✖ رفض وإلغاء'],['coins','🪙 عملات'],['edit','✏️ تعديلات']];
+    const KIND={ok:['approve','deliver'],no:['reject','cancel'],coins:['add','deduct'],edit:['task+','task-','reward+','reward-','price','msg']};
+    const ls=list(S.plog).filter(x=>plogF==='all'||KIND[plogF].includes(x.k)).sort((a,b)=>b.t-a.t).slice(0,100);
+    body=`<div class="seg" style="margin-top:12px">${F.map(([k,n])=>`<button class="${plogF===k?'on':''}" onclick="plogF='${k}';render()">${n}</button>`).join('')}</div>
+     <div class="card">${ls.length?ls.map(x=>`<div class="log"><div style="font-size:22px">${esc(x.e||'📝')}</div><div class="d"><b>${esc(x.text)}</b><small>${esc(x.by||'')} · ${ago(x.t)}</small></div></div>`).join(''):'<div class="empty">لا يوجد شيء بعد</div>'}</div>`;
+  }
+  return head+body;
 }
+function setPtab(k){ptab=k;render()}
+function plogAdd(k,e,text){return upd({['plog/'+uid()]:{t:Date.now(),k,e,text,by:me()}}).catch(()=>{})}
+function setTaskPts(id,v){const t=S.tasks[id];v=+v||0;upd({['tasks/'+id+'/pts']:v});plogAdd('price','✏️',`غيّر عملات مهمة «${t.title}» إلى ${v}`)}
+function setCost(id,v){const r=S.rewards[id];v=+v||0;upd({['rewards/'+id+'/cost']:v});plogAdd('price','✏️',`غيّر سعر «${r.name}» إلى ${v}`)}
 
 /* ----- العرض ----- */
 function render(){
@@ -836,30 +862,32 @@ async function give(sign){
   if(!amt)return;
   await changePoints(sign*amt);
   await addLog(sign*amt,reason,sign>0?pE:'➖',sign>0?'earn':'deduct');
+  plogAdd(sign>0?'add':'deduct',sign>0?'➕':'➖',`${sign>0?'أضاف':'خصم'} ${amt} عملة · ${reason}`);
   toast(sign>0?`أُضيفت ${amt} عملة 🪙`:`خُصمت ${amt} عملة`); pReason='';pE='⭐';render();
 }
-async function sendMsg(){const t=document.getElementById('msg').value.trim();if(!t)return;await upd({['msgs/'+uid()]:{text:t,by:me(),t:Date.now(),e:'💖'}});toast('وصلت الرسالة 💌');render()}
+async function sendMsg(){const t=document.getElementById('msg').value.trim();if(!t)return;await upd({['msgs/'+uid()]:{text:t,by:me(),t:Date.now(),e:'💖'}});plogAdd('msg','💌','أرسل رسالة: '+t);toast('وصلت الرسالة 💌');render()}
 async function approveTask(id){
   const t=S.tasks[id]; await changePoints(t.pts); await addLog(t.pts,t.title,t.e||'🎯','earn');
   if(t.repeat==='daily') await upd({['tasks/'+id+'/status']:null,['tasks/'+id+'/lastDone']:today()});
   else await upd({['tasks/'+id]:null});
+  plogAdd('approve','✅',`قبل مهمة «${t.title}» (+${t.pts})`);
   toast('تمّت الموافقة ✅');
 }
-function rejectTask(id){upd({['tasks/'+id+'/status']:null})}
+function rejectTask(id){const t=S.tasks[id];upd({['tasks/'+id+'/status']:null});plogAdd('reject','✖',`رفض مهمة «${t.title}»`)}
 async function approveLesson(id){
   const l=(S.lessons||{})[id], pts=l?l.pts:0;
   if(pts){await changePoints(pts);await addLog(pts,'أنهى درس: '+l.title,l.e||'📚','earn')}
-  await upd({['lessonDone/'+id+'/status']:'done'}); toast('تمّت الموافقة ✅');
+  await upd({['lessonDone/'+id+'/status']:'done'}); plogAdd('approve','✅',`قبل درس «${l?l.title:id}» (+${pts})`); toast('تمّت الموافقة ✅');
 }
-function rejectLesson(id){ask('رفض النتيجة؟ (يستطيع حمود إعادة الدرس)',()=>upd({['lessonDone/'+id]:null}))}
-function deliver(id){upd({['orders/'+id+'/status']:'delivered'});toast('تمّ التسليم 🎁')}
+function rejectLesson(id){ask('رفض النتيجة؟ (يستطيع حمود إعادة الدرس)',()=>{const l=(S.lessons||{})[id];upd({['lessonDone/'+id]:null});plogAdd('reject','✖',`رفض نتيجة درس «${l?l.title:id}»`)})}
+function deliver(id){const o=S.orders[id];upd({['orders/'+id+'/status']:'delivered'});plogAdd('deliver','🎁',`سلّم «${o.name}»`);toast('تمّ التسليم 🎁')}
 function ask(text,fn){window._ask=fn;modal(`<div class="em">❓</div><h3>${esc(text)}</h3><p></p><div class="row"><button class="btn r" onclick="closeModal();window._ask()">نعم</button><button class="btn g" onclick="closeModal()">لا</button></div>`)}
 function refund(id){const o=S.orders[id];ask('إلغاء الطلب وإرجاع '+o.cost+' عملة؟',()=>doRefund(id))}
-async function doRefund(id){const o=S.orders[id];await changePoints(o.cost);await upd({['orders/'+id+'/status']:'cancelled',['log/'+uid()]:{t:Date.now(),amt:o.cost,reason:'أُعيدت العملات: '+o.name,e:'↩️',kind:'refund',by:me()}})}
-function addTask(){const t=tt.value.trim(),p=+tp.value||0;if(!t||!p)return toast('اكتب المهمة وعدد العملات');upd({['tasks/'+uid()]:{e:te.value.trim()||'🎯',title:t,pts:p,repeat:tr.value,ord:Date.now()}})}
-function delTask(id){ask('حذف المهمة؟',()=>upd({['tasks/'+id]:null}))}
-function addReward(){const n=rn.value.trim(),c=+rc.value||0;if(!n||!c)return toast('اكتب الاسم والسعر');upd({['rewards/'+uid()]:{e:re.value.trim()||'🎁',name:n,cost:c,cat:rcat.value,ord:Date.now()}})}
-function delReward(id){ask('حذف المكافأة؟',()=>upd({['rewards/'+id]:null}))}
+async function doRefund(id){const o=S.orders[id];await changePoints(o.cost);await upd({['orders/'+id+'/status']:'cancelled',['log/'+uid()]:{t:Date.now(),amt:o.cost,reason:'أُعيدت العملات: '+o.name,e:'↩️',kind:'refund',by:me()}});plogAdd('cancel','↩️',`ألغى طلب «${o.name}» وأعاد ${o.cost} عملة`)}
+function addTask(){const t=tt.value.trim(),p=+tp.value||0;if(!t||!p)return toast('اكتب المهمة وعدد العملات');upd({['tasks/'+uid()]:{e:te.value.trim()||'🎯',title:t,pts:p,repeat:newTaskRep,ord:Date.now()}});plogAdd('task+','🎯',`أضاف مهمة «${t}» (${p})`);toast('أُضيفت المهمة ✅')}
+function delTask(id){const t=S.tasks[id];ask('حذف المهمة؟',()=>{upd({['tasks/'+id]:null});plogAdd('task-','🗑',`حذف مهمة «${t.title}»`)})}
+function addReward(){const n=rn.value.trim(),c=+rc.value||0;if(!n||!c)return toast('اكتب الاسم والسعر');upd({['rewards/'+uid()]:{e:re.value.trim()||'🎁',name:n,cost:c,cat:newRwCat,ord:Date.now()}});plogAdd('reward+','🎁',`أضاف هدية «${n}» (${c})`);toast('أُضيفت الهدية ✅')}
+function delReward(id){const r=S.rewards[id];ask('حذف الهدية؟',()=>{upd({['rewards/'+id]:null});plogAdd('reward-','🗑',`حذف هدية «${r.name}»`)})}
 function addLesson(){
   const title=lt.value.trim(); if(!title) return toast('اكتب عنوان الدرس');
   const split=s=>s.split('|').map(x=>x.trim());
