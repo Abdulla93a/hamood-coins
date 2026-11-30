@@ -408,6 +408,7 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .recrow b{display:block}.recrow small{color:var(--muted);font-weight:600}
 .dl{display:inline-block;text-decoration:none;margin-top:6px;font-size:14px;padding:8px 12px}
 .fb{font-weight:800;font-size:19px}.fb.ok{color:#14895A}.fb.bad{color:#DB7D22}
+.trialbar{background:#FFF0C2;color:#8A6200;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;margin:8px 0;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -528,6 +529,7 @@ let db=null, S={}, first=true, prevLog=[], prevMsg=[], online=false, user=null;
 const isParent=()=>!!(user&&user.email&&PARENT_EMAILS.includes(user.email.toLowerCase()));
 const isKid=()=>!!(user&&user.email&&user.email.toLowerCase()===KID_EMAIL);
 const isMember=()=>isParent()||isKid();
+const trial=()=>!!db&&isParent()&&!isKid(); // بابا وماما: تجربة فقط، لا يُحفظ شيء
 function getDeep(o,p){return p.split('/').reduce((a,k)=>a&&a[k],o)}
 function setDeep(o,p,v){const ks=p.split('/');let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=='object'||!a[k])a[k]={};a=a[k]});if(v===null)delete a[ks[ks.length-1]];else a[ks[ks.length-1]]=v}
 function saveLocal(){try{const c={...S,lessons:Object.fromEntries(Object.entries(S.lessons||{}).filter(([k,v])=>!v.fromFile&&!v.fromCode))};localStorage.setItem(LKEY,JSON.stringify(c))}catch(e){}onData()}
@@ -785,6 +787,7 @@ function setCat(c){cat=c;render()}
 
 /* ============ أفعال حمود ============ */
 function buy(id){
+  if(trial())return toast('الطلب من حساب حمود فقط 🙂');
   const r=S.rewards[id]; if(!r)return;
   modal(`<div class="em">${esc(r.e)}</div><h3>${esc(r.name)}</h3><p>ستدفع 🪙 ${r.cost} عملة. هل أنت متأكد؟</p>
    <div class="row"><button class="btn y" onclick="confirmBuy('${id}')">نعم، اشترِ! 🛒</button><button class="btn g" onclick="closeModal()">لا</button></div>`);
@@ -798,8 +801,8 @@ async function confirmBuy(id){
   celebrate(r.e); coinSound();
   modal(`<div class="em">🎉</div><h3>مبروك!</h3><p>اشتريتَ ${esc(r.name)}<br>سيسلّمها لك بابا وماما قريبًا</p><button class="btn y" onclick="closeModal()">رائع! 😍</button>`);
 }
-function toggleFav(id){const f=(S.favs||{})[id];upd({['favs/'+id]:f?null:true});if(!f)toast('أُضيفت إلى المفضّلة ❤️')}
-function doneTask(id){upd({['tasks/'+id+'/status']:'pending'});toast('أرسلناها إلى بابا وماما ⏳')}
+function toggleFav(id){if(trial())return toast('المفضّلة يختارها حمود من حسابه 🙂');const f=(S.favs||{})[id];upd({['favs/'+id]:f?null:true});if(!f)toast('أُضيفت إلى المفضّلة ❤️')}
+function doneTask(id){if(trial())return toast('حمود يضغطها من حسابه 🙂');upd({['tasks/'+id+'/status']:'pending'});toast('أرسلناها إلى بابا وماما ⏳')}
 
 /* ============ أفعال الوالدين ============ */
 function checkPin(){const v=document.getElementById('pin').value;if(v===String((S.settings&&S.settings.pin)||'1234')){parentOK=true;try{sessionStorage.setItem('pOK','1')}catch(e){}render()}else{toast('الرقم غير صحيح ❌')}}
@@ -932,8 +935,9 @@ function vLevelMap(){
   const status=d?(d.status==='done'?'✅ أنجزت الدرس وحصلت على العملات':'⏳ أُرسلت نتيجتك إلى بابا وماما'):`أكمل ${n===2?'المهمتين':ar(n)+' مهمات'} لتحصل على 🪙 ${l.pts}`;
   return `<div class="viewer ${SUBJ[l.subj].cls}"><div class="head"><button class="iconbtn" onclick="closeLesson()">→</button><h2>${esc(l.e)} ${esc(l.title)}</h2></div>
   <div class="maphead"><div><b>${esc(SUBJ[l.subj].name)}</b><small>${status}</small></div><div class="mstars">⭐ ${ar(starsOf(v.id))}<small>/${ar(n*3)}</small></div></div>
+  ${trial()?'<div class="trialbar">👀 وضع التجربة لبابا وماما: العب كما تريد، ولا يُحفظ شيء. التقدّم يُحفظ من حساب حمود فقط.</div>':''}
   <div class="lvmap">${l.levels.map((lv,i)=>{
-    const st=p[i], open=i===0||p[i-1]!=null;
+    const st=p[i], open=trial()||i===0||p[i-1]!=null;
     return `<div class="lvrow ${i%2?'r':'l'}"><button class="lvnode ${st!=null?'done':open?'open':'lock'}" ${open?`onclick="startLevel(${i})"`:''}>
       <span class="lvem">${open?lv.e:'🔒'}</span><span class="lvnum">${ar(i+1)}</span></button>
       <div class="lvinfo"><b>${esc(lv.t)}</b><small>${esc(lv.d)}</small><span class="lvst">${st!=null?'⭐'.repeat(st)+'☆'.repeat(3-st):''}</span></div></div>`}).join('')}
@@ -946,7 +950,7 @@ function startLevel(i){
   const l=S.lessons[lessonView.id],lv=l.levels[i];
   lessonView.step='game';lessonView.lv=i;
   app.innerHTML=`<div class="viewer ${SUBJ[l.subj].cls}"><div class="head"><button class="iconbtn" onclick="exitGame()">→</button><h2>${lv.e} ${esc(lv.t)}</h2></div>
-   <div class="gtip" id="gtip"></div><div class="gwrap" id="gw"></div></div>`;
+   ${trial()?'<div class="trialbar">👀 تجربة فقط، لن تُحفظ النتيجة</div>':''}<div class="gtip" id="gtip"></div><div class="gwrap" id="gw"></div></div>`;
   scrollTo({top:0});
   const token={alive:true};curGame=token;
   let mistakes=0;
@@ -967,11 +971,11 @@ function flash(t,k){const tip=document.getElementById('gtip');if(!tip)return;
   clearTimeout(flashT);flashT=setTimeout(()=>{if(tip.dataset.keep!=null){tip.innerHTML=tip.dataset.keep;delete tip.dataset.keep}},1300)}
 async function levelWon(i,stars){
   const id=lessonView.id,l=S.lessons[id],old=prog(id)[i];
-  if(old==null||stars>old){try{await upd({['progress/'+id+'/'+i]:stars})}catch(e){}}
+  if(!trial()&&(old==null||stars>old)){try{await upd({['progress/'+id+'/'+i]:stars})}catch(e){}}
   celebrate('⭐');coinSound();
-  const last=levelsDone(id)===l.levels.length;
+  const last=!trial()&&levelsDone(id)===l.levels.length;
   modal(`<div class="em">${stars===3?'🏆':'🌟'}</div><h3>${pick(PRAISE_OK)}</h3><div class="bigstars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
-   <p>${last?'أنهيت كل مهمات الدرس! 🎉':'فتحت المهمة التالية'}</p>
+   <p>${trial()?'👀 هذه تجربة، والنتيجة لم تُحفظ':last?'أنهيت كل مهمات الدرس! 🎉':'فتحت المهمة التالية'}</p>
    <div class="row">${!last&&i+1<l.levels.length?`<button class="btn v" onclick="closeModal();startLevel(${i+1})">المهمة التالية ◀</button>`:''}
    <button class="btn ${last?'v':'g'}" onclick="closeModal();${last?'finishLesson()':'exitGame()'}">${last?'استلم المكافأة 🪙':'الخريطة 🗺️'}</button></div>`);
 }
@@ -1150,7 +1154,7 @@ GAMES.eidRecord=(el,api)=>{
   };
   el.querySelector('.recagain').onclick=()=>{blob=null;pl.classList.add('hide');af.classList.add('hide');tm.textContent='٠:٠٠';go.click()};
   el.querySelector('.recsend').onclick=async()=>{
-    if(!blob)return;const b=el.querySelector('.recsend');b.disabled=true;b.textContent='⏳ جارٍ الإرسال…';
+    if(!blob)return;if(trial()){toast('👀 تجربة: لم يُرسل التسجيل');setTimeout(api.done,500);return}const b=el.querySelector('.recsend');b.disabled=true;b.textContent='⏳ جارٍ الإرسال…';
     const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
     const id=uid(),rec={lesson:'c_eid',title:EID_TITLE,t:Date.now(),by:me(),secs:Math.round((Date.now()-t0)/1000)};
     try{
