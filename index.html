@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-title" content="عملات حمود">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -209,6 +209,205 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .lessons{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ================= الألعاب ================= */
+.th-ar{--tc:#7B4DFF;--tc2:#FF5A5F;--tc3:#FFC928;--tbg:#F4EEFF}
+.th-math{--tc:#FF9F43;--tc2:#2ECC8A;--tc3:#FFC928;--tbg:#FFF4E0}
+.th-sea{--tc:#1E93CF;--tc2:#20C9C2;--tc3:#FF7F6E;--tbg:#E4F6FD}
+.world{margin-bottom:8px}
+.world h3{font-size:18px;margin:6px 2px 10px;color:var(--tc)}
+.lprog{height:8px;border-radius:6px;background:#ffffff44;margin:5px 0 3px;overflow:hidden}.lprog i{display:block;height:100%;background:#fff;border-radius:6px}
+.c1 .lprog{background:#0001}.c1 .lprog i{background:var(--ink)}
+.maphead{display:flex;justify-content:space-between;align-items:center;background:var(--tc);color:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 5px 0 #0002}
+.maphead b{display:block;font-size:18px}.maphead small{font-weight:600;opacity:.95}
+.mstars{font-size:24px;font-weight:800;white-space:nowrap}.mstars small{font-size:14px;opacity:.8}
+.lvmap{position:relative;padding:14px 0 4px}
+.lvmap:before{content:"";position:absolute;top:30px;bottom:30px;left:50%;border-left:5px dashed #0000001a;transform:translateX(-50%)}
+.lvrow{display:flex;align-items:center;gap:12px;margin:10px 0;position:relative}
+.lvrow.l{flex-direction:row;padding-left:18%}.lvrow.r{flex-direction:row-reverse;padding-right:18%;text-align:left}
+.lvnode{width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;font-size:38px;background:#fff;box-shadow:0 6px 0 #0002;border:5px solid #fff}
+.lvnode.open{background:var(--tc3);animation:pulse 1.6s infinite}
+.lvnode.done{background:var(--tc2)}
+.lvnode.lock{background:#EEE8DA;filter:grayscale(1);opacity:.7}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.lvnum{position:absolute;bottom:-8px;background:var(--ink);color:#fff;border-radius:10px;font-size:13px;padding:0 8px;font-weight:800}
+.lvinfo{background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 3px 0 var(--line);max-width:190px}
+.lvinfo b{display:block;font-size:15px;line-height:1.3}.lvinfo small{color:var(--muted);font-weight:600}
+.lvst{display:block;color:#F5B400;font-size:14px;letter-spacing:1px}
+.gtip{background:#fff;border-radius:18px;padding:10px 14px;font-weight:700;margin-bottom:10px;box-shadow:0 3px 0 var(--line);border-inline-start:6px solid var(--tc);line-height:1.5}
+.gtip b{color:var(--tc2);font-size:1.15em}
+.gwrap{background:var(--tbg);border-radius:26px;padding:14px;min-height:420px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 3px #ffffff}
+.gflash{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:800;padding:12px 26px;border-radius:24px;z-index:80;animation:gfl 1.1s forwards;pointer-events:none;color:#fff;white-space:nowrap}
+.gflash.ok{background:var(--green)}.gflash.bad{background:var(--orange)}
+@keyframes gfl{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+.shake{animation:shk .45s}@keyframes shk{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.popin{animation:popi .45s}@keyframes popi{40%{transform:scale(1.18)}}
+.bigstars{font-size:40px;color:#F5B400;letter-spacing:4px}
+.dots{text-align:center;color:var(--muted);font-weight:800;margin-top:10px}
+.q{font-size:21px;font-weight:800;text-align:center;margin:10px 0 12px;line-height:1.4}
+.qopts{display:grid;gap:10px}.qopts.two{grid-template-columns:1fr 1fr}
+.qopts .opt,.ask .opt{margin:0}
+.nbtn{font-size:34px;font-weight:800;width:84px;height:84px;border-radius:24px;background:#fff;box-shadow:0 5px 0 var(--line);color:var(--ink)}
+.nbtn.right{background:var(--green);color:#fff}.nbtn.wrong{background:#FFD5D6;opacity:.6}
+.ask{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.ask .q{width:100%}.ask .qopts{width:100%}
+/* حرف ع */
+.bigletter{font-size:120px;font-weight:800;color:var(--tc);text-align:center;line-height:1.1;text-shadow:0 6px 0 #0001;cursor:pointer}
+.forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.formcard{background:#fff;border-radius:18px;padding:10px 4px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center}
+.formcard .fl{font-size:40px;font-weight:800;color:var(--tc)}.formcard small{color:var(--muted);font-weight:700;font-size:12px}.formcard .fw{font-size:18px;font-weight:700;min-height:26px}
+.formcard.seen{background:var(--tc3)}
+.ain{color:var(--tc2)}
+.wordwall{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.wchip{background:#fff;border-radius:16px;padding:8px 12px;font-size:22px;font-weight:800;box-shadow:0 3px 0 var(--line);display:flex;align-items:center;gap:6px;color:var(--ink)}
+.wchip small{font-size:11px;color:var(--muted);background:#F6F0E2;border-radius:8px;padding:0 6px}.wchip.seen{background:#E3F8EE}
+.city{background:linear-gradient(#BFE6FF,#E9F6FF 60%,#CFC6B8 60%);border-radius:20px;padding:8px;position:relative;min-height:380px}
+.sky{text-align:center;font-size:26px;opacity:.9}.sun{font-size:34px}
+.street{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.bld{background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+.bld .be{font-size:46px;line-height:1}
+.sign{background:#fff;border:3px solid #6B4E2E;border-radius:8px;padding:0 6px;font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
+.bld.hit .sign{background:var(--tc3);border-color:var(--tc)}.bld.hit .be{filter:drop-shadow(0 0 10px gold)}
+.found{position:absolute;bottom:8px;left:10px;background:#fff;border-radius:12px;padding:2px 10px;font-weight:800}
+.catch{position:relative;height:400px;border-radius:20px;background:linear-gradient(#9FD8FF,#E8F7FF);overflow:hidden;touch-action:none}
+.cscore{position:absolute;top:8px;right:10px;background:#fff;border-radius:12px;padding:2px 10px;font-weight:800;z-index:2}
+.basket{position:absolute;bottom:8px;font-size:58px;transform:translateX(-50%);transition:left .08s linear;z-index:2}
+.fall{position:absolute;font-size:40px;font-weight:800;transform:translateX(-50%);color:#5B5B7A;background:#fff;border-radius:14px;width:54px;height:54px;display:grid;place-items:center;box-shadow:0 3px 0 #0001}
+.arrows{display:flex;justify-content:space-between;margin-top:10px}
+.mpic{font-size:90px;text-align:center;line-height:1.2}
+.mword{display:flex;justify-content:center;align-items:center;font-size:50px;font-weight:800;direction:rtl;gap:2px;margin:6px 0}
+.slot{min-width:70px;height:70px;border:4px dashed var(--tc);border-radius:18px;display:grid;place-items:center;color:var(--tc);font-size:44px;background:#fff}
+.slot.filled{border-style:solid;background:var(--tc3);color:var(--tc2)}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tile{font-size:38px;font-weight:800;width:78px;height:78px;border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--line);color:var(--tc)}
+.mfull{text-align:center;font-size:34px;font-weight:800;min-height:46px}
+.factory{display:flex;flex-direction:column;gap:10px}
+.target{text-align:center;font-size:44px}.target span{display:block;font-size:20px;font-weight:700}.target b{color:var(--tc2);font-size:26px}
+.mold{display:flex;justify-content:center;gap:8px;direction:rtl}
+.ms{width:64px;height:64px;border-radius:16px;background:#fff;border:4px dashed #C9BDF2;display:grid;place-items:center;font-size:36px;font-weight:800;color:var(--tc)}
+.product{text-align:center;font-size:0;font-weight:800;transition:font-size .4s;color:var(--tc)}.product.show{font-size:46px}
+.belt{direction:ltr;background:repeating-linear-gradient(90deg,#5B5B7A 0 20px,#6E6E8E 20px 40px);border-radius:16px;padding:12px 0;overflow:hidden;border:4px solid #3E3E58}
+.beltin{display:flex;gap:12px;width:max-content;animation:beltmv 16s linear infinite}
+@keyframes beltmv{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.btile{width:62px;height:62px;border-radius:14px;background:#fff;font-size:34px;font-weight:800;color:var(--ink);flex:none;box-shadow:0 4px 0 #0003}
+/* العيد */
+.story{text-align:center}.scene{font-size:110px;line-height:1.2;background:#fff;border-radius:26px;padding:10px 0;box-shadow:0 5px 0 var(--line)}
+.stxt{font-size:24px;font-weight:800;line-height:1.7;margin:14px 6px}
+.bubble{background:#fff;border-radius:24px;padding:18px;font-size:23px;font-weight:800;text-align:center;position:relative;box-shadow:0 5px 0 var(--line);margin-bottom:22px;line-height:1.5}
+.bubble:after{content:"";position:absolute;bottom:-16px;left:50%;border:10px solid transparent;border-top:12px solid #fff;transform:translateX(-50%)}
+.chars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.charbtn{background:#fff;border-radius:20px;padding:12px;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+.charbtn span{font-size:46px}.charbtn.right{background:var(--green);color:#fff}.charbtn.wrong{opacity:.45}
+.hood{position:relative;height:360px;border-radius:22px;background:#CDEBC0;overflow:hidden}
+.road{position:absolute;background:#E9DCC0}.road.r1{left:0;right:0;top:46%;height:44px}.road.r2{top:0;bottom:0;left:46%;width:44px}
+.place{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:6px 10px;font-weight:800;font-size:13px;box-shadow:0 4px 0 #0002;display:flex;flex-direction:column;align-items:center;color:var(--ink);max-width:120px}
+.place span{font-size:44px}
+.walker{position:absolute;transform:translate(-50%,-50%);font-size:40px;transition:left 1s ease,top 1s ease;z-index:3;filter:drop-shadow(0 3px 2px #0003)}
+.kid{position:absolute;font-size:44px;background:none;transform:translateX(-50%);z-index:4}.kid i{display:block;font-style:normal;font-size:20px}.kid.got{filter:drop-shadow(0 0 8px gold)}
+.mission{background:#fff;border-radius:18px;padding:12px;font-weight:700;margin-top:10px;box-shadow:0 3px 0 var(--line);line-height:1.6}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mcard{aspect-ratio:3/4;border-radius:16px;background:var(--tc);position:relative;perspective:600px;color:var(--ink);font-weight:800}
+.mcard .back,.mcard .front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;backface-visibility:hidden;transition:transform .4s}
+.mcard .back{font-size:36px;background:var(--tc);color:#fff}
+.mcard .front{background:#fff;transform:rotateY(180deg);font-size:13px}.mcard .front b{font-size:36px}
+.mcard.flip .back{transform:rotateY(180deg)}.mcard.flip .front{transform:rotateY(0)}
+.mcard.match .front{background:#E3F8EE}
+.timeline{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.tslot{min-height:46px;border:3px dashed #D6CCEF;border-radius:16px;display:flex;align-items:center;gap:8px;padding:6px 10px;font-weight:700;background:#ffffff80;line-height:1.4}
+.tslot span{width:28px;height:28px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;flex:none;font-weight:800}
+.tslot b{font-size:24px}.tslot.fill{border-style:solid;border-color:var(--tc2);background:#fff}
+.evpool{display:grid;gap:8px}
+.evcard{background:#fff;border-radius:16px;padding:10px;font-weight:700;font-size:16px;box-shadow:0 4px 0 var(--line);display:flex;align-items:center;gap:8px;text-align:start;color:var(--ink);line-height:1.4}
+.evcard b{font-size:28px}
+/* الرياضيات */
+.eq{text-align:center;font-size:44px;font-weight:800;margin:4px 0 10px;color:var(--ink)}.eq .q{color:var(--tc);display:inline;font-size:44px}
+.cubes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cube{width:52px;height:52px;border-radius:10px;background:var(--c);box-shadow:inset -6px -6px 0 #0002,0 4px 0 #0002;position:relative}
+.cube.x{opacity:.35;transform:scale(.85)}.cube.x:after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:#D63A3F;font-weight:800}
+.shop{background:#FFF8EC;border-radius:20px;padding:8px;position:relative;border:4px solid #F2C98A}
+.awning{height:22px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#FF5A5F 0 22px,#fff 22px 44px);margin:-8px -8px 8px}
+.customer{font-size:50px;display:flex;align-items:center;gap:8px}.sb{font-size:17px;font-weight:800;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 3px 0 var(--line)}
+.shelf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#E9C48E;border-radius:14px;padding:8px;margin:8px 0}
+.fruit{font-size:40px;background:none;transition:transform .4s,opacity .4s}.fruit.gone{transform:translateY(60px) scale(.3);opacity:0;pointer-events:none}
+.bag{font-size:44px;text-align:center}.bag b{font-size:28px;margin-inline-start:6px}
+.calc{margin-top:8px}
+.kpshow{text-align:center;font-size:40px;font-weight:800;margin-bottom:8px}.kpval{display:inline-block;min-width:70px;background:#fff;border-radius:14px;padding:0 10px;color:var(--tc);border:3px solid var(--tc3)}.kpval.okv{background:var(--green);color:#fff}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:300px;margin:0 auto}
+.kp button{height:58px;border-radius:16px;background:#fff;font-size:28px;font-weight:800;box-shadow:0 4px 0 var(--line);color:var(--ink)}.kp .kpok{background:var(--green);color:#fff}
+.rail{background:linear-gradient(#BFE6FF 70%,#9C8F80 70%);border-radius:20px;padding:10px;overflow:hidden;position:relative;min-height:170px}
+.station{background:#fff;border-radius:12px;display:inline-block;padding:2px 10px;font-weight:800}
+.train{display:flex;align-items:flex-end;gap:4px;margin-top:14px;direction:ltr;transition:transform 1s ease-in}.train.go{transform:translateX(130%)}
+.eng{font-size:56px}.cars{display:flex;gap:4px}
+.car{background:#FF9F43;border-radius:10px;padding:4px;display:grid;grid-template-columns:repeat(2,22px);gap:2px;box-shadow:0 4px 0 #0002}
+.pax{font-size:20px;transition:transform .4s,opacity .4s}.pax.leave{transform:translateY(-40px);opacity:0}
+.vsub{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:42px;font-weight:800;background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 4px 0 var(--line);line-height:1.15}
+.vsub i{font-style:normal;margin-right:12px;color:var(--tc)}.vline{width:100%;border-top:4px solid var(--ink);margin:2px 0}.vans{color:var(--tc2)}
+.vwrap,.cq{text-align:center;margin-top:10px}
+.robot{display:flex;align-items:center;justify-content:center;gap:16px}
+.rbody{font-size:90px}.rbody.work{animation:wob .3s infinite}.rbody.dance{animation:dnc .5s 3}
+@keyframes wob{50%{transform:rotate(6deg)}}@keyframes dnc{50%{transform:translateY(-16px) rotate(-8deg)}}
+.battery{display:flex;flex-direction:column-reverse;gap:3px;border:4px solid var(--ink);border-radius:10px;padding:4px;background:#fff}
+.cell{width:46px;height:14px;border-radius:4px;background:var(--green);transition:background .3s}.cell.used{background:#E5E5E5}
+.castle{position:relative;background:linear-gradient(#FFE7B8,#FFD18A);border-radius:20px;padding:14px 8px 54px}
+.doors{display:flex;gap:4px;justify-content:space-between}
+.door{flex:1;text-align:center;background:#B07A4A;border-radius:30px 30px 6px 6px;padding:8px 0;color:#fff;font-weight:800;box-shadow:inset 0 -6px 0 #0002}
+.door span{font-size:30px;display:block}.door.open{background:#7CD9A5}.door.treasure{background:#7B4DFF}
+.hero{position:absolute;bottom:8px;font-size:40px;transition:right .8s ease;right:4%}
+/* البحر */
+.sea{position:relative;height:380px;border-radius:22px;background:linear-gradient(#5CC6F2,#1E7FB8 70%,#155E8C);overflow:hidden}
+.sand{position:absolute;bottom:0;left:0;right:0;height:46px;background:#F2D9A4;border-radius:50% 50% 0 0/30% 30% 0 0}
+.bubbles{position:absolute;left:20%;color:#fff;opacity:.6;font-size:20px;animation:bub 4s linear infinite}@keyframes bub{from{top:100%}to{top:-10%}}
+.crit{position:absolute;transform:translate(-50%,-50%);font-size:46px;background:none;animation:swim 3s ease-in-out infinite;display:flex;flex-direction:column;align-items:center}
+@keyframes swim{50%{transform:translate(-50%,-60%)}}
+.cname{display:none;font-size:13px;font-weight:800;background:#fff;color:var(--ink);border-radius:10px;padding:0 6px;white-space:nowrap}.crit.seen .cname{display:block}
+.seecount{position:absolute;top:8px;right:10px;background:#fff;border-radius:12px;padding:2px 10px;font-weight:800}
+.bmap{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:393/508;border-radius:22px;background:#C6ECFF url(bahrain-map.png) center/100% 100% no-repeat;overflow:hidden}
+.bmap svg{position:absolute;inset:0;width:100%;height:100%}
+.mlab{position:absolute;font-weight:800;color:#8A6A33;font-size:16px}.mlab.sm{font-size:12px}
+.gulf{position:absolute;bottom:8px;left:10px;color:#fff;font-weight:800;opacity:.85}
+.mnote{position:absolute;top:6px;left:8px;font-size:11px;background:#fff;border-radius:8px;padding:0 6px;color:var(--muted);font-weight:700}
+.mpin{position:absolute;transform:translate(-50%,-100%);font-size:20px;background:#fff;border-radius:50% 50% 50% 0;width:36px;height:36px;border:2px solid #1E93CF;display:grid;place-items:center;box-shadow:0 4px 0 #0003;animation:pulse 1.8s infinite}
+.mpin.seen{animation:none;background:var(--tc3)}
+.infocard{background:#fff;border-radius:18px;padding:12px;margin-top:10px;box-shadow:0 3px 0 var(--line);min-height:20px}
+.infocard:empty{display:none}.infocard b{font-size:19px;display:block}.infocard p{margin:4px 0 0;line-height:1.6;font-weight:600}
+.gov{display:inline-block;background:#E2F4FD;color:#1E93CF;border-radius:10px;padding:0 8px;font-weight:800;font-size:13px}
+.postcard{background:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 5px 0 var(--line);border:4px solid var(--tc3);margin-bottom:12px}
+.postcard span{font-size:70px}.postcard p{font-size:19px;font-weight:700;line-height:1.7;margin:6px 0 0}
+.beach{position:relative;height:360px;border-radius:22px;background:linear-gradient(#7FD1F0 0 28%,#F2D9A4 28%);overflow:hidden}
+.waves{position:absolute;top:24%;left:0;right:0;height:16px;background:repeating-radial-gradient(circle at 10px -4px,#fff 0 8px,transparent 9px 20px);opacity:.8}
+.bin{position:absolute;top:8px;left:10px;font-size:34px;background:#fff;border-radius:14px;padding:0 10px}.bin b{font-size:18px}
+.litter{position:absolute;font-size:40px;background:none;transition:transform .5s,opacity .5s}.litter.gone{transform:translate(-200px,-200px) scale(.2);opacity:0;pointer-events:none}
+.lens{width:150px;height:150px;border-radius:50%;border:10px solid #6B4E2E;background:#fff;margin:0 auto 8px;display:grid;place-items:center;font-size:62px;white-space:nowrap;overflow:hidden;line-height:1;box-shadow:0 6px 0 #0002}
+.rescue{position:relative;height:320px;border-radius:22px;background:linear-gradient(#5CC6F2,#1E7FB8)}
+.turtle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:80px;transition:transform 1.2s}.turtle.free{transform:translate(-50%,-50%) scale(1.3) rotate(-10deg)}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin-bottom:10px}
+.pstats div{background:#FFF8E1;border-radius:14px;padding:8px 2px}.pstats b{display:block;font-size:18px}.pstats small{color:var(--muted);font-weight:700;font-size:12px}
+.psub{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0}
+@media (max-width:420px){.street{grid-template-columns:repeat(3,minmax(0,1fr))}.forms{grid-template-columns:repeat(2,minmax(0,1fr))}.lvrow.l{padding-left:4%}.lvrow.r{padding-right:4%}.nbtn{width:72px;height:72px;font-size:30px}}
+
+
+/* خط واضح للكلمات المشكولة: الحركات لا تتداخل مع الحروف */
+.wchip,.sign,.mword,.mfull,.formcard .fw,.tile,.ms,.btile,.target b,.product,.fall,.slot{font-family:'Noto Naskh Arabic','Baloo Bhaijaan 2',serif;font-weight:700}
+.wchip{font-size:24px;line-height:2;padding:4px 12px}
+.sign{line-height:1.9;padding:2px 8px;font-size:19px}
+.mword{line-height:2.1;font-size:48px}
+.mfull{line-height:2;font-size:36px}
+.formcard .fw{font-size:22px;line-height:2}
+
+/* القراءة والتسجيل */
+.readbook{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 var(--line)}
+.readbook h3{text-align:center;color:#D63A3F;font-family:'Noto Naskh Arabic',serif;font-size:28px;margin-bottom:6px}
+.rline{font-family:'Noto Naskh Arabic',serif;font-weight:600;font-size:23px;line-height:2.2;margin:6px 0;padding:4px 10px;border-radius:14px;cursor:pointer;border:2px dashed transparent}
+.rline .rpic{font-size:22px;margin-inline-end:6px}
+.rline.read{background:#E3F8EE;border-color:#2ECC8A}
+.recbox{background:#fff;border-radius:22px;padding:14px;margin-top:12px;box-shadow:0 4px 0 var(--line);text-align:center}
+.rectime{font-size:36px;font-weight:800;color:var(--tc);margin-bottom:8px}
+.recbox audio{width:100%;margin:10px 0}
+.btn.pulse{animation:pulse 1s infinite}
+.recrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.recrow b{display:block}.recrow small{color:var(--muted);font-weight:600}
+.dl{display:inline-block;text-decoration:none;margin-top:6px;font-size:14px;padding:8px 12px}
+.fb{font-weight:800;font-size:19px}.fb.ok{color:#14895A}.fb.bad{color:#DB7D22}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -242,7 +441,7 @@ const FIREBASE_CONFIG = {
 const PARENT_EMAILS = ['abdulla33840@gmail.com','fatima.marh99n@gmail.com','fatimamarh99n@gmail.com'];
 const KID_EMAIL = 'ahmed193aaaa@gmail.com';
 const ROOT = 'hamood';
-const LKEY = 'hamood_demo_v5';
+const LKEY = 'hamood_demo_v6';
 
 /* ============ البيانات الافتراضية ============ */
 const CATS = [
@@ -294,42 +493,7 @@ const level=()=>{const e=S.earned||0;return{n:Math.floor(e/1000)+1,p:(e%1000)/10
 const pad2=n=>String(n).padStart(2,'0');
 
 const C=(e,w,m)=>({e,w,m}), Q=(q,a,...o)=>({q,a,o});
-function seedLessons(){
-  const w=weekKey(), t=Date.now(); let n=0;
-  const L=(title,subject,e,cards,quiz)=>({title,subject,e,pts:30,week:w,t:t+(n++),cards,quiz});
-  return {
-    l1:L('الحيوانات - Animals','اللغة الإنجليزية','🦁',
-      [C('🐘','Elephant','فيل'),C('🦁','Lion','أسد'),C('🐯','Tiger','نمر'),C('🦒','Giraffe','زرافة'),C('🐔','Hen','دجاجة'),C('🐱','Cat','قطة'),C('🐶','Dog','كلب'),C('🐴','Horse','حصان'),C('🐟','Fish','سمكة'),C('🐦','Bird','طائر')],
-      [Q('ما معنى كلمة Lion؟','أسد','فيل','زرافة'),Q('🐘 ما اسمه بالإنجليزية؟','Elephant','Tiger','Hen'),Q('أكمل الكلمة: 🐱 C _ T','A','O','E'),Q('أكمل الكلمة: 🐶 D _ G','O','A','U'),Q('ما معنى كلمة Horse؟','حصان','قطة','سمكة'),Q('أكمل الكلمة: 🐟 F _ SH','I','E','A')]),
-    l2:L('جمع الأعداد الكبيرة','الرياضيات','➕',
-      [C('🔢','18 + 33 = 51','8 + 3 = 11، نكتب 1 ونحمل 1، ثم 1 + 3 + 1 = 5'),C('🔢','25 + 14 = 39','5 + 4 = 9، ثم 2 + 1 = 3'),C('🔢','47 + 26 = 73','7 + 6 = 13، نكتب 3 ونحمل 1، ثم 4 + 2 + 1 = 7'),C('🔢','30 + 45 = 75','0 + 5 = 5، ثم 3 + 4 = 7')],
-      [Q('18 + 33 = ؟','51','50','61'),Q('24 + 15 = ؟','39','38','49'),Q('36 + 27 = ؟','63','53','62'),Q('45 + 40 = ؟','85','80','95')]),
-    l3:L('الألوان - Colors','اللغة الإنجليزية','🎨',
-      [C('🔴','Red','أحمر'),C('🔵','Blue','أزرق'),C('🟢','Green','أخضر'),C('🟡','Yellow','أصفر'),C('⚫','Black','أسود'),C('⚪','White','أبيض'),C('🟠','Orange','برتقالي'),C('🩷','Pink','وردي'),C('🟣','Purple','بنفسجي'),C('🟤','Brown','بنّي')],
-      [Q('ما معنى كلمة Green؟','أخضر','أحمر','أزرق'),Q('🟡 ما اسمه بالإنجليزية؟','Yellow','Red','Black'),Q('أكمل الكلمة: 🔴 R _ D','E','A','I'),Q('أكمل الكلمة: 🔵 BL _ E','U','O','A'),Q('ما معنى كلمة Purple؟','بنفسجي','بنّي','وردي')]),
-    l4:L('الجمع والطرح معًا','الرياضيات','🧮',
-      [C('🧮','5 + 19 - 3 = 21','5 + 19 = 24، ثم 24 - 3 = 21'),C('🧮','12 + 8 - 5 = 15','12 + 8 = 20، ثم 20 - 5 = 15'),C('🧮','30 - 10 + 6 = 26','30 - 10 = 20، ثم 20 + 6 = 26'),C('🧮','50 - 25 + 5 = 30','50 - 25 = 25، ثم 25 + 5 = 30')],
-      [Q('5 + 19 - 3 = ؟','21','22','19'),Q('10 + 15 - 5 = ؟','20','25','15'),Q('40 - 20 + 7 = ؟','27','37','23'),Q('9 + 9 - 8 = ؟','10','11','8')]),
-    l5:L('الفواكه - Fruits','اللغة الإنجليزية','🍎',
-      [C('🍎','Apple','تفاحة'),C('🍌','Banana','موزة'),C('🍊','Orange','برتقالة'),C('🍇','Grapes','عنب'),C('🍓','Strawberry','فراولة'),C('🍉','Watermelon','بطيخ'),C('🥭','Mango','مانجو'),C('🍋','Lemon','ليمون')],
-      [Q('🍌 ما اسمها بالإنجليزية؟','Banana','Apple','Mango'),Q('أكمل الكلمة: 🍎 A _ PLE','P','B','L'),Q('ما معنى كلمة Grapes؟','عنب','فراولة','ليمون'),Q('أكمل الكلمة: 🥭 M _ NGO','A','O','E'),Q('🍉 ما اسمه بالإنجليزية؟','Watermelon','Lemon','Orange')]),
-    l6:L('أجزاء الجسم - Body','اللغة الإنجليزية','👃',
-      [C('👁️','Eye','عين'),C('👂','Ear','أذن'),C('👃','Nose','أنف'),C('👄','Mouth','فم'),C('✋','Hand','يد'),C('🦶','Foot','قدم'),C('🦷','Tooth','سِنّ'),C('💇','Hair','شَعر')],
-      [Q('ما معنى كلمة Nose؟','أنف','أذن','فم'),Q('✋ ما اسمها بالإنجليزية؟','Hand','Foot','Hair'),Q('أكمل الكلمة: 👂 E _ R','A','O','I'),Q('أكمل الكلمة: 👁️ E _ E','Y','A','I'),Q('ما معنى كلمة Foot؟','قدم','يد','سِنّ')]),
-    l7:L('أشياء من حولي - Things','اللغة الإنجليزية','🎒',
-      [C('📕','Book','كتاب'),C('✏️','Pencil','قلم رصاص'),C('🎒','Bag','حقيبة'),C('🪑','Chair','كرسي'),C('🚪','Door','باب'),C('🛏️','Bed','سرير'),C('⚽','Ball','كرة'),C('🚗','Car','سيارة')],
-      [Q('🎒 ما اسمها بالإنجليزية؟','Bag','Bed','Ball'),Q('ما معنى كلمة Door؟','باب','سرير','كرسي'),Q('أكمل الكلمة: 📕 B _ OK','O','A','E'),Q('أكمل الكلمة: 🚗 C _ R','A','U','O'),Q('أكمل الكلمة: ⚽ B _ LL','A','E','I')]),
-    l8:L('أكمل الكلمة - Missing Letter','اللغة الإنجليزية','🔤',
-      [C('🐝','B _ E → BEE','الحرف الناقص: E · نحلة'),C('☀️','S _ N → SUN','الحرف الناقص: U · شمس'),C('🌙','M _ ON → MOON','الحرف الناقص: O · قمر'),C('⭐','ST _ R → STAR','الحرف الناقص: A · نجمة'),C('🐸','FR _ G → FROG','الحرف الناقص: O · ضفدع'),C('🧢','H _ T → HAT','الحرف الناقص: A · قبعة')],
-      [Q('أكمل الكلمة: 🐝 B _ E','E','A','I'),Q('أكمل الكلمة: ☀️ S _ N','U','A','O'),Q('أكمل الكلمة: 🌙 M _ ON','O','A','E'),Q('أكمل الكلمة: ⭐ ST _ R','A','O','E'),Q('أكمل الكلمة: 🐸 FR _ G','O','A','I'),Q('أكمل الكلمة: 🧢 H _ T','A','O','I')]),
-    l9:L('طرح الأعداد الكبيرة','الرياضيات','➖',
-      [C('🔢','52 - 18 = 34','2 أصغر من 8، نستلف: 12 - 8 = 4، ثم 4 - 1 = 3'),C('🔢','45 - 23 = 22','5 - 3 = 2، ثم 4 - 2 = 2'),C('🔢','60 - 25 = 35','نستلف: 10 - 5 = 5، ثم 5 - 2 = 3'),C('🔢','71 - 36 = 35','نستلف: 11 - 6 = 5، ثم 6 - 3 = 3')],
-      [Q('52 - 18 = ؟','34','36','44'),Q('80 - 35 = ؟','45','55','35'),Q('64 - 22 = ؟','42','44','32'),Q('90 - 47 = ؟','43','53','47')]),
-    l10:L('مسائل حسابية','الرياضيات','🧠',
-      [C('🍎','15 + 8 - 4 = 19','عندي 15 تفاحة، أخذت 8، ثم أكلت 4'),C('🎈','20 - 7 + 5 = 18','عندي 20 بالونًا، طار 7، ثم اشترينا 5'),C('🪙','25 + 10 - 5 = 30','عندي 25 عملة، أخذت 10، ثم صرفت 5')],
-      [Q('مع حمود 25 عملة، أخذ 10 ثم صرف 5. كم بقي معه؟','30','40','20'),Q('في الصف 18 طالبًا، دخل 6 وخرج 4. كم طالبًا الآن؟','20','22','28'),Q('عندي 33 قلمًا، أعطيت أخي 13. كم بقي معي؟','20','46','23')]),
-  };
-}
+function seedLessons(){return {}}
 function seedData(){
   const rewards={};
   DEFAULT_REWARDS.forEach((r,i)=>{rewards['r'+String(i).padStart(3,'0')]={cat:r[0],e:r[1],name:r[2],cost:r[3],ord:i}});
@@ -337,10 +501,11 @@ function seedData(){
   const tasks={};
   [['🛏️','رتّب غرفتك',15,'daily','t0'],['🧹','ساعد في ترتيب المنزل',20,'daily','t4'],['🪥','نظّف أسنانك صباحًا ومساءً',10,'daily','t2'],['📖','أنجز واجباتك المدرسية',25,'daily','t3']]
    .forEach((t,i)=>tasks[t[4]]={e:t[0],title:t[1],pts:t[2],repeat:t[3],ord:i});
-  return {points:0,earned:0,rewards,tasks,lessons:seedLessons(),settings:{pin:'1234'},seeded:true,seedVer:3};
+  return {points:0,earned:0,rewards,tasks,lessons:seedLessons(),settings:{pin:'1234'},seeded:true,seedVer:4};
 }
 function migrate(){ // تحديث البيانات الموجودة إلى الإصدار 3
-  const u={'seedVer':3};
+  const u={'seedVer':4};
+  Object.keys(S.lessons||{}).filter(k=>/^l\d+$/.test(k)).forEach(k=>{u['lessons/'+k]=null});
   if((S.seedVer||1)<2){
     u['tasks/t1']=null; u['tasks/t4']={e:'🧹',title:'ساعد في ترتيب المنزل',pts:20,repeat:'daily',ord:1};
     NEW_REWARDS.forEach((r,i)=>{u['rewards/n'+String(i).padStart(3,'0')]={cat:r[0],e:r[1],name:r[2],cost:r[3],ord:100+i}});
@@ -354,7 +519,8 @@ function migrate(){ // تحديث البيانات الموجودة إلى ال�
 
 /* ============ دروس من ملف lessons.json (يضيفها Claude) ============ */
 let FILE_LESSONS={}, RAW={};
-function mergeFile(){S.lessons={...FILE_LESSONS,...(S.lessons||{})}}
+const OLD_LESSON=/^(l\d+|f\d+)$/;
+function mergeFile(){const own=Object.fromEntries(Object.entries(S.lessons||{}).filter(([k,v])=>!v.fromCode&&!v.fromFile&&!OLD_LESSON.test(k)));S.lessons={...own,...curriculumLessons()}}
 fetch('lessons.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{FILE_LESSONS=j||{};Object.values(FILE_LESSONS).forEach(l=>l.fromFile=true);if(S&&(S.seeded||!db)){mergeFile();if(!lessonView)render()}}).catch(()=>{});
 
 /* ============ التخزين والمزامنة ============ */
@@ -364,7 +530,7 @@ const isKid=()=>!!(user&&user.email&&user.email.toLowerCase()===KID_EMAIL);
 const isMember=()=>isParent()||isKid();
 function getDeep(o,p){return p.split('/').reduce((a,k)=>a&&a[k],o)}
 function setDeep(o,p,v){const ks=p.split('/');let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=='object'||!a[k])a[k]={};a=a[k]});if(v===null)delete a[ks[ks.length-1]];else a[ks[ks.length-1]]=v}
-function saveLocal(){try{const c={...S,lessons:Object.fromEntries(Object.entries(S.lessons||{}).filter(([k,v])=>!v.fromFile))};localStorage.setItem(LKEY,JSON.stringify(c))}catch(e){}onData()}
+function saveLocal(){try{const c={...S,lessons:Object.fromEntries(Object.entries(S.lessons||{}).filter(([k,v])=>!v.fromFile&&!v.fromCode))};localStorage.setItem(LKEY,JSON.stringify(c))}catch(e){}onData()}
 function upd(obj){
   if(db) return db.ref(ROOT).update(obj).catch(e=>{toast('ليست لديك صلاحية ❌');throw e});
   Object.entries(obj).forEach(([p,v])=>setDeep(S,p,v)); saveLocal(); return Promise.resolve();
@@ -394,7 +560,7 @@ function start(){
         db.ref(ROOT).on('value',snap=>{
           S=snap.val()||{}; mergeFile();
           if(!S.seeded&&isParent()){db.ref(ROOT).update(seedData());return}
-          if((S.seedVer||1)<3&&isParent()){db.ref(ROOT).update(migrate());return}
+          if((S.seedVer||1)<4&&isParent()){db.ref(ROOT).update(migrate());return}
           onData();
         });
       }
@@ -457,20 +623,25 @@ function vHome(){
 function lessonRow(l,i){
   const d=(S.lessonDone||{})[l.id];
   const st=d?(d.status==='done'?'<span class="done">✅ أنجزته</span>':'<span class="done" style="color:#A87900">⏳ بانتظار الموافقة</span>'):'';
-  return `<div class="lesson c${i%6}" onclick="openLesson('${l.id}')">${st}<div class="tile">${esc(l.e||'📘')}</div><div class="info"><span class="pill">الدرس ${pad2(i+1)} · ${esc(l.subject||'')}</span><b>${esc(l.title)}</b><small>🪙 ${l.pts} عملة عند الإنجاز</small></div><div class="go">◀</div></div>`;
+  const lv=l.levels?`<div class="lprog"><i style="width:${levelsDone(l.id)/l.levels.length*100}%"></i></div><small>⭐ ${ar(starsOf(l.id))} · ${ar(levelsDone(l.id))}/${ar(l.levels.length)} مهمات · 🪙 ${l.pts} عملة</small>`:`<small>🪙 ${l.pts} عملة عند الإنجاز</small>`;
+  return `<div class="lesson c${i%6}" onclick="openLesson('${l.id}')">${st}<div class="tile">${esc(l.e||'📘')}</div><div class="info"><span class="pill">الدرس ${ar(pad2(i+1))} · ${esc(l.subject||'')}</span><b>${esc(l.title)}</b>${lv}</div><div class="go">◀</div></div>`;
 }
 function vLearn(){
   if(lessonView) return vLesson();
   const all=list(S.lessons).sort((a,b)=>(a.t||0)-(b.t||0));
-  const w=weekKey(), cur=all.filter(l=>l.week===w), old=all.filter(l=>l.week!==w).reverse();
-  return header()+`<div class="sec"><h2>📚 دروس هذا الأسبوع</h2>${cur.length?'<div class="lessons">'+cur.map(lessonRow).join('')+'</div>':'<div class="card empty">لا توجد دروس هذا الأسبوع بعد 📭</div>'}</div>`+
-  (old.length?`<div class="sec"><h2>🗂️ دروس سابقة</h2><div class="lessons">${old.map((l,i)=>lessonRow(l,i+cur.length)).join('')}</div></div>`:'')+
-  `<div class="note">ادرس البطاقات، ثم أجب عن أسئلة الاختبار، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`;
+  const cur=all.filter(l=>l.levels).sort((a,b)=>a.ord-b.ord), extra=all.filter(l=>!l.levels);
+  let n=0;
+  const worlds=Object.entries(SUBJ).map(([k,sj])=>{const ls=cur.filter(l=>l.subj===k);if(!ls.length)return'';
+    return `<div class="world ${sj.cls}"><h3>${sj.e} عالم ${sj.name}</h3><div class="lessons">${ls.map(l=>lessonRow(l,n++)).join('')}</div></div>`}).join('');
+  return header()+`<div class="sec"><h2>📚 دروس هذا الأسبوع</h2>${worlds||'<div class="card empty">لا توجد دروس بعد 📭</div>'}</div>`+
+  (extra.length?`<div class="sec"><h2>🗂️ دروس إضافية</h2><div class="lessons">${extra.map(l=>lessonRow(l,n++)).join('')}</div></div>`:'')+
+  `<div class="note">العب مهمات كل درس واجمع النجوم ⭐، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`;
 }
-function openLesson(id){const l=S.lessons[id];if(!l)return;lessonView={id,step:'cards',i:0,qi:0,score:0,answered:false,opts:null};render();scrollTo({top:0})}
-function closeLesson(){lessonView=null;render()}
+function openLesson(id){const l=S.lessons[id];if(!l)return;if(l.levels){lessonView={id,step:'map'};render();scrollTo({top:0});return}lessonView={id,step:'cards',i:0,qi:0,score:0,answered:false,opts:null};render();scrollTo({top:0})}
+function closeLesson(){if(curGame)curGame.alive=false;curGame=null;lessonView=null;render()}
 function vLesson(){
   const v=lessonView,l=S.lessons[v.id];if(!l){lessonView=null;return vLearn()}
+  if(l.levels) return vLevelMap();
   const cards=l.cards||[],quiz=l.quiz||[];
   const head=`<div class="viewer"><div class="head"><button class="iconbtn" onclick="closeLesson()">→</button><h2>${esc(l.e||'')} ${esc(l.title)}</h2></div>`;
   if(v.step==='cards'){
@@ -552,6 +723,7 @@ function vParent(){
    ${orders.map(o=>`<div class="order"><div class="em">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>اشتراه بـ ${o.cost} عملة · ${ago(o.t)}</small></div><button class="btn" onclick="deliver('${o.id}')">سلّمتُه</button><button class="x" onclick="refund('${o.id}')">إلغاء</button></div>`).join('')}
   </div>`:''}
 
+  ${vProgress()}${vRecordings()}
   <div class="parentcols"><div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">➕ أعطِه عملات</h2>
    <div class="chips">${EARN_PRESETS.map((p,i)=>`<button class="chip ${pReason===p[1]?'on':''}" onclick="preset(${i})">${p[0]} ${p[1]}</button>`).join('')}</div>
    <input class="f" id="reason" placeholder="السبب… مثلًا: ساعد أخاه" value="${esc(pReason)}" oninput="pReason=this.value">
@@ -565,7 +737,7 @@ function vParent(){
   </div></div>
 
   <details class="sec card"><summary>📚 إدارة الدروس (إضافة / حذف)</summary><br>
-   ${lessons.map(l=>`<div class="rw"><div class="em">${esc(l.e||'📘')}</div><div class="nm">${esc(l.title)}<br><small style="color:var(--muted)">${esc(l.subject||'')} · ${l.week===weekKey()?'هذا الأسبوع':'أسبوع '+esc(l.week)} · ${(l.cards||[]).length} بطاقات · ${(l.quiz||[]).length} أسئلة</small></div>${l.fromFile?'<span class="badge">🤖 تلقائي</span>':`<input type="number" value="${l.pts}" onchange="upd({'lessons/${l.id}/pts':+this.value||0})"><button class="x" onclick="delLesson('${l.id}')">🗑</button>`}</div>`).join('')||'<div class="empty">لا توجد دروس</div>'}
+   ${lessons.map(l=>`<div class="rw"><div class="em">${esc(l.e||'📘')}</div><div class="nm">${esc(l.title)}<br><small style="color:var(--muted)">${esc(l.subject||'')} · ${l.week===weekKey()?'هذا الأسبوع':'أسبوع '+esc(l.week)} · ${(l.cards||[]).length} بطاقات · ${(l.quiz||[]).length} أسئلة</small></div>${(l.fromFile||l.fromCode)?'<span class="badge">📘 منهج</span>':`<input type="number" value="${l.pts}" onchange="upd({'lessons/${l.id}/pts':+this.value||0})"><button class="x" onclick="delLesson('${l.id}')">🗑</button>`}</div>`).join('')||'<div class="empty">لا توجد دروس</div>'}
    <br><h3 style="font-size:17px">درس جديد لهذا الأسبوع</h3>
    <div class="row" style="margin-top:6px"><input class="f" id="le" placeholder="📘" style="width:60px;margin:0;text-align:center"><input class="f" id="lt" placeholder="عنوان الدرس" style="flex:1;margin:0"></div>
    <div class="row" style="margin-top:8px"><select class="f" id="ls" style="flex:1;margin:0">${SUBJECTS.map(s=>`<option>${s}</option>`).join('')}</select><input class="f" id="lp" type="number" placeholder="العملات" value="30" style="width:100px;margin:0"></div>
@@ -607,7 +779,7 @@ function render(){
   const n=list(S.tasks).filter(t=>t.status==='pending').length+list(S.orders).filter(o=>o.status==='pending').length+list(S.lessonDone).filter(d=>d.status==='pending').length;
   document.querySelector('.nav [data-t=parent] span').textContent=n?'🔔':'🔒';
 }
-function go(t){tab=t;lessonView=null;render();scrollTo({top:0,behavior:'smooth'})}
+function go(t){tab=t;if(curGame)curGame.alive=false;curGame=null;lessonView=null;render();scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 function setCat(c){cat=c;render()}
 
@@ -687,6 +859,496 @@ function coinSound(){try{const a=new (window.AudioContext||window.webkitAudioCon
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<300)e.preventDefault();lastTap=n},{passive:false});
+/* ================================================================
+   المنهج الجديد: عوالم الألعاب التعليمية
+   (المحتوى من الكتاب المدرسي، وطريقة التعلّم من تصميم اللعبة)
+   ================================================================ */
+const AR_DIG='٠١٢٣٤٥٦٧٨٩';
+const ar=n=>String(n).replace(/\d/g,d=>AR_DIG[d]);
+const PRAISE_OK=['ممتاز يا بطل!','أحسنت!','رائع!','أنت بطل!','استمر!'];
+const PRAISE_TRY=['محاولة جميلة!','اقتربت من الحل!','حاول مرة أخرى 💪'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function speak(t){}
+function buzz(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=220;g.gain.setValueAtTime(.05,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.3)}catch(e){}}
+function h(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function pop(el){el.classList.remove('popin');void el.offsetWidth;el.classList.add('popin')}
+
+const SUBJ={
+  ar:{name:'اللغة العربية',cls:'th-ar',e:'🔤'},
+  math:{name:'الرياضيات',cls:'th-math',e:'🔢'},
+  env:{name:'التربية البيئية',cls:'th-sea',e:'🌊'},
+};
+
+/* ---------- الدروس (لا تُخزَّن في قاعدة البيانات) ---------- */
+const CURRICULUM={
+  c_ain:{subj:'ar',subject:'اللغة العربية',title:'حرف العين (ع)',e:'🔤',pts:30,ord:1,
+    levels:[
+      {g:'ainForms',t:'تعرّف على حرف ع',e:'🔍',d:'استكشف'},
+      {g:'ainCity',t:'مدينة الحروف',e:'🏙️',d:'كن محقّقًا'},
+      {g:'ainCatch',t:'صائد الحروف',e:'🧺',d:'التقط ع'},
+      {g:'ainMissing',t:'الكلمة المفقودة',e:'🧩',d:'أكمل الكلمة'},
+      {g:'ainFactory',t:'مصنع الكلمات',e:'🏭',d:'المهمة الأخيرة'},
+    ]},
+  c_eid:{subj:'ar',subject:'اللغة العربية',title:'القراءة: العيد في حيّنا',e:'🌙',pts:30,ord:2,
+    levels:[
+      {g:'eidRead',t:'اقرأ النص',e:'📖',d:'اقرأ بصوت واضح'},
+      {g:'eidRecord',t:'سجّل قراءتك',e:'🎙️',d:'يسمعها بابا وماما'},
+    ]},
+  c_sub:{subj:'math',subject:'الرياضيات',title:'الطرح من ١٠ و١١ و١٢',e:'➖',pts:30,ord:3,
+    levels:[
+      {g:'mBlocks',t:'تحدي المكعبات',e:'🧱',d:'اشطب واحسب'},
+      {g:'mFruit',t:'سوق الفواكه',e:'🍎',d:'بِع واحسب'},
+      {g:'mTrain',t:'قطار الأرقام',e:'🚂',d:'الطرح الرأسي'},
+      {g:'mRobot',t:'مصنع الروبوتات',e:'🤖',d:'طاقة الروبوت'},
+      {g:'mCastle',t:'قلعة الطرح',e:'🏰',d:'المهمة الأخيرة'},
+    ]},
+  c_sea:{subj:'env',subject:'التربية البيئية',title:'الحياة البحرية',e:'🐠',pts:30,ord:4,
+    levels:[
+      {g:'seaExplore',t:'عالم تحت البحر',e:'🤿',d:'استكشف'},
+      {g:'seaMap',t:'مستكشف البحرين',e:'🗺️',d:'السواحل والجزر'},
+      {g:'seaCoast',t:'تحدي السواحل',e:'🏖️',d:'طابق'},
+      {g:'seaClean',t:'حارس الشاطئ',e:'🧹',d:'نظّف واحمِ'},
+      {g:'seaDetective',t:'محقق البيئة',e:'🔎',d:'المهمة الأخيرة'},
+    ]},
+};
+function curriculumLessons(){
+  const w=weekKey(),o={};
+  Object.entries(CURRICULUM).forEach(([id,l])=>{o[id]={...l,week:w,t:l.ord,fromCode:true}});
+  return o;
+}
+
+/* ---------- التقدّم والنجوم ---------- */
+const prog=id=>((S.progress||{})[id])||{};
+const levelsDone=id=>Object.keys(prog(id)).length;
+const starsOf=id=>Object.values(prog(id)).reduce((a,b)=>a+(+b||0),0);
+function starsFor(m){return m<=1?3:m<=4?2:1}
+
+/* ---------- خريطة المستويات ---------- */
+function vLevelMap(){
+  const v=lessonView,l=S.lessons[v.id],p=prog(v.id),n=l.levels.length,done=levelsDone(v.id);
+  const d=(S.lessonDone||{})[v.id];
+  const status=d?(d.status==='done'?'✅ أنجزت الدرس وحصلت على العملات':'⏳ أُرسلت نتيجتك إلى بابا وماما'):`أكمل ${n===2?'المهمتين':ar(n)+' مهمات'} لتحصل على 🪙 ${l.pts}`;
+  return `<div class="viewer ${SUBJ[l.subj].cls}"><div class="head"><button class="iconbtn" onclick="closeLesson()">→</button><h2>${esc(l.e)} ${esc(l.title)}</h2></div>
+  <div class="maphead"><div><b>${esc(SUBJ[l.subj].name)}</b><small>${status}</small></div><div class="mstars">⭐ ${ar(starsOf(v.id))}<small>/${ar(n*3)}</small></div></div>
+  <div class="lvmap">${l.levels.map((lv,i)=>{
+    const st=p[i], open=i===0||p[i-1]!=null;
+    return `<div class="lvrow ${i%2?'r':'l'}"><button class="lvnode ${st!=null?'done':open?'open':'lock'}" ${open?`onclick="startLevel(${i})"`:''}>
+      <span class="lvem">${open?lv.e:'🔒'}</span><span class="lvnum">${ar(i+1)}</span></button>
+      <div class="lvinfo"><b>${esc(lv.t)}</b><small>${esc(lv.d)}</small><span class="lvst">${st!=null?'⭐'.repeat(st)+'☆'.repeat(3-st):''}</span></div></div>`}).join('')}
+  </div>${done===n&&!d&&!(db&&isParent())?`<button class="btn v" style="width:100%;margin-top:10px" onclick="finishLesson()">أرسل النتيجة 📨</button>`:''}</div>`;
+}
+
+/* ---------- غلاف اللعبة ---------- */
+let curGame=null;
+function startLevel(i){
+  const l=S.lessons[lessonView.id],lv=l.levels[i];
+  lessonView.step='game';lessonView.lv=i;
+  app.innerHTML=`<div class="viewer ${SUBJ[l.subj].cls}"><div class="head"><button class="iconbtn" onclick="exitGame()">→</button><h2>${lv.e} ${esc(lv.t)}</h2></div>
+   <div class="gtip" id="gtip"></div><div class="gwrap" id="gw"></div></div>`;
+  scrollTo({top:0});
+  const token={alive:true};curGame=token;
+  let mistakes=0;
+  const api={
+    alive:()=>token.alive&&curGame===token,
+    tip:t=>{const e=document.getElementById('gtip');if(e){clearTimeout(flashT);delete e.dataset.keep;e.innerHTML=t;pop(e)}},
+    ok:(el,msg)=>{coinSound();if(el)pop(el);if(msg!==false)flash(msg||pick(PRAISE_OK),'ok')},
+    bad:(el,msg)=>{mistakes++;buzz();if(el)shake(el);flash(msg||pick(PRAISE_TRY),'bad')},
+    done:()=>{if(!api.alive())return;token.alive=false;levelWon(i,starsFor(mistakes))},
+  };
+  try{GAMES[lv.g](document.getElementById('gw'),api)}catch(e){console.error(e);document.getElementById('gw').innerHTML='<div class="empty">حدث خطأ في اللعبة</div>'}
+}
+function exitGame(){if(curGame)curGame.alive=false;curGame=null;lessonView.step='map';render()}
+let flashT=null;
+function flash(t,k){const tip=document.getElementById('gtip');if(!tip)return;
+  if(!tip.dataset.keep)tip.dataset.keep=tip.innerHTML;
+  tip.innerHTML=`<span class="fb ${k}">${k==='ok'?'✅':'💡'} ${esc(t)}</span>`;pop(tip);
+  clearTimeout(flashT);flashT=setTimeout(()=>{if(tip.dataset.keep!=null){tip.innerHTML=tip.dataset.keep;delete tip.dataset.keep}},1300)}
+async function levelWon(i,stars){
+  const id=lessonView.id,l=S.lessons[id],old=prog(id)[i];
+  if(old==null||stars>old){try{await upd({['progress/'+id+'/'+i]:stars})}catch(e){}}
+  celebrate('⭐');coinSound();
+  const last=levelsDone(id)===l.levels.length;
+  modal(`<div class="em">${stars===3?'🏆':'🌟'}</div><h3>${pick(PRAISE_OK)}</h3><div class="bigstars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+   <p>${last?'أنهيت كل مهمات الدرس! 🎉':'فتحت المهمة التالية'}</p>
+   <div class="row">${!last&&i+1<l.levels.length?`<button class="btn v" onclick="closeModal();startLevel(${i+1})">المهمة التالية ◀</button>`:''}
+   <button class="btn ${last?'v':'g'}" onclick="closeModal();${last?'finishLesson()':'exitGame()'}">${last?'استلم المكافأة 🪙':'الخريطة 🗺️'}</button></div>`);
+}
+async function finishLesson(){
+  const id=lessonView.id,l=S.lessons[id];lessonView.step='map';curGame=null;
+  if(!(S.lessonDone||{})[id]&&!(db&&isParent())){
+    await upd({['lessonDone/'+id]:{score:starsOf(id),total:l.levels.length*3,t:Date.now(),status:'pending'}});
+    modal(`<div class="em">📨</div><h3>أحسنت يا بطل!</h3><p>أرسلنا نتيجتك (⭐ ${ar(starsOf(id))}) إلى بابا وماما.<br>عندما يوافقان تحصل على 🪙 ${l.pts} عملة</p><button class="btn y" onclick="closeModal()">رائع! 😍</button>`);
+  }
+  render();
+}
+
+/* ================================================================
+   الألعاب
+   ================================================================ */
+const GAMES={};
+
+/* ---------- مساعدات مشتركة ---------- */
+function choices(box,opts,correct,api,onRight,cls='opt'){
+  box.innerHTML='';
+  shuffle(opts).forEach(o=>{const b=h(`<button class="${cls}">${esc(o)}</button>`);
+    b.onclick=()=>{if(b.disabled)return;if(o===correct){b.classList.add('right');box.querySelectorAll('button').forEach(x=>x.disabled=true);api.ok(b);setTimeout(()=>api.alive()&&onRight(),700)}else{b.classList.add('wrong');b.disabled=true;api.bad(b)}};
+    box.appendChild(b)});
+}
+function numOpts(ans,n=3){const s=new Set([ans]);while(s.size<n){const d=ans+pick([-2,-1,1,2,3]);if(d>=0&&d<=12)s.add(d)}return [...s].map(ar)}
+function keypad(box,ans,api,onRight,prefix=''){
+  let val='';
+  box.innerHTML=`<div class="kpshow">${prefix}<span class="kpval">؟</span></div><div class="kp">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(k=>`<button data-k="${k}" class="${k==='✔'?'kpok':''}">${typeof k==='number'?ar(k):k}</button>`).join('')}</div>`;
+  const show=box.querySelector('.kpval');
+  box.querySelectorAll('.kp button').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k;
+    if(k==='⌫'){val=val.slice(0,-1)}
+    else if(k==='✔'){if(!val)return;if(+val===ans){show.classList.add('okv');api.ok(show);box.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>api.alive()&&onRight(),700);return}else{api.bad(show);val=''}}
+    else if(val.length<2){val+=k}
+    show.textContent=val?ar(val):'؟';
+  });
+}
+function vertical(a,b,ans='؟'){return `<div class="vsub" dir="ltr"><span>${ar(a)}</span><span><i>−</i>${ar(b)}</span><span class="vline"></span><span class="vans">${ans}</span></div>`}
+function rounds(list,api,runOne,after){let i=0;const next=()=>{if(!api.alive())return;if(i>=list.length){after?after():api.done();return}runOne(list[i++],next,i,list.length)};next()}
+
+/* ======================= حرف العين ======================= */
+const AIN_WORDS=[
+  ['عَلَم','عَ','لَم','b','🇧🇭'],['عُمَر','عُ','مَر','b','👦'],['يَلْعَب','يَلْـ','ـعَـ','m','⚽'],['يَدْفَع','يَدْفَـ','ـع','e','🛒'],
+  ['عِيد','عِـ','يد','b','🎉'],['عُود','عُـ','ود','b',''],['عَامِل','عَـ','امِل','b','👷'],['عِنَب','عِـ','نَب','b','🍇'],
+  ['ضِفْدَع','ضِفْدَ','ـع','e','🐸'],['عُصْفُور','عُـ','صْفُور','b','🐦'],['ثَعْلَب','ثَـ','ـعْـ','m','🦊'],['نَعَامَة','نَـ','ـعَـ','m',''],['ضَبْع','ضَبْـ','ـع','e',''],
+];
+function hiAin(w){return esc(w)} // الكلمة تبقى متصلة كما هي (بدون تقطيع الحروف)
+
+GAMES.ainForms=(el,api)=>{
+  api.tip('اضغط على كل بطاقة لتتعرّف على أشكال حرف <b>ع</b> 🔍');
+  const forms=[['عـ','في أول الكلمة','عَلَم'],['ـعـ','في وسط الكلمة','ثَعْلَب'],['ـع','في آخر الكلمة','يَدْفَع'],['ع','وحده','ضِفْدَع']];
+  el.innerHTML=`<div class="bigletter" onclick="speak('عَيْن')">ع</div><div class="forms"></div><div class="wordwall"></div>`;
+  const box=el.querySelector('.forms');let seen=new Set();
+  forms.forEach((f,i)=>{const c=h(`<button class="formcard"><span class="fl">${f[0]}</span><small>${f[1]}</small><span class="fw">${hiAin(f[2])}</span></button>`);
+    c.onclick=()=>{c.classList.add('seen');pop(c);speak(f[2]==='ع'?'عَيْن':f[2]);seen.add(i);if(seen.size===4)stage2()};box.appendChild(c)});
+  function stage2(){
+    api.ok(null,'رائع! الآن اضغط على كل كلمة 👇');
+    api.tip('هذه كلمات من الكتاب فيها حرف <b>ع</b>. اضغط على كل كلمة');
+    const wall=el.querySelector('.wordwall');const ws=shuffle(AIN_WORDS).slice(0,8);let n=0;
+    ws.forEach(w=>{const c=h(`<button class="wchip"><span>${w[4]||'📖'}</span>${hiAin(w[0])}<small>${w[3]==='b'?'أول':w[3]==='m'?'وسط':'آخر'}</small></button>`);
+      c.onclick=()=>{if(c.classList.contains('seen'))return;c.classList.add('seen');speak(w[0]);pop(c);if(++n===ws.length)setTimeout(api.done,600)};wall.appendChild(c)});
+  }
+};
+
+GAMES.ainCity=(el,api)=>{
+  api.tip('🕵️ أنت محقّق! اضغط على كل لافتة فيها حرف <b>ع</b>');
+  const yes=shuffle(AIN_WORDS).slice(0,6).map(w=>w[0]);
+  const no=shuffle(['بَيْت','قَمَر','سَمَك','بَاب','شَمْس','وَلَد','قَلَم','نَخْلَة']).slice(0,4);
+  const bld=['🏠','🏪','🏫','🏬','🏨','🏦','🏥','🏡','🏢','⛪'];
+  el.innerHTML=`<div class="city"><div class="sky">☁️ <span class="sun">☀️</span> ☁️</div><div class="street"></div><div class="found">🔍 <b>٠</b> / ${ar(yes.length)}</div></div>`;
+  const st=el.querySelector('.street'),cnt=el.querySelector('.found b');let f=0;
+  shuffle([...yes.map(w=>[w,1]),...no.map(w=>[w,0])]).forEach((x,i)=>{
+    const b=h(`<button class="bld"><span class="be">${bld[i%bld.length]}</span><span class="sign">${esc(x[0])}</span></button>`);
+    b.onclick=()=>{if(b.classList.contains('hit'))return;
+      if(x[1]){b.classList.add('hit');b.querySelector('.sign').innerHTML=hiAin(x[0]);api.ok(b,false);cnt.textContent=ar(++f);if(f===yes.length)setTimeout(api.done,700)}
+      else{api.bad(b,'هذه الكلمة ليس فيها ع')}};
+    st.appendChild(b)});
+};
+
+GAMES.ainCatch=(el,api)=>{
+  api.tip('حرّك السلة 🧺 والتقط حرف <b>ع</b> فقط! اسحب بإصبعك أو استخدم الأسهم');
+  const GOAL=8;let got=0,x=50;
+  el.innerHTML=`<div class="catch"><div class="cscore">🧺 <b>٠</b> / ${ar(GOAL)}</div><div class="basket">🧺</div></div><div class="arrows"><button class="circ" data-d="1">▶</button><button class="circ" data-d="-1">◀</button></div>`;
+  const area=el.querySelector('.catch'),bk=el.querySelector('.basket'),sc=el.querySelector('.cscore b');
+  const place=()=>bk.style.left=x+'%';place();
+  const move=e=>{const r=area.getBoundingClientRect();x=Math.max(6,Math.min(94,(e.clientX-r.left)/r.width*100));place()};
+  area.addEventListener('pointerdown',move);area.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')move(e)});
+  el.querySelectorAll('.arrows button').forEach(b=>{let iv;const go=()=>{x=Math.max(6,Math.min(94,x+(+b.dataset.d)*-6));place()};
+    b.onpointerdown=()=>{go();iv=setInterval(go,90)};b.onpointerup=b.onpointerleave=()=>clearInterval(iv)});
+  const items=[];const letters=['ع','ع','ع','غ','ح','خ','ف','ق','هـ','ع'];
+  let last=0,t0=performance.now();
+  function spawn(){const ch=pick(letters);const d=h(`<div class="fall ${ch==='ع'?'isain':''}">${ch}</div>`);const o={el:d,x:6+Math.random()*88,y:-10,v:.22+Math.random()*.12,ch};d.style.left=o.x+'%';area.appendChild(d);items.push(o)}
+  function loop(t){
+    if(!api.alive()||!document.body.contains(area))return;
+    if(t-last>950){spawn();last=t}
+    const H=area.clientHeight;
+    for(let i=items.length-1;i>=0;i--){const o=items[i];o.y+=o.v*(16/1)*(H/400)*.6;o.el.style.top=o.y+'px';
+      if(o.y>H-70&&o.y<H-20&&Math.abs(o.x-x)<9){o.el.remove();items.splice(i,1);
+        if(o.ch==='ع'){sc.textContent=ar(++got);api.ok(bk,false);if(got>=GOAL){items.forEach(z=>z.el.remove());api.done();return}}else api.bad(bk,'هذا ليس حرف ع')}
+      else if(o.y>H){o.el.remove();items.splice(i,1)}}
+    requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+};
+
+GAMES.ainMissing=(el,api)=>{
+  api.tip('اختر شكل حرف <b>ع</b> المناسب وضعه في المكان الفارغ 🧩');
+  const R=[['عِنَب','','','ـنَب','🍇'],['ضِفْدَع','ضِفْدَ','','','🐸'],['ثَعْلَب','ثَـ','','ـلَب','🦊'],['عُصْفُور','','','ـصْفُور','🐦'],['يَلْعَب','يَلْـ','','ـب','⚽'],['عَلَم','','','ـلَم','🇧🇭']];
+  const formOf={عِنَب:'عـ',ضِفْدَع:'ع',ثَعْلَب:'ـعـ',عُصْفُور:'عـ',يَلْعَب:'ـعـ',عَلَم:'عـ'};
+  rounds(R,api,(w,next,k,n)=>{
+    el.innerHTML=`<div class="mpic">${w[4]}</div><div class="mword"><span>${esc(w[1])}</span><span class="slot">?</span><span>${esc(w[3])}</span></div><div class="tiles"></div><div class="mfull"></div><div class="dots">${ar(k)} / ${ar(n)}</div>`;
+    const slot=el.querySelector('.slot'),tl=el.querySelector('.tiles');
+    shuffle(['عـ','ـعـ','ـع','ع']).forEach(f=>{const b=h(`<button class="tile">${f}</button>`);
+      b.onclick=()=>{if(f===formOf[w[0]]){slot.textContent=f;slot.classList.add('filled');tl.querySelectorAll('button').forEach(x=>x.disabled=true);
+          el.querySelector('.mfull').innerHTML=hiAin(w[0]);speak(w[0]);api.ok(slot);setTimeout(next,1300)}
+        else{api.bad(b,pick(['انتبه لمكان الحرف في الكلمة','اقتربت من الحل!']))}};tl.appendChild(b)});
+  });
+};
+
+GAMES.ainFactory=(el,api)=>{
+  api.tip('🏭 التقط الحروف من الحزام بالترتيب لتصنع الكلمة');
+  const W=[['عيد',['ع','ي','د'],'🎉'],['عنب',['ع','ن','ب'],'🍇'],['علم',['ع','ل','م'],'🇧🇭'],['عمر',['ع','م','ر'],'👦'],['عامل',['ع','ا','م','ل'],'👷']];
+  rounds(W,api,(w,next,k,n)=>{
+    let pos=0;
+    el.innerHTML=`<div class="factory"><div class="target">${w[2]} <span>اصنع كلمة: <b>${w[0]}</b></span></div><div class="mold">${w[1].map(()=>'<span class="ms"></span>').join('')}</div>
+     <div class="product"></div><div class="belt"><div class="beltin"></div></div><div class="dots">${ar(k)} / ${ar(n)}</div></div>`;
+    const slots=el.querySelectorAll('.ms'),belt=el.querySelector('.beltin'),prod=el.querySelector('.product');
+    const pool=shuffle([...w[1],...shuffle(['س','ك','ت','ف','ج','ح','ق']).slice(0,3)]);
+    [...pool,...pool].forEach(ch=>{const b=h(`<button class="btile">${ch}</button>`);
+      b.onclick=()=>{if(ch===w[1][pos]){slots[pos].textContent=ch;pop(slots[pos]);pos++;coinSound();
+          if(pos===w[1].length){prod.innerHTML=`<span>${w[2]}</span> ${w[0]}`;prod.classList.add('show');speak(w[0]);api.ok(prod);belt.style.animationPlayState='paused';setTimeout(next,1500)}}
+        else api.bad(b,`نحتاج الحرف «${w[1][pos]}»`)};belt.appendChild(b)});
+  });
+};
+
+/* ======================= القراءة: العيد في حيّنا ======================= */
+const EID_TITLE='الْعيدُ في حَيِّنا';
+const EID_TEXT=[
+  'ذَهَبَ بَدْرٌ وَأَبوهُ جابِرٌ صَباحَ الْعيدِ إِلى مَسْجِدِ الْحَيِّ؛ لِأَداءِ صَلاةِ الْعيدِ.',
+  'بَعْدَ الصَّلاةِ تَبادَلَ أَبْناءُ الْحَيِّ التَّهانِيَ بِالْعيدِ؛ قالَ جابِرٌ لِجارِهِ جاسِمٍ: «عيدٌ مُبارَكٌ سَعيدٌ».',
+  'رَدَّ جاسِمٌ: «كُلَّ عامٍ وَأَنْتَ بِخَيْرٍ، يا جاري الْعَزيزَ».',
+  'ذَهَبَتْ رِحابُ وَأُمُّها بُدورُ إِلى الْجارَةِ عائِشَةَ، وَهَنَّأَتْها بِالْعيدِ.',
+  'خَرَجَ الْأَوْلادُ وَالْبَناتُ إِلى الْحَيِّ، وَهُمْ يُرَدِّدونَ: «عيدُكُمْ مُبارَكٌ».',
+  'وَزَّعَ الْجارُ مُحَمَّدٌ الْحَلْوى وَالْعيدِيَّةَ عَلى الْأَطْفالِ.',
+];
+const EID_PIC=['🕌','🤝','😊','🏡','🎈','🍬'];
+function eidTextHtml(){return `<div class="readbook"><h3>${EID_TITLE}</h3>${EID_TEXT.map((t,i)=>`<p class="rline"><span class="rpic">${EID_PIC[i]}</span>${esc(t)}</p>`).join('')}</div>`}
+
+GAMES.eidRead=(el,api)=>{
+  api.tip('📖 اقرأ النص بصوت واضح. اضغط على كل سطر بعد أن تقرأه ✅');
+  el.innerHTML=eidTextHtml()+`<button class="btn v rdone" style="width:100%;margin-top:12px" disabled>أنهيت القراءة ✅</button>`;
+  const lines=el.querySelectorAll('.rline'),btn=el.querySelector('.rdone');let n=0;
+  lines.forEach(l=>l.onclick=()=>{if(l.classList.contains('read'))return;l.classList.add('read');pop(l);coinSound();if(++n===lines.length){btn.disabled=false;api.tip('👏 أحسنت! اضغط «أنهيت القراءة»')}});
+  btn.onclick=()=>api.done();
+};
+
+let REC_MEM={};
+GAMES.eidRecord=(el,api)=>{
+  api.tip('🎙️ اضغط «ابدأ التسجيل» واقرأ النص كاملًا، ثم اضغط «إيقاف»');
+  el.innerHTML=eidTextHtml()+`<div class="recbox"><div class="rectime" dir="ltr">٠:٠٠</div>
+    <div class="row" style="justify-content:center"><button class="btn r recgo">🎙️ ابدأ التسجيل</button></div>
+    <audio class="recplay hide" controls></audio>
+    <div class="row recafter hide" style="justify-content:center"><button class="btn g recagain">🔁 أعد التسجيل</button><button class="btn recsend">📨 أرسل التسجيل</button></div></div>`;
+  const go=el.querySelector('.recgo'),tm=el.querySelector('.rectime'),pl=el.querySelector('.recplay'),af=el.querySelector('.recafter');
+  let rec=null,chunks=[],blob=null,t0=0,iv=null,stream=null;
+  const fmt=s=>ar(Math.floor(s/60))+':'+ar(String(s%60).padStart(2,'0'));
+  const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  if(!canRec){noMic();return}
+  go.onclick=async()=>{
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){noMic();return}
+    chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    rec.onstop=()=>{clearInterval(iv);stream.getTracks().forEach(t=>t.stop());blob=new Blob(chunks,{type:rec.mimeType||'audio/mp4'});pl.src=URL.createObjectURL(blob);pl.classList.remove('hide');af.classList.remove('hide');go.textContent='🎙️ ابدأ التسجيل';go.classList.remove('pulse');api.tip('🎧 استمع لقراءتك، ثم أرسلها إلى بابا وماما')};
+    rec.start();t0=Date.now();go.textContent='⏹️ إيقاف';go.classList.add('pulse');pl.classList.add('hide');af.classList.add('hide');
+    iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);tm.textContent=fmt(s);if(s>=120)rec.stop()},300);
+  };
+  el.querySelector('.recagain').onclick=()=>{blob=null;pl.classList.add('hide');af.classList.add('hide');tm.textContent='٠:٠٠';go.click()};
+  el.querySelector('.recsend').onclick=async()=>{
+    if(!blob)return;const b=el.querySelector('.recsend');b.disabled=true;b.textContent='⏳ جارٍ الإرسال…';
+    const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob)});
+    const id=uid(),rec={lesson:'c_eid',title:EID_TITLE,t:Date.now(),by:me(),secs:Math.round((Date.now()-t0)/1000)};
+    try{
+      if(db){await db.ref('hamood_audio/'+id).set(data)}else{REC_MEM[id]=data}
+      await upd({['recordings/'+id]:rec});
+      api.ok(null,'وصل تسجيلك! 🎉');setTimeout(api.done,700);
+    }catch(e){b.disabled=false;b.textContent='📨 أرسل التسجيل';toast('لم يُرسل التسجيل، حاول مرة أخرى')}
+  };
+  function noMic(){
+    api.tip('🎙️ لم نستطع تشغيل الميكروفون');
+    go.outerHTML=`<p class="note" style="text-align:center">اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، ثم حاول مرة أخرى.${db?'':'<br>(في النسخة التجريبية لا يعمل الميكروفون)'}</p>${db?'':'<button class="btn g recskip">تخطَّ (للتجربة فقط)</button>'}`;
+    const sk=el.querySelector('.recskip');if(sk)sk.onclick=()=>api.done();
+  }
+};
+
+/* ======================= الطرح ======================= */
+GAMES.mBlocks=(el,api)=>{
+  const R=[[10,2],[11,4],[12,7]];const col=['#FF6FA5','#FFC928','#3FB6F2','#2ECC8A','#7B4DFF','#FF9F43'];
+  rounds(R,api,(r,next,k,n)=>{
+    const [a,b]=r;let x=0;
+    api.tip(`🧱 اشطب <b>${ar(b)}</b> مكعبات بالضغط عليها`);
+    el.innerHTML=`<div class="eq">${ar(a)} − ${ar(b)} = <span class="q">؟</span></div><div class="cubes"></div><div class="ask"></div><div class="dots">${ar(k)} / ${ar(n)}</div>`;
+    const cb=el.querySelector('.cubes');
+    for(let i=0;i<a;i++){const c=h(`<button class="cube" style="--c:${col[Math.floor(i/2)%6]}"></button>`);
+      c.onclick=()=>{if(c.classList.contains('x')||x>=b)return;c.classList.add('x');coinSound();x++;if(x===b)ask()};cb.appendChild(c)}
+    function ask(){api.tip('👀 عُدّ المكعبات الباقية. كم بقي؟');
+      const ab=el.querySelector('.ask');choices(ab,numOpts(a-b),ar(a-b),api,()=>{el.querySelector('.q').textContent=ar(a-b);setTimeout(next,600)},'nbtn')}
+  });
+};
+
+GAMES.mFruit=(el,api)=>{
+  const R=[[10,3,'🍎','تفاحات'],[11,5,'🍊','برتقالات'],[12,9,'🍌','موزات']];
+  rounds(R,api,(r,next,k,n)=>{
+    const [a,b,f,name]=r;let sold=0;
+    api.tip(`🧑‍🍳 الزبون يريد <b>${ar(b)}</b> ${name}. ضعها في الكيس`);
+    el.innerHTML=`<div class="shop"><div class="awning"></div><div class="customer">🧑<span class="sb">أريد ${ar(b)} ${name}، من فضلك!</span></div><div class="shelf"></div><div class="bag">🛍️<b>٠</b></div></div><div class="calc"></div><div class="dots">${ar(k)} / ${ar(n)}</div>`;
+    const sh=el.querySelector('.shelf'),bag=el.querySelector('.bag b');
+    for(let i=0;i<a;i++){const c=h(`<button class="fruit">${f}</button>`);c.onclick=()=>{if(c.classList.contains('gone')||sold>=b)return;c.classList.add('gone');bag.textContent=ar(++sold);coinSound();if(sold===b)calc()};sh.appendChild(c)}
+    function calc(){api.tip(`كان عندك ${ar(a)}، وبعت ${ar(b)}. كم بقي على الرف؟`);keypad(el.querySelector('.calc'),a-b,api,next,`${ar(a)} − ${ar(b)} = `)}
+  });
+};
+
+GAMES.mTrain=(el,api)=>{
+  const R=[[12,4],[10,6],[11,3]];const st=['محطة النخيل 🌴','محطة البحر 🌊','محطة السوق 🏪'];
+  rounds(R,api,async(r,next,k,n)=>{
+    const [a,b]=r;
+    api.tip(`🚂 في القطار <b>${ar(a)}</b> ركاب. انتظر المحطة…`);
+    el.innerHTML=`<div class="rail"><div class="station">${st[k-1]}</div><div class="train"><span class="eng">🚂</span><div class="cars"></div></div></div><div class="vwrap"></div><div class="ask"></div><div class="dots">${ar(k)} / ${ar(n)}</div>`;
+    const cars=el.querySelector('.cars');const ps=[];
+    for(let c=0;c<Math.ceil(a/4);c++){const car=h('<div class="car"></div>');cars.appendChild(car);for(let j=0;j<4&&c*4+j<a;j++){const p=h(`<span class="pax">${pick(['🧑','👩','👦','👧','👴','👵'])}</span>`);car.appendChild(p);ps.push(p)}}
+    await sleep(1400);if(!api.alive())return;
+    api.tip(`🚉 نزل <b>${ar(b)}</b> ركاب في ${st[k-1]}`);
+    for(let i=0;i<b;i++){ps[ps.length-1-i].classList.add('leave');await sleep(260)}
+    el.querySelector('.vwrap').innerHTML=vertical(a,b);
+    api.tip('كم راكبًا بقي في القطار؟ (الطرح الرأسي)');
+    choices(el.querySelector('.ask'),numOpts(a-b),ar(a-b),api,()=>{el.querySelector('.vans').textContent=ar(a-b);el.querySelector('.train').classList.add('go');setTimeout(next,1100)},'nbtn');
+  });
+};
+
+GAMES.mRobot=(el,api)=>{
+  const R=[[11,2],[12,6],[10,7]];
+  rounds(R,api,async(r,next,k,n)=>{
+    const [a,b]=r;
+    api.tip(`🤖 طاقة الروبوت <b>${ar(a)}</b> وحدات. سيستهلك <b>${ar(b)}</b> وحدات وهو يعمل!`);
+    el.innerHTML=`<div class="robot"><div class="rbody">🤖</div><div class="battery"></div></div><div class="vwrap">${vertical(a,b)}</div><div class="calc"></div><div class="dots">${ar(k)} / ${ar(n)}</div>`;
+    const bat=el.querySelector('.battery');const cells=[];for(let i=0;i<a;i++){const c=h('<span class="cell"></span>');bat.appendChild(c);cells.push(c)}
+    await sleep(900);if(!api.alive())return;el.querySelector('.rbody').classList.add('work');
+    for(let i=0;i<b;i++){cells[a-1-i].classList.add('used');await sleep(240)}
+    el.querySelector('.rbody').classList.remove('work');
+    api.tip('اكتب الطاقة الباقية بالأرقام 🔋');
+    keypad(el.querySelector('.calc'),a-b,api,()=>{el.querySelector('.vans').textContent=ar(a-b);el.querySelector('.rbody').classList.add('dance');setTimeout(next,1100)});
+  });
+};
+
+GAMES.mCastle=(el,api)=>{
+  api.tip('🏰 حلّ مسألة كل باب لتفتحه وتصل إلى الكنز!');
+  const D=shuffle([[12,9],[10,3],[11,7],[12,5],[11,8]]);let d=0;
+  el.innerHTML=`<div class="castle"><div class="doors">${D.map((_,i)=>`<div class="door"><span>🚪</span><small>${ar(i+1)}</small></div>`).join('')}<div class="door treasure"><span>🎁</span></div></div><div class="hero">🧒</div></div><div class="cq"></div><div class="ask"></div>`;
+  const doors=el.querySelectorAll('.door'),hero=el.querySelector('.hero');
+  const step=()=>{hero.style.right=(4+d*15.5)+'%';
+    if(d>=D.length){doors[D.length].innerHTML='<span>💎</span>';doors[D.length].classList.add('open');api.tip('🎉 وجدت الكنز!');celebrate('💎');setTimeout(api.done,1000);return}
+    const [a,b]=D[d];el.querySelector('.cq').innerHTML=d%2?vertical(a,b):`<div class="eq">${ar(a)} − ${ar(b)} = <span class="q">؟</span></div>`;
+    choices(el.querySelector('.ask'),numOpts(a-b,4),ar(a-b),api,()=>{doors[d].classList.add('open');doors[d].querySelector('span').textContent='✨';d++;step()},'nbtn')};
+  step();
+};
+
+/* ======================= الحياة البحرية ======================= */
+GAMES.seaExplore=(el,api)=>{
+  api.tip('🤿 الحياة البحرية: كائنات حية تعيش في البحار والمحيطات. اضغط على كل كائن لتكتشفه');
+  const C=[['🐟','سمكة',16,30],['🐠','سمكة ملوّنة',62,22],['🐡','سمكة منتفخة',38,55],['🦀','سرطان البحر',78,78],['🐢','سلحفاة بحرية',20,70],['🦐','روبيان',55,80],['🌿','نباتات بحرية',88,60],['🦠','كائنات دقيقة',46,30]];
+  el.innerHTML=`<div class="sea"><div class="bubbles">○ ○ ○</div><div class="sand"></div><div class="seecount">🔍 <b>٠</b> / ${ar(C.length)}</div></div><div class="ask"></div>`;
+  const sea=el.querySelector('.sea'),cnt=el.querySelector('.seecount b');let f=0;
+  C.forEach((c,i)=>{const b=h(`<button class="crit" style="left:${c[2]}%;top:${c[3]}%;animation-delay:${i*.4}s">${c[0]}<span class="cname">${c[1]}</span></button>`);
+    b.onclick=()=>{if(b.classList.contains('seen'))return;b.classList.add('seen');speak(c[1]);api.ok(b,false);cnt.textContent=ar(++f);if(f===C.length)quiz()};sea.appendChild(b)});
+  function quiz(){api.tip('👏 أحسنت! سؤال أخير:');
+    const ab=el.querySelector('.ask');ab.innerHTML='<div class="q">أين تعيش الكائنات البحرية؟</div><div class="qopts"></div>';
+    choices(ab.querySelector('.qopts'),['في البحار والمحيطات','في الصحراء','في الجبال'],'في البحار والمحيطات',api,api.done)}
+};
+
+const COASTS=[
+  {k:'budaiya',n:'ساحل البديع',g:'المحافظة الشمالية',d:'يقع في المحافظة الشمالية، ويتميز بهدوء وجمال شواطئه.',x:37,y:17,e:'🏝️'},
+  {k:'jazayer',n:'ساحل بلاج الجزائر',g:'المحافظة الجنوبية',d:'يقع في المحافظة الجنوبية على الساحل الجنوبي الغربي، ويقدّم من الشواطئ السياحية العامة المناسبة بما يحتويه من المرافق العامة المستدامة والمساحات الشاسعة والأماكن الترفيهية المتنوعة.',x:41,y:58,e:'⛱️'},
+  {k:'busaiteen',n:'ساحل البسيتين',g:'',d:'يتميز بإطلالة بحرية ساحرة، وهو مكان مفضّل للأسر والأفراد.',x:53,y:18,e:'🌅'},
+  {k:'marassi',n:'ساحل مراسي البحرين',g:'',d:'يتميز بالأنشطة الترفيهية والرياضات المائية وهدوء أمواجه.',x:62,y:9,e:'🏄'},
+  {k:'drydock',n:'ساحل الحوض الجاف',g:'',d:'مطلّ على الخليج العربي، وفيه أماكن مخصّصة للجلوس على الشاطئ.',x:72,y:24,e:'🪑'},
+];
+const ISLANDS=[
+  {k:'amwaj',n:'جزر أمواج',g:'محافظة المحرق',d:'تقع في محافظة المحرق، وتحتوي على أساليب الحياة العصرية المتميزة.',x:78,y:10,e:'🏙️'},
+  {k:'jarada',n:'جزيرة جرادة',g:'المحافظة الجنوبية',d:'تقع في المحافظة الجنوبية، وتتميز ببيئة فريدة، وتحتوي على العديد من الحيوانات والطيور.',x:80,y:40,e:'🐦'},
+];
+GAMES.seaMap=(el,api)=>{
+  api.tip('🗺️ اضغط على كل علامة في الخريطة لتكتشف السواحل والجزر');
+  const all=[...COASTS,...ISLANDS];let seen=new Set();
+  el.innerHTML=`<div class="bmap"><span class="mnote">خريطة توضيحية</span></div><div class="infocard"></div><div class="ask"></div>`;
+  const map=el.querySelector('.bmap'),info=el.querySelector('.infocard');
+  all.forEach(p=>{const b=h(`<button class="mpin" style="left:${p.x}%;top:${p.y}%">${p.e}</button>`);
+    b.onclick=()=>{b.classList.add('seen');info.innerHTML=`<b>${p.e} ${p.n}</b>${p.g?`<span class="gov">📍 ${p.g}</span>`:''}<p>${p.d}</p>`;pop(info);speak(p.n);
+      if(!seen.has(p.k)){seen.add(p.k);if(seen.size===all.length)setTimeout(quiz,1200)}};map.appendChild(b)});
+  function quiz(){
+    const Q=[['في أي محافظة يقع ساحل البديع؟','المحافظة الشمالية'],['في أي محافظة تقع جزر أمواج؟','محافظة المحرق'],['في أي محافظة تقع جزيرة جرادة؟','المحافظة الجنوبية']];
+    const ab=el.querySelector('.ask');
+    rounds(Q,api,(q,next)=>{api.tip('🧭 أجب عن الأسئلة');ab.innerHTML=`<div class="q">${q[0]}</div><div class="qopts"></div>`;choices(ab.querySelector('.qopts'),['المحافظة الشمالية','المحافظة الجنوبية','محافظة المحرق'],q[1],api,next)});
+  }
+};
+
+GAMES.seaCoast=(el,api)=>{
+  api.tip('🏖️ اقرأ الوصف، ثم اختر الساحل الصحيح');
+  rounds(shuffle(COASTS),api,(c,next,k,n)=>{
+    el.innerHTML=`<div class="postcard"><span>${c.e}</span><p>${esc(c.d)}</p></div><div class="qopts"></div><div class="dots">${ar(k)} / ${ar(n)}</div>`;
+    choices(el.querySelector('.qopts'),COASTS.map(x=>x.n),c.n,api,next);
+  });
+};
+
+GAMES.seaClean=(el,api)=>{
+  api.tip('🧹 نظّف الشاطئ! اضغط على النفايات فقط، ولا تؤذِ الكائنات البحرية');
+  const T=['🥤','🛍️','🧴','🥫','📰','🍾','🧃','🥡'],L=['🐚','🦀','🐢','⭐'];let n=0;
+  el.innerHTML=`<div class="beach"><div class="waves"></div><div class="bin">🗑️<b>٠</b>/${ar(T.length)}</div></div><div class="ask"></div>`;
+  const bc=el.querySelector('.beach'),bn=el.querySelector('.bin b');
+  shuffle([...T.map(e=>[e,1]),...L.map(e=>[e,0])]).forEach((it,i)=>{const b=h(`<button class="litter" style="left:${6+(i%6)*15}%;top:${38+Math.floor(i/6)*28+(i%2)*8}%">${it[0]}</button>`);
+    b.onclick=()=>{if(b.classList.contains('gone'))return;
+      if(it[1]){b.classList.add('gone');bn.textContent=ar(++n);api.ok(b,false);if(n===T.length)setTimeout(rules,700)}
+      else api.bad(b,'هذا كائن حي! لا تؤذِه 💙')};bc.appendChild(b)});
+  function rules(){
+    api.tip('✅ أم ❌؟ اختر السلوك الصحيح تجاه البيئة البحرية');
+    const R=[['أرمي النفايات في السلة',1],['أترك الأكياس على الشاطئ',0],['أحافظ على نظافة الشاطئ',1],['أرمي القوارير في البحر',0],['لا أؤذي الكائنات البحرية',1]];
+    rounds(R,api,(r,next)=>{const ab=el.querySelector('.ask');ab.innerHTML=`<div class="q">${r[0]}</div><div class="qopts two"></div>`;choices(ab.querySelector('.qopts'),['✅ صحيح','❌ خطأ'],r[1]?'✅ صحيح':'❌ خطأ',api,next)});
+  }
+};
+
+GAMES.seaDetective=(el,api)=>{
+  api.tip('🔎 أنت محقّق البيئة! تعرّف على الكائنات والأماكن');
+  const Q=[
+    {p:'🦩',q:'ما اسم هذا الطائر الذي يعيش في البيئة الساحلية؟',a:'طائر الفلامنجو',o:['العصفور','الحمامة']},
+    {p:'🌳',q:'هذا نبات من البيئة الساحلية، ما اسمه؟',a:'نبات القرم',o:['النخلة','الصبّار']},
+    {p:'🐠',q:'ماذا نسمّي هذه الكائنات التي تعيش في البحر؟',a:'الأسماك البحرية',o:['الطيور','الحشرات']},
+    {p:'🏙️',q:'جزر تقع في محافظة المحرق، وتحتوي على أساليب الحياة العصرية المتميزة:',a:'جزر أمواج',o:['جزيرة جرادة','ساحل البديع']},
+    {p:'🏝️',q:'جزيرة في المحافظة الجنوبية تتميز ببيئة فريدة وفيها العديد من الحيوانات والطيور:',a:'جزيرة جرادة',o:['جزر أمواج','ساحل البسيتين']},
+  ];
+  rounds(Q,api,(q,next,k,n)=>{
+    el.innerHTML=`<div class="lens"><span>${q.p}</span></div><div class="q">${esc(q.q)}</div><div class="qopts"></div><div class="dots">${ar(k)} / ${ar(n)}</div>`;
+    choices(el.querySelector('.qopts'),[q.a,...q.o],q.a,api,next);
+  },rescue);
+  function rescue(){
+    api.tip('🐢 مهمة إنقاذ! السلحفاة عالقة بين الأكياس. اضغط على الأكياس لتحريرها');
+    el.innerHTML='<div class="rescue"><div class="turtle">🐢</div></div>';const rs=el.querySelector('.rescue');let k=0;
+    [[20,20],[70,25],[25,70],[72,68],[48,12]].forEach(p=>{const b=h(`<button class="litter" style="left:${p[0]}%;top:${p[1]}%">🛍️</button>`);
+      b.onclick=()=>{if(b.classList.contains('gone'))return;b.classList.add('gone');api.ok(b,false);if(++k===5){el.querySelector('.turtle').classList.add('free');api.tip('💙 أنقذت السلحفاة! شكرًا يا حارس البحر');setTimeout(api.done,1300)}};rs.appendChild(b)});
+  }
+};
+
+/* ---------- تسجيلات القراءة لصفحة الوالدين ---------- */
+function vRecordings(){
+  const R=list(S.recordings).sort((a,b)=>b.t-a.t);
+  if(!R.length) return '';
+  return `<div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">🎙️ تسجيلات القراءة</h2>${R.map(r=>`<div class="recrow"><div style="flex:1"><b>📖 ${esc(r.title||'')}</b><small>${ago(r.t)} · ${ar(r.secs||0)} ثانية</small><div id="au_${r.id}"></div></div><button class="btn b" onclick="playRec('${r.id}')">▶️ استمع</button><button class="x" onclick="delRec('${r.id}')">🗑</button></div>`).join('')}</div>`;
+}
+async function playRec(id){
+  const box=document.getElementById('au_'+id);box.innerHTML='<small>⏳ جارٍ التحميل…</small>';
+  let data=null;try{data=db?(await db.ref('hamood_audio/'+id).once('value')).val():REC_MEM[id]}catch(e){}
+  if(!data){box.innerHTML='<small>لم نجد التسجيل</small>';return}
+  const r=(S.recordings||{})[id]||{},ext=/mp4|m4a|aac/.test(data.slice(0,40))?'m4a':/ogg/.test(data.slice(0,40))?'ogg':'webm';
+  const d=new Date(r.t||Date.now()),name=`قراءة-حمود-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.${ext}`;
+  box.innerHTML=`<audio controls autoplay src="${data}" style="width:100%;margin-top:6px"></audio><a class="btn y dl" href="${data}" download="${esc(name)}">⬇️ تحميل التسجيل</a>`;
+}
+function delRec(id){ask('حذف التسجيل؟',async()=>{if(db)await db.ref('hamood_audio/'+id).remove();delete REC_MEM[id];upd({['recordings/'+id]:null})})}
+
+/* ---------- تقدّم المنهج لصفحة الوالدين ---------- */
+function vProgress(){
+  const L=Object.keys(CURRICULUM).map(id=>({id,...CURRICULUM[id]}));
+  const done=L.filter(l=>(S.lessonDone||{})[l.id]).length;
+  const cur=L.find(l=>levelsDone(l.id)<l.levels.length);
+  const stars=L.reduce((a,l)=>a+starsOf(l.id),0),acts=L.reduce((a,l)=>a+levelsDone(l.id),0),tot=L.reduce((a,l)=>a+l.levels.length,0);
+  const bys=Object.entries(SUBJ).map(([k,s])=>{const ls=L.filter(l=>l.subj===k),d=ls.reduce((a,l)=>a+levelsDone(l.id),0),t=ls.reduce((a,l)=>a+l.levels.length,0);return `<div class="psub"><span>${s.e} ${s.name}</span><div class="bar dark"><i style="width:${t?d/t*100:0}%"></i></div><small>${ar(d)}/${ar(t)}</small></div>`}).join('');
+  return `<div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">📈 تقدّم حمود في المنهج</h2>
+   <div class="pstats"><div><b>${ar(done)}/${ar(L.length)}</b><small>دروس مكتملة</small></div><div><b>${ar(acts)}/${ar(tot)}</b><small>مهمات</small></div><div><b>⭐ ${ar(stars)}</b><small>نجوم</small></div><div><b>🪙 ${S.earned||0}</b><small>مجموع العملات</small></div></div>
+   ${bys}<div class="note">الدرس الحالي: <b>${cur?esc(cur.title):'أنهى كل الدروس 🎉'}</b></div></div>`;
+}
+
 start();
 </script>
 </body>
