@@ -276,7 +276,7 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .arrows{display:flex;justify-content:space-between;margin-top:10px}
 .mpic{font-size:90px;text-align:center;line-height:1.2}
 .mword{display:flex;justify-content:center;align-items:center;font-size:50px;font-weight:800;direction:rtl;gap:2px;margin:6px 0}
-.slot{min-width:70px;height:70px;border:4px dashed var(--tc);border-radius:18px;display:grid;place-items:center;color:var(--tc);font-size:44px;background:#fff}
+.slot{min-width:70px;height:84px;line-height:1;padding-bottom:6px;border:4px dashed var(--tc);border-radius:18px;display:grid;place-items:center;color:var(--tc);font-size:44px;background:#fff}
 .slot.filled{border-style:solid;background:var(--tc3);color:var(--tc2)}
 .tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .tile{font-size:38px;font-weight:800;width:78px;height:78px;border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--line);color:var(--tc)}
@@ -409,6 +409,7 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .dl{display:inline-block;text-decoration:none;margin-top:6px;font-size:14px;padding:8px 12px}
 .fb{font-weight:800;font-size:19px}.fb.ok{color:#14895A}.fb.bad{color:#DB7D22}
 .trialbar{background:#FFF0C2;color:#8A6200;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;margin:8px 0;text-align:center}
+.wordok{background:var(--tc3);border:4px solid var(--tc);border-radius:20px;padding:0 18px;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1089,7 +1090,7 @@ GAMES.ainMissing=(el,api)=>{
     const slot=el.querySelector('.slot'),tl=el.querySelector('.tiles');
     shuffle(['عـ','ـعـ','ـع','ع']).forEach(f=>{const b=h(`<button class="tile">${f}</button>`);
       b.onclick=()=>{if(f===formOf[w[0]]){slot.textContent=f;slot.classList.add('filled');tl.querySelectorAll('button').forEach(x=>x.disabled=true);
-          el.querySelector('.mfull').innerHTML=hiAin(w[0]);speak(w[0]);api.ok(slot);setTimeout(next,1300)}
+          const mw=el.querySelector('.mword');api.ok(slot);setTimeout(()=>{if(!api.alive())return;mw.innerHTML=`<span class="wordok">${esc(w[0])}</span>`;pop(mw)},450);setTimeout(next,1800)}
         else{api.bad(b,pick(['انتبه لمكان الحرف في الكلمة','اقتربت من الحل!']))}};tl.appendChild(b)});
   });
 };
