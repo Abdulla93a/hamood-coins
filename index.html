@@ -441,6 +441,8 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .bdg.on{opacity:1;background:#FFF6D6;box-shadow:0 4px 0 #F2C94C}
 .bdg .be{font-size:40px}.bdg b{display:block;font-size:15px}.bdg small{display:block;color:var(--muted);font-weight:600;font-size:12px}
 .bdg .bar{margin:6px 0 2px}.bok{font-size:12px;font-weight:800;color:var(--green)}
+.amma{margin-top:26px;border-top:3px dashed #E8D9A8;padding-top:16px}.amma h2{color:#0E8F6A}.amma h2 small{font-size:14px;color:var(--muted)}
+.ammabox{background:#F2FBF7;border:2px solid #CFEFE1;border-radius:24px;padding:12px}
 .th-quran h3{color:#0E8F6A}.th-quran h3 small{font-size:14px;color:var(--muted)}
 .surahs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (min-width:700px){.surahs{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -711,7 +713,7 @@ function vLearn(){
     return `<div class="world ${sj.cls}"><h3>${sj.e} عالم ${sj.name}</h3><div class="lessons">${ls.map(l=>lessonRow(l,n++)).join('')}</div></div>`}).join('');
   return header()+`<div class="sec"><h2>📚 دروس هذا الأسبوع</h2>${worlds||'<div class="card empty">لا توجد دروس بعد 📭</div>'}</div>`+
   (extra.length?`<div class="sec"><h2>🗂️ دروس إضافية</h2><div class="lessons">${extra.map(l=>lessonRow(l,n++)).join('')}</div></div>`:'')+
-  vAmma()+`<div class="note">العب مهمات كل درس واجمع النجوم ⭐، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`;
+  `<div class="note">العب مهمات كل درس واجمع النجوم ⭐، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`+vAmma();
 }
 function openLesson(id){const l=S.lessons[id];if(!l)return;if(l.levels){lessonView={id,step:'map'};render();scrollTo({top:0});return}lessonView={id,step:'cards',i:0,qi:0,score:0,answered:false,opts:null};render();scrollTo({top:0})}
 function closeLesson(){if(curGame)curGame.alive=false;curGame=null;lessonView=null;render()}
@@ -789,13 +791,13 @@ function linfo(id){
 }
 function vAmma(){
   loadAmma();
-  if(!AMMA) return `<div class="world th-quran"><h3>📖 جزء عمّ</h3><div class="card empty">⏳ جارٍ التحميل…</div></div>`;
+  if(!AMMA) return `<div class="sec amma"><h2>📖 جزء عمّ</h2><div class="card empty">⏳ جارٍ التحميل…</div></div>`;
   const LD=S.lessonDone||{},done=AMMA.filter(s=>LD['q'+s.n]&&LD['q'+s.n].status==='done').length;
   const list_=AMMA.slice().reverse();
-  return `<div class="world th-quran"><h3>📖 جزء عمّ <small>(${frac(done,AMMA.length)} سورة)</small></h3>
+  return `<div class="sec amma"><h2>📖 جزء عمّ <small>(${frac(done,AMMA.length)} سورة)</small></h2><div class="ammabox">
    <div class="note" style="margin:0 0 8px">اقرأ السورة وسجّلها 🎙️ ليسمعها بابا وماما</div>
    <div class="surahs">${list_.map((s,i)=>{const d=LD['q'+s.n],st=d?(d.status==='done'?'ok':'wait'):'';
-     return `<button class="surah ${st}" onclick="openSurah(${s.n})"><span class="sn">${ar(i+1)}</span><b>${esc(s.name)}</b><small>${ar(s.v.length)} آيات</small><i>${st==='ok'?'✅':st==='wait'?'⏳':'🎙️'}</i></button>`}).join('')}</div></div>`;
+     return `<button class="surah ${st}" onclick="openSurah(${s.n})"><span class="sn">${ar(i+1)}</span><b>${esc(s.name)}</b><small>${ar(s.v.length)} آيات</small><i>${st==='ok'?'✅':st==='wait'?'⏳':'🎙️'}</i></button>`}).join('')}</div></div></div>`;
 }
 function openSurah(n){quranView={n};render();scrollTo({top:0})}
 function closeSurah(){if(quranView&&quranView.stop)quranView.stop();quranView=null;render()}
