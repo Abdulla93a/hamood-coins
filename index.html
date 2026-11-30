@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>عملات حمود 🪙</title>
+<title>كنز حمود 💎</title>
 <meta name="description" content="تعلّم، وأنجز مهامك، واجمع العملات، ثم استبدلها بالمكافآت!">
-<meta property="og:title" content="عملات حمود 🪙">
+<meta property="og:title" content="كنز حمود 💎">
 <meta property="og:description" content="تعلّم، وأنجز مهامك، واجمع العملات، ثم استبدلها بالمكافآت!">
 <meta property="og:image" content="https://hamood-coins.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪙</text></svg>">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="apple-mobile-web-app-title" content="عملات حمود">
+<meta name="apple-mobile-web-app-title" content="كنز حمود">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
@@ -520,7 +520,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const list=o=>Object.entries(o||{}).map(([id,v])=>({id,...v}));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function ago(t){const d=(Date.now()-t)/1000;if(d<60)return'الآن';if(d<3600)return'منذ '+Math.floor(d/60)+' دقيقة';if(d<86400)return'منذ '+Math.floor(d/3600)+' ساعة';const n=Math.floor(d/86400);return n===1?'أمس':n===2?'منذ يومين':'منذ '+n+' أيام'}
-const RANKS=[['🌱','المبتدئ'],['🔍','المستكشف'],['🧭','المغامر'],['⭐','النجم الصاعد'],['🦸','البطل'],['⚡','البطل الخارق'],['🛡️','الفارس'],['🧠','العبقري'],['🏆','الأسطورة'],['👑','ملك العملات']];
+const RANKS=[['🌱','المبتدئ'],['🔍','المستكشف'],['🧭','المغامر'],['⭐','النجم الصاعد'],['🦸','البطل'],['⚡','البطل الخارق'],['🛡️','الفارس'],['🧠','العبقري'],['🏆','الأسطورة']];
 const level=()=>{const e=S.earned||0,n=Math.floor(e/1000)+1,r=RANKS[Math.min(n,RANKS.length)-1],nx=RANKS[Math.min(n,RANKS.length-1)];return{n,p:(e%1000)/10,left:1000-(e%1000),e:r[0],name:r[1],next:n<RANKS.length?nx:null}};
 const Z=n=>n?ar(n):'<span class="zero">صفر</span>';
 const frac=(a,b)=>`${Z(a)} من ${ar(b)}`;
@@ -653,7 +653,7 @@ function renderSync(){const d=document.getElementById('syncdot');if(d)d.classNam
 
 function header(){
   const sync=db?`<div class="sync"><i class="dot${online?'':' off'}" id="syncdot"></i>${online?'متّصل':'جارٍ الاتصال…'}</div>`:`<div class="sync"><i class="dot off"></i>نسخة تجريبية</div>`;
-  return `<div class="top"><div class="brand"><div class="avatar av"></div><div><h1>عملات حمود</h1><small>تعلّم وأنجز واجمع العملات!</small></div></div>${sync}</div>`;
+  return `<div class="top"><div class="brand"><div class="avatar av"></div><div><h1>كنز حمود</h1><small>تعلّم وأنجز واجمع العملات!</small></div></div>${sync}</div>`;
 }
 function coinBox(){
   const L=level();
@@ -793,7 +793,7 @@ function badgeList(){
 function vBadges(){
   const L=level(),bs=badgeList(),got=bs.filter(b=>b[3]>=b[4]).length;
   return header()+`<div class="sec card rankcard"><div class="rk">${L.e}</div><div style="flex:1"><small>المستوى ${ar(L.n)}</small><b>${L.name}</b>
-   <div class="bar dark"><i style="width:${L.next?L.p:100}%"></i></div><small>${L.next?`تبقّى ${L.left} عملة لتصبح ${L.next[0]} ${L.next[1]}`:'وصلتَ إلى أعلى مستوى! 👑'}</small></div></div>
+   <div class="bar dark"><i style="width:${L.next?L.p:100}%"></i></div><small>${L.next?`تبقّى ${L.left} عملة لتصبح ${L.next[0]} ${L.next[1]}`:'وصلتَ إلى أعلى مستوى! 🏆'}</small></div></div>
   <div class="sec"><h2>🏅 أوسمتي <small style="color:var(--muted);font-size:15px">(${frac(got,bs.length)})</small></h2><div class="badges">${bs.map(([e,n,d,v,t])=>{const on=v>=t;
     return `<div class="bdg ${on?'on':''}"><div class="be">${on?e:'🔒'}</div><b>${n}</b><small>${d}</small>${on?'<span class="bok">✅ حصلتَ عليه</span>':`<div class="bar dark"><i style="width:${Math.min(100,v/t*100)}%"></i></div><small>${frac(Math.min(v,t),t)}</small>`}</div>`}).join('')}</div></div>
   <div class="sec"><h2>🪜 المستويات</h2><div class="card">${RANKS.map(([e,n],i)=>`<div class="log" style="${i+1===L.n?'background:#FFF6D6;border-radius:12px':''}"><div style="font-size:24px">${i+1<=L.n?e:'🔒'}</div><div class="d"><b>${n}</b><small>${i?`من ${ar(i*1000)} عملة`:'البداية'}</small></div>${i+1===L.n?'<span class="badge ok">أنت هنا</span>':''}</div>`).join('')}</div></div>`;
@@ -875,7 +875,7 @@ function setCost(id,v){const r=S.rewards[id];v=+v||0;upd({['rewards/'+id+'/cost'
 function render(){
   if(db&&!isMember()){
     document.getElementById('nav').classList.add('hide');
-    app.innerHTML=`<div class="pin"><div class="avatar av" style="width:110px;height:110px;margin:0 auto 14px;border-radius:30px"></div><h1 style="font-size:34px">عملات حمود 🪙</h1>
+    app.innerHTML=`<div class="pin"><div class="avatar av" style="width:110px;height:110px;margin:0 auto 14px;border-radius:30px"></div><h1 style="font-size:34px">كنز حمود 💎</h1>
      <p style="color:var(--muted);font-weight:600">${user?'هذا البريد ليست له صلاحية:<br>'+esc(user.email):'سجّل الدخول لترى عملاتك'}</p>
      ${user?'<button class="btn g" style="width:100%" onclick="logout()">تسجيل الخروج</button>':'<button class="btn y" style="width:100%;font-size:18px" onclick="login()">🔐 الدخول بحساب Google</button>'}</div>`;return}
   document.getElementById('nav').classList.remove('hide');
