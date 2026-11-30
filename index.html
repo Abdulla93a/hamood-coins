@@ -340,8 +340,7 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .eng{font-size:56px}.cars{display:flex;gap:4px}
 .car{background:#FF9F43;border-radius:10px;padding:4px;display:grid;grid-template-columns:repeat(2,22px);gap:2px;box-shadow:0 4px 0 #0002}
 .pax{font-size:20px;transition:transform .4s,opacity .4s}.pax.leave{transform:translateY(-40px);opacity:0}
-.vsub{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:42px;font-weight:800;background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 4px 0 var(--line);line-height:1.15}
-.vsub i{font-style:normal;margin-right:12px;color:var(--tc)}.vline{width:100%;border-top:4px solid var(--ink);margin:2px 0}.vans{color:var(--tc2)}
+.vsub{display:inline-grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;font-size:42px;font-weight:800;background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 4px 0 var(--line);line-height:1.15}.vsub b{text-align:right;font-weight:800}.vsub i{font-style:normal;color:var(--tc);min-width:.6em;text-align:center}.vline{grid-column:1/-1;border-top:4px solid var(--ink);margin:2px 0}.vans{color:var(--tc2)}
 .vwrap,.cq{text-align:center;margin-top:10px}
 .robot{display:flex;align-items:center;justify-content:center;gap:16px}
 .rbody{font-size:90px}.rbody.work{animation:wob .3s infinite}.rbody.dance{animation:dnc .5s 3}
@@ -1014,7 +1013,7 @@ function keypad(box,ans,api,onRight,prefix=''){
     show.textContent=val?ar(val):'؟';
   });
 }
-function vertical(a,b,ans='؟'){return `<div class="vsub" dir="ltr"><span>${ar(a)}</span><span><i>−</i>${ar(b)}</span><span class="vline"></span><span class="vans">${ans}</span></div>`}
+function vertical(a,b,ans='؟'){return `<div class="vsub" dir="ltr"><b>${ar(a)}</b><i></i><b>${ar(b)}</b><i>−</i><span class="vline"></span><b class="vans">${ans}</b><i></i></div>`}
 function rounds(list,api,runOne,after){let i=0;const next=()=>{if(!api.alive())return;if(i>=list.length){after?after():api.done();return}runOne(list[i++],next,i,list.length)};next()}
 
 /* ======================= حرف العين ======================= */
