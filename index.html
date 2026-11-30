@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>عملات حمود 🪙</title>
+<meta name="description" content="تعلّم، وأنجز مهامك، واجمع العملات، ثم استبدلها بالمكافآت!">
+<meta property="og:title" content="عملات حمود 🪙">
+<meta property="og:description" content="تعلّم، وأنجز مهامك، واجمع العملات، ثم استبدلها بالمكافآت!">
+<meta property="og:image" content="https://hamood-coins.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hamood-coins.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF4DE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪙</text></svg>">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="عملات حمود">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>
+:root{
+  --bg:#FFF4DE;--ink:#2B2350;--muted:#8A82A6;--card:#fff;--line:#EFE6D2;
+  --purple:#7B4DFF;--yellow:#FFC928;--blue:#3FB6F2;--pink:#FF6FA5;--red:#FF5A5F;--green:#2ECC8A;--orange:#FF9F43;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;padding:0;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+body{font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding-bottom:96px;font-size:16px;line-height:1.5}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.2}
+button{font-family:inherit;cursor:pointer;border:0}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+.hide{display:none!important}
+
+/* الترويسة */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.avatar{width:54px;height:54px;border-radius:18px;background:var(--yellow);display:grid;place-items:center;font-size:30px;box-shadow:0 4px 0 #E0A800}
+.av{background:#FFF4DE url(hamood.jpg) center/cover;border:3px solid #fff}
+.brand h1{font-size:26px}
+.brand small{color:var(--muted);font-weight:600;font-size:14px}
+.sync{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.dot.off{background:var(--orange)}
+.iconbtn{background:#fff;border-radius:14px;padding:8px 12px;font-size:20px;box-shadow:0 3px 0 var(--line)}
+
+/* صندوق الرصيد */
+.coinbox{border-radius:28px;padding:20px;background:var(--purple);color:#fff;box-shadow:0 6px 0 #5A2FD9;position:relative;overflow:hidden}
+.coinbox:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff14;left:-50px;top:-60px}
+.coinbox .lbl{font-weight:700;opacity:.85}
+.coinbox .num{font-size:60px;font-weight:800;line-height:1.1;display:flex;align-items:center;gap:10px}
+.coinbox .num .c{font-size:44px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-8deg)}}
+.lvl{font-weight:700;font-size:14px;margin-top:4px}
+.bar{height:12px;background:#ffffff33;border-radius:10px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--yellow);border-radius:10px;transition:width .6s}
+.bar.dark{background:#F1EADB}.bar.dark i{background:var(--green)}
+
+/* أقسام وبطاقات */
+.sec{margin-top:20px}
+.sec>h2{font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 4px 0 var(--line)}
+.empty{color:var(--muted);text-align:center;padding:16px;font-weight:600}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--line);margin-bottom:10px;border-inline-start:6px solid var(--pink)}
+.msg .e{font-size:28px}.msg b{display:block;font-size:17px}.msg small{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* أزرار */
+.btn{border-radius:16px;padding:10px 16px;font-weight:800;font-size:16px;color:#fff;background:var(--green);box-shadow:0 4px 0 #1FA36D;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
+.btn.y{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 #E0A800}
+.btn.p{background:var(--pink);box-shadow:0 4px 0 #E0457F}
+.btn.b{background:var(--blue);box-shadow:0 4px 0 #1E93CF}
+.btn.v{background:var(--purple);box-shadow:0 4px 0 #5A2FD9}
+.btn.r{background:var(--red);box-shadow:0 4px 0 #D63A3F}
+.btn.g{background:#EEE8DA;color:var(--muted);box-shadow:0 4px 0 #DDD3BE}
+.btn[disabled]{opacity:.55}
+.badge{font-size:13px;font-weight:800;padding:5px 10px;border-radius:12px;background:#EEE8DA;white-space:nowrap}
+.badge.wait{background:#FFF0C2;color:#A87900}.badge.ok{background:#D6F7E8;color:#14895A}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* المهام */
+.task{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--line);margin-bottom:10px}
+.task .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:none}
+.task .t{flex:1;font-weight:700;font-size:16px;line-height:1.3}
+.task .t small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.task .p{font-weight:800;color:#C88F00;font-size:18px;white-space:nowrap}
+
+/* الدروس */
+.lesson{display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;color:#fff;margin-bottom:12px;cursor:pointer;position:relative}
+.lesson .tile{width:72px;height:72px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:40px;flex:none;box-shadow:0 3px 0 #0001}
+.lesson .info{flex:1}
+.lesson .pill{display:inline-block;background:#ffffff33;border-radius:10px;padding:1px 10px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.lesson b{display:block;font-size:19px;line-height:1.3;margin-top:3px}
+.lesson small{font-weight:600;opacity:.9}
+.lesson .go{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);font-size:16px;flex:none}
+.lesson .done{position:absolute;top:-6px;left:10px;background:#fff;color:#14895A;border-radius:10px;font-size:12px;font-weight:800;padding:2px 8px;box-shadow:0 2px 0 #0002}
+.c0{background:var(--purple);box-shadow:0 5px 0 #5A2FD9}.c1{background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 #E0A800}
+.c2{background:var(--blue);box-shadow:0 5px 0 #1E93CF}.c3{background:var(--pink);box-shadow:0 5px 0 #E0457F}
+.c4{background:var(--green);box-shadow:0 5px 0 #1FA36D}.c5{background:var(--orange);box-shadow:0 5px 0 #DB7D22}
+
+/* عارض الدرس */
+.viewer .head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.viewer .head h2{flex:1;font-size:22px}
+.flash{background:#fff;border-radius:28px;box-shadow:0 6px 0 var(--line);padding:26px 16px;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;animation:pop .3s ease}
+.flash .big{font-size:96px;line-height:1.1}
+.flash .w{font-size:40px;font-weight:800;line-height:1.2}
+.flash .m{font-size:22px;color:var(--muted);font-weight:700}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.circ{width:58px;height:58px;border-radius:50%;background:var(--yellow);font-size:24px;font-weight:800;color:var(--ink);box-shadow:0 4px 0 #E0A800}
+.circ[disabled]{opacity:.4}
+.count{font-weight:800;color:var(--muted);min-width:60px;text-align:center}
+.q{font-size:24px;font-weight:800;text-align:center;margin:8px 0 16px}
+.opt{display:block;width:100%;text-align:center;padding:14px;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line);font-size:20px;font-weight:800;margin-bottom:10px;color:var(--ink)}
+.opt.right{background:var(--green);color:#fff;box-shadow:0 4px 0 #1FA36D}
+.opt.wrong{background:var(--red);color:#fff;box-shadow:0 4px 0 #D63A3F}
+.prog{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.prog i{width:28px;height:8px;border-radius:6px;background:#EEE8DA}.prog i.on{background:var(--purple)}
+
+/* المتجر */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:8px 14px;border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--line);color:var(--ink);font-weight:700;font-size:14px}
+.cat.on{background:var(--purple);color:#fff;box-shadow:0 3px 0 #5A2FD9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{border-radius:22px;background:#fff;box-shadow:0 4px 0 var(--line);text-align:center;overflow:hidden;display:flex;flex-direction:column}
+.heart{position:absolute;top:6px;left:6px;background:#fff;border-radius:50%;width:34px;height:34px;font-size:17px;box-shadow:0 2px 0 #0001;display:grid;place-items:center}
+.item .top2{padding:14px 0 10px;font-size:46px;line-height:1.1}
+.item .body{padding:0 10px 12px;display:flex;flex-direction:column;flex:1}
+.item .nm{font-weight:700;font-size:15px;line-height:1.3;min-height:40px;display:flex;align-items:center;justify-content:center}
+.item .cost{font-size:20px;font-weight:800;color:#C88F00;margin:4px 0 8px}
+.item .need{font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+.item .btn{width:100%;margin-top:auto}
+.t-money{background:#E3F8EE}.t-toys{background:#EFE7FF}.t-online{background:#FFE6F0}.t-school{background:#E2F4FD}
+.t-sport{background:#FFF0DE}.t-food{background:#FFF6D6}.t-trips{background:#E3F8EE}
+
+/* السجل */
+.log{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.log:last-child{border:0}
+.log .a{font-weight:800;font-size:18px;min-width:56px;text-align:center}
+.log .a.plus{color:var(--green)}.log .a.minus{color:var(--red)}
+.log .d{flex:1}.log .d b{display:block;font-size:15px;line-height:1.3}.log .d small{color:var(--muted)}
+
+/* الشريط السفلي */
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#fff;box-shadow:0 -4px 0 var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.nav .in{display:flex;max-width:560px;width:100%;padding:6px}
+.nav button{flex:1;background:none;color:var(--muted);padding:6px 0;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:16px}
+.nav button span{font-size:22px}
+.nav button.on{background:#F1EBFF;color:var(--purple)}
+
+/* الوالدين */
+.pin{max-width:340px;margin:40px auto;text-align:center}
+.pin input{width:100%;text-align:center;font-size:28px;letter-spacing:10px;padding:12px;border-radius:16px;border:2px solid var(--line);background:#fff}
+.f{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:#FFFCF5;margin-bottom:8px}
+textarea.f{min-height:110px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{padding:7px 12px;border-radius:12px;background:#F6F0E2;color:var(--ink);font-weight:700;font-size:14px}
+.chip.on{background:var(--yellow)}
+.pts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.pts button{padding:9px 0;border-radius:12px;font-weight:800;font-size:16px;background:#F6F0E2;color:var(--ink)}
+.pts button.on{background:var(--yellow)}
+.order{display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:#FFF8E1;margin-bottom:8px}
+.order .em{font-size:30px}.order .d{flex:1}.order .d b{display:block;line-height:1.3}.order .d small{color:var(--muted)}
+.rw{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rw .em{font-size:24px;width:32px;text-align:center}.rw .nm{flex:1;font-weight:700;font-size:14px;line-height:1.3}
+.rw input{width:70px;padding:7px;border-radius:10px;border:2px solid var(--line);text-align:center;font-weight:800;color:#C88F00}
+.x{background:#FFE3E4;color:var(--red);border-radius:10px;padding:7px 10px;font-weight:800}
+details.card summary{font-size:19px;font-weight:800;cursor:pointer;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:after{content:" ▾";color:var(--muted)}
+label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
+
+/* نوافذ ومؤثرات */
+.modal{position:fixed;inset:0;background:#2B235080;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:28px;padding:22px;text-align:center;max-width:340px;width:100%;animation:pop .35s cubic-bezier(.2,1.6,.4,1);box-shadow:0 8px 0 #0002}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.mbox .em{font-size:70px}.mbox h3{font-size:24px;margin:6px 0}.mbox p{color:var(--muted);font-weight:600;margin:6px 0 16px}
+.mbox .row{justify-content:center}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-160%);background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:18px;z-index:60;transition:transform .4s cubic-bezier(.2,1.5,.4,1);max-width:92%;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.fx{position:fixed;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.bump{animation:bump .6s}@keyframes bump{30%{transform:scale(1.2)}}
+
+/* الأجهزة الكبيرة: التابلت والكمبيوتر */
+@media (min-width:700px){
+  body{font-size:17px}
+  .wrap{max-width:1100px;padding:24px 28px}
+  .nav .in{max-width:760px}
+  .nav button{font-size:14px}.nav button span{font-size:26px}
+  .brand h1{font-size:32px}.avatar{width:64px;height:64px}
+  .coinbox{padding:26px 30px}.coinbox .num{font-size:76px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .item .top2{font-size:56px}.item .nm{font-size:16px}
+  .lessons,.tasks,.msgs,.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .viewer{max-width:680px;margin:0 auto}
+  .flash{min-height:380px}.flash .big{font-size:120px}.flash .w{font-size:48px}
+  .pin{max-width:420px}
+  .parentcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+}
+@media (min-width:1000px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lessons{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<nav class="nav" id="nav"><div class="in">
+  <button data-t="home" class="on"><span>🏠</span>الرئيسية</button>
+  <button data-t="learn"><span>📚</span>تعلّم</button>
+  <button data-t="tasks"><span>🎯</span>المهام</button>
+  <button data-t="shop"><span>🛒</span>المتجر</button>
+  <button data-t="log"><span>📜</span>السجل</button>
+  <button data-t="parent"><span>🔒</span>الوالدان</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ إعدادات Firebase ============ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCZ6nLO021f0dJJXxybaG6Wlk8NQMWFw6c",
+  authDomain: "hamood-coins.firebaseapp.com",
+  databaseURL: "https://hamood-coins-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "hamood-coins",
+  storageBucket: "hamood-coins.firebasestorage.app",
+  messagingSenderId: "106260493478",
+  appId: "1:106260493478:web:3adf8ac0ede3024b99f067"
+};
+/* البريد الإلكتروني للوالدين ولحمود (يجب أن يطابق قواعد Firebase) */
+const PARENT_EMAILS = ['abdulla33840@gmail.com','fatima.marh99n@gmail.com','fatimamarh99n@gmail.com'];
+const KID_EMAIL = 'ahmed193aaaa@gmail.com';
+const ROOT = 'hamood';
+const LKEY = 'hamood_demo_v5';
+
+/* ============ البيانات الافتراضية ============ */
+const CATS = [
+  {id:'all',name:'الكل',e:'⭐'},
+  {id:'money',name:'نقود',e:'💵'},
+  {id:'toys',name:'ألعاب ومجسّمات',e:'🧸'},
+  {id:'online',name:'طلبات إلكترونية',e:'🛍️'},
+  {id:'school',name:'المدرسة والإبداع',e:'✏️'},
+  {id:'sport',name:'الرياضة والحركة',e:'⚽'},
+  {id:'food',name:'حلويات وطعام',e:'🍦'},
+  {id:'trips',name:'نزهات وتجارب',e:'🎡'},
+];
+const DEFAULT_REWARDS = [
+  ['money','💵','دينار ونصف (1.500)',500],['money','💵','3 دنانير',1000],['money','💰','5 دنانير',1700],['money','💰','7.500 دينار',2500],['money','🤑','10 دنانير',3400],
+  ['toys','🦸','مجسّم صغير',700],['toys','🤖','مجسّم كبير أو مجموعة',2700],['toys','🧱','ليغو صغير',1700],['toys','🏎️','سيارة بجهاز تحكّم أو لعبة كبيرة',4000],['toys','🎁','صندوق مفاجأة',700],
+  ['online','📦','طلب صغير من تيمو (حتى دينارين)',700],['online','🛍️','طلب من شي إن أو تيمو (حتى 5 دنانير)',1700],['online','💎','بطاقة V-Bucks',1200],
+  ['school','🎨','أدوات رسم أو ألوان جديدة',600],['school','📒','ملصقات أو دفتر بشخصيتك المفضّلة',350],['school','📚','قصة أو كتاب تختاره',600],['school','🎒','حقيبة أو مقلمة جديدة',2000],
+  ['sport','⚽','كرة جديدة',1000],['sport','🛴','سكوتر أو حذاء تزلّج',5000],['sport','🥋','حصة سباحة أو كاراتيه تجريبية',2000],
+  ['food','🍦','آيس كريم أو حلوى',200],['food','🍕','تختار عشاء العائلة',300],['food','🎂','تُعِدّ كعكة مع أمّك',400],
+  ['trips','🌳','نزهة إلى الحديقة أو البحر',500],['trips','🤸','مدينة ألعاب أو ترامبولين',1700],['trips','🍔','مطعم تختاره',2000],['trips','🎬','السينما',2500],
+];
+const NEW_REWARDS = [
+  ['toys','🧩','بازل (أحجية)',600],['toys','🎴','بطاقات لعب (كروت)',400],['toys','🔫','مسدس ماء',400],['toys','🟩','صلصال أو سلايم',350],['toys','🍡','سكويشي (Squishy)',300],['toys','🧊','مكعب روبيك',500],['toys','🪁','طائرة ورقية',400],['toys','🚁','طائرة بجهاز تحكّم',5000],
+  ['online','⌚','ساعة ذكية للأطفال',6000],
+  ['school','🖍️','ألوان مائية ولوحة رسم',800],['school','🔬','لعبة تجارب علمية',2500],
+  ['sport','🚲','دراجة هوائية',8000],['sport','🏀','سلة كرة صغيرة',1500],
+  ['food','🍩','دونات',200],['food','🥤','مشروب سلاش',150],['food','🍟','وجبة أطفال من مطعمك المفضّل',600],
+  ['trips','🏊','يوم في المسبح',800],['trips','🎳','بولينغ',1500],['trips','🎢','مدينة ملاهي كبيرة',3500],
+];
+const EARN_PRESETS = [
+  ['🛏️','رتّب غرفته',15],['🧹','ساعد في البيت',20],['🪥','نظّف أسنانه',10],['📖','أنجز واجباته',25],
+  ['🌟','مدحه المعلّم',50],['💯','درجة كاملة',100],['🤝','ساعد غيره',30],['🏆','إنجاز مميّز',200],
+];
+const PRAISE = ['أنت بطل! 🦸','نحن فخورون بك ❤️','أحسنت يا بطل 🌟','استمرّ يا بطل 💪','أنت الأفضل 🥇','ما شاء الله عليك 👏'];
+const SUBJECTS = ['اللغة الإنجليزية','الرياضيات','معلومات عامة'];
+
+/* ============ أدوات ============ */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function weekKey(t){ // الأسبوع يبدأ يوم الأحد
+  const d=new Date(t||Date.now()); d.setHours(0,0,0,0); d.setDate(d.getDate()-d.getDay());
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=o=>Object.entries(o||{}).map(([id,v])=>({id,...v}));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function ago(t){const d=(Date.now()-t)/1000;if(d<60)return'الآن';if(d<3600)return'منذ '+Math.floor(d/60)+' دقيقة';if(d<86400)return'منذ '+Math.floor(d/3600)+' ساعة';const n=Math.floor(d/86400);return n===1?'أمس':n===2?'منذ يومين':'منذ '+n+' أيام'}
+const level=()=>{const e=S.earned||0;return{n:Math.floor(e/1000)+1,p:(e%1000)/10,left:1000-(e%1000)}};
+const pad2=n=>String(n).padStart(2,'0');
+
+const C=(e,w,m)=>({e,w,m}), Q=(q,a,...o)=>({q,a,o});
+function seedLessons(){
+  const w=weekKey(), t=Date.now(); let n=0;
+  const L=(title,subject,e,cards,quiz)=>({title,subject,e,pts:30,week:w,t:t+(n++),cards,quiz});
+  return {
+    l1:L('الحيوانات - Animals','اللغة الإنجليزية','🦁',
+      [C('🐘','Elephant','فيل'),C('🦁','Lion','أسد'),C('🐯','Tiger','نمر'),C('🦒','Giraffe','زرافة'),C('🐔','Hen','دجاجة'),C('🐱','Cat','قطة'),C('🐶','Dog','كلب'),C('🐴','Horse','حصان'),C('🐟','Fish','سمكة'),C('🐦','Bird','طائر')],
+      [Q('ما معنى كلمة Lion؟','أسد','فيل','زرافة'),Q('🐘 ما اسمه بالإنجليزية؟','Elephant','Tiger','Hen'),Q('أكمل الكلمة: 🐱 C _ T','A','O','E'),Q('أكمل الكلمة: 🐶 D _ G','O','A','U'),Q('ما معنى كلمة Horse؟','حصان','قطة','سمكة'),Q('أكمل الكلمة: 🐟 F _ SH','I','E','A')]),
+    l2:L('جمع الأعداد الكبيرة','الرياضيات','➕',
+      [C('🔢','18 + 33 = 51','8 + 3 = 11، نكتب 1 ونحمل 1، ثم 1 + 3 + 1 = 5'),C('🔢','25 + 14 = 39','5 + 4 = 9، ثم 2 + 1 = 3'),C('🔢','47 + 26 = 73','7 + 6 = 13، نكتب 3 ونحمل 1، ثم 4 + 2 + 1 = 7'),C('🔢','30 + 45 = 75','0 + 5 = 5، ثم 3 + 4 = 7')],
+      [Q('18 + 33 = ؟','51','50','61'),Q('24 + 15 = ؟','39','38','49'),Q('36 + 27 = ؟','63','53','62'),Q('45 + 40 = ؟','85','80','95')]),
+    l3:L('الألوان - Colors','اللغة الإنجليزية','🎨',
+      [C('🔴','Red','أحمر'),C('🔵','Blue','أزرق'),C('🟢','Green','أخضر'),C('🟡','Yellow','أصفر'),C('⚫','Black','أسود'),C('⚪','White','أبيض'),C('🟠','Orange','برتقالي'),C('🩷','Pink','وردي'),C('🟣','Purple','بنفسجي'),C('🟤','Brown','بنّي')],
+      [Q('ما معنى كلمة Green؟','أخضر','أحمر','أزرق'),Q('🟡 ما اسمه بالإنجليزية؟','Yellow','Red','Black'),Q('أكمل الكلمة: 🔴 R _ D','E','A','I'),Q('أكمل الكلمة: 🔵 BL _ E','U','O','A'),Q('ما معنى كلمة Purple؟','بنفسجي','بنّي','وردي')]),
+    l4:L('الجمع والطرح معًا','الرياضيات','🧮',
+      [C('🧮','5 + 19 - 3 = 21','5 + 19 = 24، ثم 24 - 3 = 21'),C('🧮','12 + 8 - 5 = 15','12 + 8 = 20، ثم 20 - 5 = 15'),C('🧮','30 - 10 + 6 = 26','30 - 10 = 20، ثم 20 + 6 = 26'),C('🧮','50 - 25 + 5 = 30','50 - 25 = 25، ثم 25 + 5 = 30')],
+      [Q('5 + 19 - 3 = ؟','21','22','19'),Q('10 + 15 - 5 = ؟','20','25','15'),Q('40 - 20 + 7 = ؟','27','37','23'),Q('9 + 9 - 8 = ؟','10','11','8')]),
+    l5:L('الفواكه - Fruits','اللغة الإنجليزية','🍎',
+      [C('🍎','Apple','تفاحة'),C('🍌','Banana','موزة'),C('🍊','Orange','برتقالة'),C('🍇','Grapes','عنب'),C('🍓','Strawberry','فراولة'),C('🍉','Watermelon','بطيخ'),C('🥭','Mango','مانجو'),C('🍋','Lemon','ليمون')],
+      [Q('🍌 ما اسمها بالإنجليزية؟','Banana','Apple','Mango'),Q('أكمل الكلمة: 🍎 A _ PLE','P','B','L'),Q('ما معنى كلمة Grapes؟','عنب','فراولة','ليمون'),Q('أكمل الكلمة: 🥭 M _ NGO','A','O','E'),Q('🍉 ما اسمه بالإنجليزية؟','Watermelon','Lemon','Orange')]),
+    l6:L('أجزاء الجسم - Body','اللغة الإنجليزية','👃',
+      [C('👁️','Eye','عين'),C('👂','Ear','أذن'),C('👃','Nose','أنف'),C('👄','Mouth','فم'),C('✋','Hand','يد'),C('🦶','Foot','قدم'),C('🦷','Tooth','سِنّ'),C('💇','Hair','شَعر')],
+      [Q('ما معنى كلمة Nose؟','أنف','أذن','فم'),Q('✋ ما اسمها بالإنجليزية؟','Hand','Foot','Hair'),Q('أكمل الكلمة: 👂 E _ R','A','O','I'),Q('أكمل الكلمة: 👁️ E _ E','Y','A','I'),Q('ما معنى كلمة Foot؟','قدم','يد','سِنّ')]),
+    l7:L('أشياء من حولي - Things','اللغة الإنجليزية','🎒',
+      [C('📕','Book','كتاب'),C('✏️','Pencil','قلم رصاص'),C('🎒','Bag','حقيبة'),C('🪑','Chair','كرسي'),C('🚪','Door','باب'),C('🛏️','Bed','سرير'),C('⚽','Ball','كرة'),C('🚗','Car','سيارة')],
+      [Q('🎒 ما اسمها بالإنجليزية؟','Bag','Bed','Ball'),Q('ما معنى كلمة Door؟','باب','سرير','كرسي'),Q('أكمل الكلمة: 📕 B _ OK','O','A','E'),Q('أكمل الكلمة: 🚗 C _ R','A','U','O'),Q('أكمل الكلمة: ⚽ B _ LL','A','E','I')]),
+    l8:L('أكمل الكلمة - Missing Letter','اللغة الإنجليزية','🔤',
+      [C('🐝','B _ E → BEE','الحرف الناقص: E · نحلة'),C('☀️','S _ N → SUN','الحرف الناقص: U · شمس'),C('🌙','M _ ON → MOON','الحرف الناقص: O · قمر'),C('⭐','ST _ R → STAR','الحرف الناقص: A · نجمة'),C('🐸','FR _ G → FROG','الحرف الناقص: O · ضفدع'),C('🧢','H _ T → HAT','الحرف الناقص: A · قبعة')],
+      [Q('أكمل الكلمة: 🐝 B _ E','E','A','I'),Q('أكمل الكلمة: ☀️ S _ N','U','A','O'),Q('أكمل الكلمة: 🌙 M _ ON','O','A','E'),Q('أكمل الكلمة: ⭐ ST _ R','A','O','E'),Q('أكمل الكلمة: 🐸 FR _ G','O','A','I'),Q('أكمل الكلمة: 🧢 H _ T','A','O','I')]),
+    l9:L('طرح الأعداد الكبيرة','الرياضيات','➖',
+      [C('🔢','52 - 18 = 34','2 أصغر من 8، نستلف: 12 - 8 = 4، ثم 4 - 1 = 3'),C('🔢','45 - 23 = 22','5 - 3 = 2، ثم 4 - 2 = 2'),C('🔢','60 - 25 = 35','نستلف: 10 - 5 = 5، ثم 5 - 2 = 3'),C('🔢','71 - 36 = 35','نستلف: 11 - 6 = 5، ثم 6 - 3 = 3')],
+      [Q('52 - 18 = ؟','34','36','44'),Q('80 - 35 = ؟','45','55','35'),Q('64 - 22 = ؟','42','44','32'),Q('90 - 47 = ؟','43','53','47')]),
+    l10:L('مسائل حسابية','الرياضيات','🧠',
+      [C('🍎','15 + 8 - 4 = 19','عندي 15 تفاحة، أخذت 8، ثم أكلت 4'),C('🎈','20 - 7 + 5 = 18','عندي 20 بالونًا، طار 7، ثم اشترينا 5'),C('🪙','25 + 10 - 5 = 30','عندي 25 عملة، أخذت 10، ثم صرفت 5')],
+      [Q('مع حمود 25 عملة، أخذ 10 ثم صرف 5. كم بقي معه؟','30','40','20'),Q('في الصف 18 طالبًا، دخل 6 وخرج 4. كم طالبًا الآن؟','20','22','28'),Q('عندي 33 قلمًا، أعطيت أخي 13. كم بقي معي؟','20','46','23')]),
+  };
+}
+function seedData(){
+  const rewards={};
+  DEFAULT_REWARDS.forEach((r,i)=>{rewards['r'+String(i).padStart(3,'0')]={cat:r[0],e:r[1],name:r[2],cost:r[3],ord:i}});
+  NEW_REWARDS.forEach((r,i)=>{rewards['n'+String(i).padStart(3,'0')]={cat:r[0],e:r[1],name:r[2],cost:r[3],ord:100+i}});
+  const tasks={};
+  [['🛏️','رتّب غرفتك',15,'daily','t0'],['🧹','ساعد في ترتيب المنزل',20,'daily','t4'],['🪥','نظّف أسنانك صباحًا ومساءً',10,'daily','t2'],['📖','أنجز واجباتك المدرسية',25,'daily','t3']]
+   .forEach((t,i)=>tasks[t[4]]={e:t[0],title:t[1],pts:t[2],repeat:t[3],ord:i});
+  return {points:0,earned:0,rewards,tasks,lessons:seedLessons(),settings:{pin:'1234'},seeded:true,seedVer:3};
+}
+function migrate(){ // تحديث البيانات الموجودة إلى الإصدار 3
+  const u={'seedVer':3};
+  if((S.seedVer||1)<2){
+    u['tasks/t1']=null; u['tasks/t4']={e:'🧹',title:'ساعد في ترتيب المنزل',pts:20,repeat:'daily',ord:1};
+    NEW_REWARDS.forEach((r,i)=>{u['rewards/n'+String(i).padStart(3,'0')]={cat:r[0],e:r[1],name:r[2],cost:r[3],ord:100+i}});
+  }else if(!list(S.rewards).some(r=>r.name.includes('سكويشي'))){
+    u['rewards/sq01']={cat:'toys',e:'🍡',name:'سكويشي (Squishy)',cost:300,ord:150};
+  }
+  list(S.rewards).filter(r=>r.cat==='vip'||r.name.includes('سماعات')).forEach(r=>{u['rewards/'+r.id]=null;u['favs/'+r.id]=null});
+  if((S.seedVer||1)<2){const L=seedLessons(); Object.keys(L).forEach(k=>{if(k==='l1'||k==='l3'||!(S.lessons||{})[k]){const old=(S.lessons||{})[k];u['lessons/'+k]=old?{...L[k],week:old.week,t:old.t,pts:old.pts}:L[k]}})}
+  return u;
+}
+
+/* ============ دروس من ملف lessons.json (يضيفها Claude) ============ */
+let FILE_LESSONS={}, RAW={};
+function mergeFile(){S.lessons={...FILE_LESSONS,...(S.lessons||{})}}
+fetch('lessons.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{FILE_LESSONS=j||{};Object.values(FILE_LESSONS).forEach(l=>l.fromFile=true);if(S&&(S.seeded||!db)){mergeFile();if(!lessonView)render()}}).catch(()=>{});
+
+/* ============ التخزين والمزامنة ============ */
+let db=null, S={}, first=true, prevLog=[], prevMsg=[], online=false, user=null;
+const isParent=()=>!!(user&&user.email&&PARENT_EMAILS.includes(user.email.toLowerCase()));
+const isKid=()=>!!(user&&user.email&&user.email.toLowerCase()===KID_EMAIL);
+const isMember=()=>isParent()||isKid();
+function getDeep(o,p){return p.split('/').reduce((a,k)=>a&&a[k],o)}
+function setDeep(o,p,v){const ks=p.split('/');let a=o;ks.slice(0,-1).forEach(k=>{if(typeof a[k]!=='object'||!a[k])a[k]={};a=a[k]});if(v===null)delete a[ks[ks.length-1]];else a[ks[ks.length-1]]=v}
+function saveLocal(){try{const c={...S,lessons:Object.fromEntries(Object.entries(S.lessons||{}).filter(([k,v])=>!v.fromFile))};localStorage.setItem(LKEY,JSON.stringify(c))}catch(e){}onData()}
+function upd(obj){
+  if(db) return db.ref(ROOT).update(obj).catch(e=>{toast('ليست لديك صلاحية ❌');throw e});
+  Object.entries(obj).forEach(([p,v])=>setDeep(S,p,v)); saveLocal(); return Promise.resolve();
+}
+async function changePoints(delta,{mustHave=false}={}){
+  if(db){
+    if(delta>0&&!isParent()) return false;
+    const r=await db.ref(ROOT+'/points').transaction(v=>{v=v||0; if(mustHave&&v+delta<0) return; return Math.max(0,v+delta)});
+    if(!r.committed) return false;
+    if(delta>0) await db.ref(ROOT+'/earned').transaction(v=>(v||0)+delta);
+    return true;
+  }
+  const v=S.points||0; if(mustHave&&v+delta<0) return false;
+  S.points=Math.max(0,v+delta); if(delta>0) S.earned=(S.earned||0)+delta; saveLocal(); return true;
+}
+function addLog(amt,reason,e,kind){return upd({['log/'+uid()]:{t:Date.now(),amt,reason,e:e||'⭐',kind,by:me()}})}
+
+function start(){
+  if(FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL && window.firebase){
+    firebase.initializeApp(FIREBASE_CONFIG); db=firebase.database();
+    firebase.auth().getRedirectResult().catch(()=>{});
+    db.ref('.info/connected').on('value',x=>{online=!!x.val(); renderSync()});
+    let listening=false;
+    firebase.auth().onAuthStateChanged(u=>{
+      user=u; parentOK=isParent();
+      if(isMember()&&!listening){listening=true;
+        db.ref(ROOT).on('value',snap=>{
+          S=snap.val()||{}; mergeFile();
+          if(!S.seeded&&isParent()){db.ref(ROOT).update(seedData());return}
+          if((S.seedVer||1)<3&&isParent()){db.ref(ROOT).update(migrate());return}
+          onData();
+        });
+      }
+      render();
+    });
+    render();
+  }else{
+    try{S=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){S=null}
+    if(!S){S=seedData();try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+    window.addEventListener('storage',e=>{if(e.key===LKEY){S=JSON.parse(e.newValue||'{}');mergeFile();onData()}});
+    mergeFile(); onData();
+  }
+}
+
+/* ============ الواجهة ============ */
+let tab='home', cat='all', parentOK=false, lessonView=null;
+try{parentOK=sessionStorage.getItem('pOK')==='1'}catch(e){}
+const app=document.getElementById('app');
+function me(){
+  if(user&&user.email){const e=user.email.toLowerCase();if(e===PARENT_EMAILS[0])return'بابا';if(e===PARENT_EMAILS[1]||e===PARENT_EMAILS[2])return'ماما';if(e===KID_EMAIL)return'حمود'}
+  return 'بابا';
+}
+
+function onData(){
+  const logIds=Object.keys(S.log||{}), msgIds=Object.keys(S.msgs||{});
+  if(!first){
+    logIds.filter(i=>!prevLog.includes(i)).forEach(i=>{const l=S.log[i];if(l.kind==='earn'&&tab!=='parent'){celebrate();toast(`+${l.amt} 🪙 ${l.reason}`);bumpCoin()}});
+    msgIds.filter(i=>!prevMsg.includes(i)).forEach(i=>{if(tab!=='parent')toast(`💌 ${S.msgs[i].by}: ${S.msgs[i].text}`)});
+  }
+  prevLog=logIds; prevMsg=msgIds; first=false;
+  if(!lessonView) render();
+}
+function renderSync(){const d=document.getElementById('syncdot');if(d)d.className='dot'+(online?'':' off')}
+
+function header(){
+  const sync=db?`<div class="sync"><i class="dot${online?'':' off'}" id="syncdot"></i>${online?'متّصل':'جارٍ الاتصال…'}</div>`:`<div class="sync"><i class="dot off"></i>نسخة تجريبية</div>`;
+  return `<div class="top"><div class="brand"><div class="avatar av"></div><div><h1>عملات حمود</h1><small>تعلّم وأنجز واجمع العملات!</small></div></div>${sync}</div>`;
+}
+function coinBox(){
+  const L=level();
+  return `<div class="coinbox"><div class="lbl">رصيدك</div><div class="num" id="coinnum"><span class="c">🪙</span>${S.points||0}</div>
+  <div class="lvl">🏅 المستوى ${L.n} · تبقّى ${L.left} عملة للمستوى التالي</div><div class="bar"><i style="width:${L.p}%"></i></div></div>`;
+}
+
+/* ----- الرئيسية ----- */
+function vHome(){
+  const msgs=list(S.msgs).sort((a,b)=>b.t-a.t).slice(0,3);
+  const openTasks=list(S.tasks).filter(t=>t.lastDone!==today()&&t.status!=='pending').length;
+  const newLessons=list(S.lessons).filter(l=>l.week===weekKey()&&!(S.lessonDone||{})[l.id]).length;
+  const pend=list(S.orders).filter(o=>o.status==='pending');
+  const favs=list(S.rewards).filter(r=>(S.favs||{})[r.id]).sort((a,b)=>a.cost-b.cost);
+  return header()+coinBox()+
+  `<div class="sec row" style="gap:10px"><button class="btn v" style="flex:1" onclick="go('learn')">📚 دروس الأسبوع (${newLessons})</button><button class="btn y" style="flex:1" onclick="go('tasks')">🎯 مهام اليوم (${openTasks})</button></div>`+
+  `<div class="sec"><h2>💌 رسائل لك</h2>${msgs.length?'<div class="msgs">'+msgs.map(m=>`<div class="msg"><div class="e">${esc(m.e||'💖')}</div><div><b>${esc(m.text)}</b><small>من ${esc(m.by)} · ${ago(m.t)}</small></div></div>`).join('')+'</div>':'<div class="card empty">ستصلك هنا رسائل جميلة 😍</div>'}</div>`+
+  `<div class="sec"><h2>❤️ هداياي المفضّلة</h2>${favs.length?'<div class="favs">'+favs.map(r=>{const p=S.points||0,can=p>=r.cost;return `<div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="font-size:42px">${esc(r.e)}</div><div style="flex:1"><b>${esc(r.name)}</b><div class="bar dark"><i style="width:${Math.min(100,p/r.cost*100)}%"></i></div><small style="color:var(--muted);font-weight:600">${can?'رصيدك يكفي! 🎉':'تبقّى '+(r.cost-p)+' عملة'} · 🪙 ${r.cost}</small></div>${can?`<button class="btn y" onclick="buy('${r.id}')">اشترِ</button>`:''}</div>`}).join('')+'</div>':'<div class="card empty">اضغط ❤️ على هدية في المتجر لتظهر هنا</div>'}</div>`+
+  (pend.length?`<div class="sec"><h2>⏳ طلباتك</h2>${pend.map(o=>`<div class="order"><div class="em">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>بانتظار أن يسلّمها لك بابا وماما</small></div></div>`).join('')}</div>`:'');
+}
+
+/* ----- تعلّم ----- */
+function lessonRow(l,i){
+  const d=(S.lessonDone||{})[l.id];
+  const st=d?(d.status==='done'?'<span class="done">✅ أنجزته</span>':'<span class="done" style="color:#A87900">⏳ بانتظار الموافقة</span>'):'';
+  return `<div class="lesson c${i%6}" onclick="openLesson('${l.id}')">${st}<div class="tile">${esc(l.e||'📘')}</div><div class="info"><span class="pill">الدرس ${pad2(i+1)} · ${esc(l.subject||'')}</span><b>${esc(l.title)}</b><small>🪙 ${l.pts} عملة عند الإنجاز</small></div><div class="go">◀</div></div>`;
+}
+function vLearn(){
+  if(lessonView) return vLesson();
+  const all=list(S.lessons).sort((a,b)=>(a.t||0)-(b.t||0));
+  const w=weekKey(), cur=all.filter(l=>l.week===w), old=all.filter(l=>l.week!==w).reverse();
+  return header()+`<div class="sec"><h2>📚 دروس هذا الأسبوع</h2>${cur.length?'<div class="lessons">'+cur.map(lessonRow).join('')+'</div>':'<div class="card empty">لا توجد دروس هذا الأسبوع بعد 📭</div>'}</div>`+
+  (old.length?`<div class="sec"><h2>🗂️ دروس سابقة</h2><div class="lessons">${old.map((l,i)=>lessonRow(l,i+cur.length)).join('')}</div></div>`:'')+
+  `<div class="note">ادرس البطاقات، ثم أجب عن أسئلة الاختبار، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`;
+}
+function openLesson(id){const l=S.lessons[id];if(!l)return;lessonView={id,step:'cards',i:0,qi:0,score:0,answered:false,opts:null};render();scrollTo({top:0})}
+function closeLesson(){lessonView=null;render()}
+function vLesson(){
+  const v=lessonView,l=S.lessons[v.id];if(!l){lessonView=null;return vLearn()}
+  const cards=l.cards||[],quiz=l.quiz||[];
+  const head=`<div class="viewer"><div class="head"><button class="iconbtn" onclick="closeLesson()">→</button><h2>${esc(l.e||'')} ${esc(l.title)}</h2></div>`;
+  if(v.step==='cards'){
+    if(!cards.length){v.step='quiz';return vLesson()}
+    const c=cards[v.i];
+    return head+`<div class="flash">${c.e?`<div class="big">${esc(c.e)}</div>`:''}<div class="w">${esc(c.w)}</div><div class="m">${esc(c.m||'')}</div></div>
+    <div class="ctrls"><button class="circ" ${v.i===0?'disabled':''} onclick="lessonView.i--;render()">▶</button><div class="count" dir="ltr">${v.i+1} / ${cards.length}</div>
+    ${v.i<cards.length-1?`<button class="circ" onclick="lessonView.i++;render()">◀</button>`:`<button class="btn v" onclick="startQuiz()">${quiz.length?'ابدأ الاختبار ✏️':'أنهيتُ الدرس ✅'}</button>`}</div></div>`;
+  }
+  if(v.step==='quiz'){
+    const q=quiz[v.qi]; if(!v.opts) v.opts=shuffle([q.a,...(q.o||[])]);
+    return head+`<div class="prog">${quiz.map((_,i)=>`<i class="${i<=v.qi?'on':''}"></i>`).join('')}</div><div class="card"><div class="q">${esc(q.q)}</div>
+    ${v.opts.map((o,i)=>`<button class="opt ${v.answered?(o===q.a?'right':(v.pick===i?'wrong':'')):''}" ${v.answered?'disabled':''} onclick="answer(${i})">${esc(o)}</button>`).join('')}
+    ${v.answered?`<button class="btn v" style="width:100%;margin-top:6px" onclick="nextQ()">${v.qi<quiz.length-1?'السؤال التالي ◀':'عرض النتيجة 🏁'}</button>`:''}</div></div>`;
+  }
+  const d=(S.lessonDone||{})[v.id];
+  const full=v.score===quiz.length;
+  return head+`<div class="flash"><div class="big">${full?'🏆':'🌟'}</div><div class="w">${full?'ممتاز!':'أحسنت!'}</div>
+   <div class="m">${quiz.length?`أجبتَ عن ${v.score} من ${quiz.length} إجابة صحيحة`:'أنهيتَ الدرس'}</div>
+   <p style="font-weight:600;color:var(--muted)">${d?'أُرسلت نتيجتك إلى بابا وماما ⏳':'أرسل نتيجتك إلى بابا وماما لتحصل على 🪙 '+l.pts}</p>
+   <div class="row" style="justify-content:center">${d?'':`<button class="btn" onclick="submitLesson()">أرسل النتيجة 📨</button>`}<button class="btn g" onclick="openLesson('${v.id}')">أعد الدرس 🔁</button></div></div></div>`;
+}
+function startQuiz(){const l=S.lessons[lessonView.id];if(!(l.quiz||[]).length){lessonView.step='result';render();return}Object.assign(lessonView,{step:'quiz',qi:0,score:0,answered:false,opts:null});render()}
+function answer(i){const v=lessonView,q=S.lessons[v.id].quiz[v.qi];v.answered=true;v.pick=i;if(v.opts[i]===q.a){v.score++;coinSound()}render()}
+function nextQ(){const v=lessonView,n=S.lessons[v.id].quiz.length;if(v.qi<n-1){v.qi++;v.answered=false;v.opts=null}else{v.step='result';if(v.score===n)celebrate('🏆')}render()}
+async function submitLesson(){
+  const v=lessonView,l=S.lessons[v.id];
+  if(db&&isParent()){toast('هذا الزر لحمود 🙂 جرّب من حسابه');return}
+  await upd({['lessonDone/'+v.id]:{score:v.score,total:(l.quiz||[]).length,t:Date.now(),status:'pending'}});
+  toast('أرسلنا نتيجتك إلى بابا وماما 📨');render();
+}
+
+/* ----- المتجر ----- */
+function vShop(){
+  const pts=S.points||0;
+  const items=list(S.rewards).filter(r=>cat==='all'||r.cat===cat).sort((a,b)=>(a.cost-b.cost)||(a.ord-b.ord));
+  return header()+coinBox()+`<div class="sec"><h2>🛒 المتجر</h2>
+  <div class="cats">${CATS.map(c=>`<button class="cat ${cat===c.id?'on':''}" onclick="setCat('${c.id}')">${c.e} ${c.name}</button>`).join('')}</div>
+  <div class="grid">${items.map(r=>{const can=pts>=r.cost;const fav=(S.favs||{})[r.id];return `<div class="item"><div class="top2 t-${esc(r.cat)}" style="position:relative"><button class="heart" onclick="toggleFav('${r.id}')">${fav?'❤️':'🤍'}</button>${esc(r.e)}</div><div class="body"><div class="nm">${esc(r.name)}</div><div class="cost">🪙 ${r.cost}</div>
+   <button class="btn ${can?'y':'g'}" ${can?'':'disabled'} onclick="buy('${r.id}')">${can?'اشترِ':'🔒 مقفل'}</button>${can?'':`<div class="need">تبقّى ${r.cost-pts} عملة</div>`}</div></div>`}).join('')||'<div class="empty">لا يوجد شيء هنا</div>'}</div></div>`;
+}
+
+/* ----- المهام ----- */
+function vTasks(){
+  const ts=list(S.tasks).sort((a,b)=>(a.ord||0)-(b.ord||0)); const cols=['#EFE7FF','#FFF6D6','#E2F4FD','#FFE6F0','#E3F8EE','#FFF0DE'];
+  return header()+`<div class="sec"><h2>🎯 مهامك</h2>${ts.length?'<div class="tasks">'+ts.map((t,i)=>{
+    const done=t.lastDone===today(), pend=t.status==='pending';
+    return `<div class="task"><div class="ic" style="background:${cols[i%6]}">${esc(t.e||'🎯')}</div><div class="t">${esc(t.title)}<small>${t.repeat==='daily'?'🔁 كل يوم':'⭐ مرة واحدة'}</small></div><div class="p">+${t.pts}</div>
+    ${done?'<span class="badge ok">تمّت ✅</span>':pend?'<span class="badge wait">بانتظار الموافقة ⏳</span>':`<button class="btn" onclick="doneTask('${t.id}')">أنجزتُها!</button>`}</div>`}).join('')+'</div>':'<div class="card empty">لا توجد مهام الآن 😎</div>'}
+  <div class="note">عندما تُنجز مهمة اضغط «أنجزتُها!»، وعندما يوافق بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div></div>`;
+}
+
+/* ----- السجل ----- */
+function vLog(){
+  const ls=list(S.log).sort((a,b)=>b.t-a.t).slice(0,60);
+  const ords=list(S.orders).sort((a,b)=>b.t-a.t).slice(0,20);
+  return header()+`<div class="sec"><h2>📜 السجل</h2><div class="card">${ls.length?ls.map(l=>`<div class="log"><div style="font-size:24px">${esc(l.e)}</div><div class="d"><b>${esc(l.reason)}</b><small>${esc(l.by||'')} · ${ago(l.t)}</small></div><div class="a ${l.amt>=0?'plus':'minus'}">${l.amt>=0?'+':''}${l.amt}</div></div>`).join(''):'<div class="empty">لا يوجد شيء بعد</div>'}</div></div>`+
+  (ords.length?`<div class="sec"><h2>🎁 مشترياتي</h2><div class="card">${ords.map(o=>`<div class="log"><div style="font-size:24px">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>${ago(o.t)}</small></div><span class="badge ${o.status==='delivered'?'ok':o.status==='pending'?'wait':''}">${o.status==='delivered'?'استلمتُه ✅':o.status==='pending'?'بالانتظار ⏳':'أُلغي'}</span></div>`).join('')}</div></div>`:'');
+}
+
+/* ----- الوالدان ----- */
+let pAmt=20, pReason='', pE='⭐';
+function vParent(){
+  if(db&&!parentOK) return header()+`<div class="pin"><div style="font-size:60px">🔒</div><h2>صفحة الوالدين</h2><p style="color:var(--muted);font-weight:600">هذه الصفحة لبابا وماما فقط 🙂</p></div>`;
+  if(!parentOK) return header()+`<div class="pin"><div style="font-size:60px">🔒</div><h2>صفحة الوالدين</h2><p style="color:var(--muted);font-weight:600">اكتب الرقم السري (في النسخة التجريبية: 1234)</p>
+   <input id="pin" type="password" inputmode="numeric" maxlength="8" onkeyup="if(event.key==='Enter')checkPin()"><br><br><button class="btn y" style="width:100%" onclick="checkPin()">دخول</button></div>`;
+  const pendTasks=list(S.tasks).filter(t=>t.status==='pending');
+  const pendLessons=list(S.lessonDone).filter(d=>d.status==='pending');
+  const orders=list(S.orders).filter(o=>o.status==='pending').sort((a,b)=>a.t-b.t);
+  const rewards=list(S.rewards).sort((a,b)=>(a.cat>b.cat?1:a.cat<b.cat?-1:0)||(a.cost-b.cost));
+  const tasks=list(S.tasks).sort((a,b)=>(a.ord||0)-(b.ord||0));
+  const lessons=list(S.lessons).sort((a,b)=>(b.t||0)-(a.t||0));
+  return `<div class="top"><div class="brand"><div class="avatar" style="background:var(--blue);box-shadow:0 4px 0 #1E93CF">👨‍👩‍👦</div><div><h1>لوحة الوالدين</h1><small>رصيد حمود: 🪙 ${S.points||0}</small></div></div><button class="iconbtn" onclick="lock()">🔓</button></div>
+  ${db?`<div class="note" style="margin:-6px 0 10px">مسجّل الدخول باسم: <b>${me()}</b> (${esc(user&&user.email)})</div>`:''}
+
+  ${(pendTasks.length||orders.length||pendLessons.length)?`<div class="sec"><h2>🔔 بانتظار ردّك</h2>
+   ${pendLessons.map(d=>{const l=(S.lessons||{})[d.id]||{title:'درس محذوف',pts:0};return `<div class="order"><div class="em">${esc(l.e||'📚')}</div><div class="d"><b>${esc(l.title)}</b><small>أنهى الدرس بنتيجة ${d.score} من ${d.total} · +${l.pts}</small></div><button class="btn" onclick="approveLesson('${d.id}')">✅</button><button class="x" onclick="rejectLesson('${d.id}')">✖</button></div>`}).join('')}
+   ${pendTasks.map(t=>`<div class="order"><div class="em">${esc(t.e||'🎯')}</div><div class="d"><b>${esc(t.title)}</b><small>يقول إنه أنجزها · +${t.pts}</small></div><button class="btn" onclick="approveTask('${t.id}')">✅</button><button class="x" onclick="rejectTask('${t.id}')">✖</button></div>`).join('')}
+   ${orders.map(o=>`<div class="order"><div class="em">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>اشتراه بـ ${o.cost} عملة · ${ago(o.t)}</small></div><button class="btn" onclick="deliver('${o.id}')">سلّمتُه</button><button class="x" onclick="refund('${o.id}')">إلغاء</button></div>`).join('')}
+  </div>`:''}
+
+  <div class="parentcols"><div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">➕ أعطِه عملات</h2>
+   <div class="chips">${EARN_PRESETS.map((p,i)=>`<button class="chip ${pReason===p[1]?'on':''}" onclick="preset(${i})">${p[0]} ${p[1]}</button>`).join('')}</div>
+   <input class="f" id="reason" placeholder="السبب… مثلًا: ساعد أخاه" value="${esc(pReason)}" oninput="pReason=this.value">
+   <div class="pts">${[10,20,50,100,200,500].map(n=>`<button class="${pAmt===n?'on':''}" onclick="pAmt=${n};render()">${n}</button>`).join('')}</div>
+   <div class="row"><input class="f" id="amt" type="number" inputmode="numeric" value="${pAmt}" style="flex:1;margin:0" oninput="pAmt=+this.value||0"><button class="btn" onclick="give(1)">➕ إضافة</button><button class="btn r" onclick="give(-1)">➖ خصم</button></div>
+  </div>
+
+  <div class="sec card"><h2 style="font-size:20px;margin-bottom:8px">💌 رسالة تشجيع</h2>
+   <div class="chips">${PRAISE.map((p,i)=>`<button class="chip" onclick="document.getElementById('msg').value=PRAISE[${i}]">${p}</button>`).join('')}</div>
+   <input class="f" id="msg" placeholder="اكتب له كلامًا جميلًا…"><button class="btn p" style="width:100%" onclick="sendMsg()">أرسل 💖</button>
+  </div></div>
+
+  <details class="sec card"><summary>📚 إدارة الدروس (إضافة / حذف)</summary><br>
+   ${lessons.map(l=>`<div class="rw"><div class="em">${esc(l.e||'📘')}</div><div class="nm">${esc(l.title)}<br><small style="color:var(--muted)">${esc(l.subject||'')} · ${l.week===weekKey()?'هذا الأسبوع':'أسبوع '+esc(l.week)} · ${(l.cards||[]).length} بطاقات · ${(l.quiz||[]).length} أسئلة</small></div>${l.fromFile?'<span class="badge">🤖 تلقائي</span>':`<input type="number" value="${l.pts}" onchange="upd({'lessons/${l.id}/pts':+this.value||0})"><button class="x" onclick="delLesson('${l.id}')">🗑</button>`}</div>`).join('')||'<div class="empty">لا توجد دروس</div>'}
+   <br><h3 style="font-size:17px">درس جديد لهذا الأسبوع</h3>
+   <div class="row" style="margin-top:6px"><input class="f" id="le" placeholder="📘" style="width:60px;margin:0;text-align:center"><input class="f" id="lt" placeholder="عنوان الدرس" style="flex:1;margin:0"></div>
+   <div class="row" style="margin-top:8px"><select class="f" id="ls" style="flex:1;margin:0">${SUBJECTS.map(s=>`<option>${s}</option>`).join('')}</select><input class="f" id="lp" type="number" placeholder="العملات" value="30" style="width:100px;margin:0"></div>
+   <label class="l" style="margin-top:10px">البطاقات: كل سطر = الرمز | الكلمة | المعنى</label>
+   <textarea class="f" id="lc" placeholder="🐘 | Elephant | فيل&#10;🦁 | Lion | أسد"></textarea>
+   <label class="l">الأسئلة: كل سطر = السؤال | الإجابة الصحيحة | خطأ | خطأ</label>
+   <textarea class="f" id="lq" placeholder="ما معنى Lion؟ | أسد | فيل | زرافة"></textarea>
+   <button class="btn v" style="width:100%" onclick="addLesson()">أضف الدرس 📚</button>
+  </details>
+
+  <details class="sec card" open><summary>🎯 إدارة المهام (إضافة / حذف)</summary><br>
+   ${tasks.map(t=>`<div class="rw"><div class="em">${esc(t.e||'🎯')}</div><div class="nm">${esc(t.title)}<br><small style="color:var(--muted)">${t.repeat==='daily'?'كل يوم':'مرة واحدة'}</small></div><input type="number" value="${t.pts}" onchange="upd({'tasks/${t.id}/pts':+this.value||0})"><button class="x" onclick="delTask('${t.id}')">🗑</button></div>`).join('')}
+   <br><div class="row"><input class="f" id="te" placeholder="🎯" style="width:60px;margin:0;text-align:center"><input class="f" id="tt" placeholder="المهمة الجديدة" style="flex:1;margin:0"></div>
+   <div class="row" style="margin-top:8px"><input class="f" id="tp" type="number" placeholder="العملات" style="width:100px;margin:0"><select class="f" id="tr" style="flex:1;margin:0"><option value="daily">🔁 كل يوم</option><option value="once">⭐ مرة واحدة</option></select><button class="btn" onclick="addTask()">أضف</button></div>
+  </details>
+
+  <details class="sec card"><summary>🛒 إدارة المتجر (إضافة / حذف / أسعار)</summary><br>
+   ${rewards.map(r=>`<div class="rw"><div class="em">${esc(r.e)}</div><div class="nm">${esc(r.name)}</div><input type="number" value="${r.cost}" onchange="upd({'rewards/${r.id}/cost':+this.value||0})"><button class="x" onclick="delReward('${r.id}')">🗑</button></div>`).join('')}
+   <br><div class="row"><input class="f" id="re" placeholder="🎁" style="width:60px;margin:0;text-align:center"><input class="f" id="rn" placeholder="اسم المكافأة" style="flex:1;margin:0"></div>
+   <div class="row" style="margin-top:8px"><input class="f" id="rc" type="number" placeholder="السعر" style="width:100px;margin:0"><select class="f" id="rcat" style="flex:1;margin:0">${CATS.slice(1).map(c=>`<option value="${c.id}">${c.e} ${c.name}</option>`).join('')}</select><button class="btn" onclick="addReward()">أضف</button></div>
+   <div class="note">عند تغيير السعر يتحدّث عند حمود فورًا.</div>
+  </details>`;
+}
+
+/* ----- العرض ----- */
+function render(){
+  if(db&&!isMember()){
+    document.getElementById('nav').classList.add('hide');
+    app.innerHTML=`<div class="pin"><div class="avatar av" style="width:110px;height:110px;margin:0 auto 14px;border-radius:30px"></div><h1 style="font-size:34px">عملات حمود 🪙</h1>
+     <p style="color:var(--muted);font-weight:600">${user?'هذا البريد ليست له صلاحية:<br>'+esc(user.email):'سجّل الدخول لترى عملاتك'}</p>
+     ${user?'<button class="btn g" style="width:100%" onclick="logout()">تسجيل الخروج</button>':'<button class="btn y" style="width:100%;font-size:18px" onclick="login()">🔐 الدخول بحساب Google</button>'}</div>`;return}
+  document.getElementById('nav').classList.remove('hide');
+  if(db&&!S.seeded&&tab!=='parent'){app.innerHTML=header()+'<div class="card empty" style="margin-top:30px">⏳ يجب أن يدخل بابا أو ماما إلى صفحة الوالدين أول مرة لتجهيز الموقع</div>';return}
+  const kidOnly=!!db&&isKid()&&!isParent();
+  document.querySelector('.nav [data-t=parent]').classList.toggle('hide',kidOnly);
+  if(kidOnly&&tab==='parent') tab='home';
+  app.innerHTML={home:vHome,learn:vLearn,shop:vShop,tasks:vTasks,log:vLog,parent:vParent}[tab]();
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const n=list(S.tasks).filter(t=>t.status==='pending').length+list(S.orders).filter(o=>o.status==='pending').length+list(S.lessonDone).filter(d=>d.status==='pending').length;
+  document.querySelector('.nav [data-t=parent] span').textContent=n?'🔔':'🔒';
+}
+function go(t){tab=t;lessonView=null;render();scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function setCat(c){cat=c;render()}
+
+/* ============ أفعال حمود ============ */
+function buy(id){
+  const r=S.rewards[id]; if(!r)return;
+  modal(`<div class="em">${esc(r.e)}</div><h3>${esc(r.name)}</h3><p>ستدفع 🪙 ${r.cost} عملة. هل أنت متأكد؟</p>
+   <div class="row"><button class="btn y" onclick="confirmBuy('${id}')">نعم، اشترِ! 🛒</button><button class="btn g" onclick="closeModal()">لا</button></div>`);
+}
+async function confirmBuy(id){
+  const r=S.rewards[id]; closeModal();
+  const ok=await changePoints(-r.cost,{mustHave:true});
+  if(!ok){toast('رصيدك لا يكفي 😅');return}
+  await upd({['orders/'+uid()]:{rid:id,name:r.name,e:r.e,cost:r.cost,t:Date.now(),status:'pending'},
+             ['log/'+uid()]:{t:Date.now(),amt:-r.cost,reason:'اشترى: '+r.name,e:r.e,kind:'spend',by:'حمود'}});
+  celebrate(r.e); coinSound();
+  modal(`<div class="em">🎉</div><h3>مبروك!</h3><p>اشتريتَ ${esc(r.name)}<br>سيسلّمها لك بابا وماما قريبًا</p><button class="btn y" onclick="closeModal()">رائع! 😍</button>`);
+}
+function toggleFav(id){const f=(S.favs||{})[id];upd({['favs/'+id]:f?null:true});if(!f)toast('أُضيفت إلى المفضّلة ❤️')}
+function doneTask(id){upd({['tasks/'+id+'/status']:'pending'});toast('أرسلناها إلى بابا وماما ⏳')}
+
+/* ============ أفعال الوالدين ============ */
+function checkPin(){const v=document.getElementById('pin').value;if(v===String((S.settings&&S.settings.pin)||'1234')){parentOK=true;try{sessionStorage.setItem('pOK','1')}catch(e){}render()}else{toast('الرقم غير صحيح ❌')}}
+function lock(){if(db){logout();return}parentOK=false;try{sessionStorage.removeItem('pOK')}catch(e){}go('home')}
+function login(){const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});firebase.auth().signInWithPopup(pr).catch(e=>{if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')firebase.auth().signInWithRedirect(pr);else if(e.code!=='auth/popup-closed-by-user')toast('تعذّر تسجيل الدخول: '+e.code)})}
+function logout(){firebase.auth().signOut();parentOK=false;S={};first=true;go('home')}
+function preset(i){const p=EARN_PRESETS[i];pReason=p[1];pE=p[0];pAmt=p[2];render()}
+async function give(sign){
+  const amt=Math.abs(+document.getElementById('amt').value||0), reason=document.getElementById('reason').value.trim()||(sign>0?'عملات من '+me():'خصم');
+  if(!amt)return;
+  await changePoints(sign*amt);
+  await addLog(sign*amt,reason,sign>0?pE:'➖',sign>0?'earn':'deduct');
+  toast(sign>0?`أُضيفت ${amt} عملة 🪙`:`خُصمت ${amt} عملة`); pReason='';pE='⭐';render();
+}
+async function sendMsg(){const t=document.getElementById('msg').value.trim();if(!t)return;await upd({['msgs/'+uid()]:{text:t,by:me(),t:Date.now(),e:'💖'}});toast('وصلت الرسالة 💌');render()}
+async function approveTask(id){
+  const t=S.tasks[id]; await changePoints(t.pts); await addLog(t.pts,t.title,t.e||'🎯','earn');
+  if(t.repeat==='daily') await upd({['tasks/'+id+'/status']:null,['tasks/'+id+'/lastDone']:today()});
+  else await upd({['tasks/'+id]:null});
+  toast('تمّت الموافقة ✅');
+}
+function rejectTask(id){upd({['tasks/'+id+'/status']:null})}
+async function approveLesson(id){
+  const l=(S.lessons||{})[id], pts=l?l.pts:0;
+  if(pts){await changePoints(pts);await addLog(pts,'أنهى درس: '+l.title,l.e||'📚','earn')}
+  await upd({['lessonDone/'+id+'/status']:'done'}); toast('تمّت الموافقة ✅');
+}
+function rejectLesson(id){ask('رفض النتيجة؟ (يستطيع حمود إعادة الدرس)',()=>upd({['lessonDone/'+id]:null}))}
+function deliver(id){upd({['orders/'+id+'/status']:'delivered'});toast('تمّ التسليم 🎁')}
+function ask(text,fn){window._ask=fn;modal(`<div class="em">❓</div><h3>${esc(text)}</h3><p></p><div class="row"><button class="btn r" onclick="closeModal();window._ask()">نعم</button><button class="btn g" onclick="closeModal()">لا</button></div>`)}
+function refund(id){const o=S.orders[id];ask('إلغاء الطلب وإرجاع '+o.cost+' عملة؟',()=>doRefund(id))}
+async function doRefund(id){const o=S.orders[id];await changePoints(o.cost);await upd({['orders/'+id+'/status']:'cancelled',['log/'+uid()]:{t:Date.now(),amt:o.cost,reason:'أُعيدت العملات: '+o.name,e:'↩️',kind:'refund',by:me()}})}
+function addTask(){const t=tt.value.trim(),p=+tp.value||0;if(!t||!p)return toast('اكتب المهمة وعدد العملات');upd({['tasks/'+uid()]:{e:te.value.trim()||'🎯',title:t,pts:p,repeat:tr.value,ord:Date.now()}})}
+function delTask(id){ask('حذف المهمة؟',()=>upd({['tasks/'+id]:null}))}
+function addReward(){const n=rn.value.trim(),c=+rc.value||0;if(!n||!c)return toast('اكتب الاسم والسعر');upd({['rewards/'+uid()]:{e:re.value.trim()||'🎁',name:n,cost:c,cat:rcat.value,ord:Date.now()}})}
+function delReward(id){ask('حذف المكافأة؟',()=>upd({['rewards/'+id]:null}))}
+function addLesson(){
+  const title=lt.value.trim(); if(!title) return toast('اكتب عنوان الدرس');
+  const split=s=>s.split('|').map(x=>x.trim());
+  const cards=lc.value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const p=split(x);return p.length>=3?{e:p[0],w:p[1],m:p[2]}:p.length===2?{e:'',w:p[0],m:p[1]}:{e:'',w:p[0],m:''}});
+  const quiz=lq.value.split('\n').map(x=>x.trim()).filter(Boolean).map(split).filter(p=>p.length>=3).map(p=>({q:p[0],a:p[1],o:p.slice(2).filter(Boolean)}));
+  if(!cards.length&&!quiz.length) return toast('أضف بطاقة أو سؤالًا واحدًا على الأقل');
+  upd({['lessons/'+uid()]:{title,e:le.value.trim()||'📘',subject:ls.value,pts:+lp.value||0,week:weekKey(),t:Date.now(),cards,quiz}}).then(()=>toast('أُضيف الدرس 📚'));
+}
+function delLesson(id){ask('حذف الدرس؟',()=>upd({['lessons/'+id]:null,['lessonDone/'+id]:null}))}
+
+/* ============ مؤثرات ============ */
+const modalEl=document.getElementById('modal'), mbox=document.getElementById('mbox');
+function modal(h){mbox.innerHTML=h;modalEl.classList.add('on')}
+function closeModal(){modalEl.classList.remove('on')}
+modalEl.onclick=e=>{if(e.target===modalEl)closeModal()};
+let tt_;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt_);tt_=setTimeout(()=>el.classList.remove('on'),2800)}
+function celebrate(extra){const set=['🪙','⭐','🎉','✨','💎',extra||'🪙'];for(let i=0;i<28;i++){const s=document.createElement('div');s.className='fx';s.textContent=set[i%set.length];s.style.left=Math.random()*100+'vw';s.style.top='-40px';s.style.animationDelay=Math.random()*.6+'s';s.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+function bumpCoin(){setTimeout(()=>{const c=document.getElementById('coinnum');if(c)c.classList.add('bump')},50);coinSound()}
+function coinSound(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[988,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.06,a.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.09+.25);o.connect(g);g.connect(a.destination);o.start(a.currentTime+i*.09);o.stop(a.currentTime+i*.09+.3)})}catch(e){}}
+
+['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<300)e.preventDefault();lastTap=n},{passive:false});
+start();
+</script>
+</body>
+</html>
