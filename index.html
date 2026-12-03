@@ -465,6 +465,15 @@ label.l{display:block;font-weight:700;font-size:14px;margin:4px 0}
 .qrec .btn{padding:8px 14px;font-size:15px}.qrec .rectime{font-weight:800;font-size:17px;min-width:42px}
 .qrec .qtip{flex:1;color:var(--muted);font-weight:700;font-size:13px;text-align:left}
 .qrec audio{width:100%;height:36px}.qrec .recafter2 .btn{flex:1}
+.xoinv{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FFE28A,#FFC94A);border-radius:18px;padding:10px 14px;margin:8px 0;font-size:17px;cursor:pointer;box-shadow:0 4px 0 #E0A800;animation:pop .4s}
+.xoinv b{flex:1}.xoinv .btn{padding:6px 12px;font-size:14px}
+.xoscore{display:flex;align-items:center;gap:8px;margin-top:12px}.xoscore>div:not(.vs){flex:1;background:#fff;border-radius:18px;padding:8px;text-align:center;box-shadow:0 3px 0 var(--line)}
+.xoscore>div.on{background:#E9F6FF;box-shadow:0 3px 0 var(--blue)}.xoscore span{font-size:24px}.xoscore b{display:block}.xoscore i{font-style:normal;font-weight:800;font-size:20px}.vs{font-weight:800;color:var(--muted)}
+.xostatus{text-align:center;font-weight:800;font-size:20px;margin:14px 0 10px;min-height:30px}
+.xob{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:0 auto}
+.xoc{aspect-ratio:1;background:#fff;border-radius:22px;font-size:54px;box-shadow:0 5px 0 var(--line);display:flex;align-items:center;justify-content:center}
+.xoc{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:64px;line-height:1}.cx{color:#F0506E}.co{color:#2D9CDB}.xl{font-weight:800;font-size:26px;line-height:1}
+.xoc:disabled{opacity:1}.xoc.win{background:#D4F7E4;box-shadow:0 5px 0 #2ECC8A;animation:pop .5s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -694,8 +703,9 @@ function vHome(){
   const newLessons=list(S.lessons).filter(l=>l.week===weekKey()&&!(S.lessonDone||{})[l.id]).length;
   const pend=list(S.orders).filter(o=>o.status==='pending');
   const favs=list(S.rewards).filter(r=>(S.favs||{})[r.id]).sort((a,b)=>a.cost-b.cost);
-  return header()+presenceBar()+coinBox()+
-  `<div class="sec row" style="gap:10px"><button class="btn v" style="flex:1" onclick="go('learn')">📚 دروس الأسبوع (${newLessons})</button><button class="btn y" style="flex:1" onclick="go('tasks')">🎯 مهام اليوم (${openTasks})</button></div>`+
+  return header()+presenceBar()+xoInvite()+coinBox()+
+  `<div class="sec row" style="gap:10px"><button class="btn v" style="flex:1" onclick="go('learn')">📚 دروس الأسبوع (${newLessons})</button><button class="btn y" style="flex:1" onclick="go('tasks')">🎯 مهام اليوم (${openTasks})</button></div>
+  <button class="btn b" style="width:100%;margin-top:10px" onclick="go('xo')">🎮 العب XO مع ${myRole()==='hamood'?'بابا وماما':'حمود'}</button>`+
   `<div class="sec"><h2>💌 رسائل لك</h2>${msgs.length?'<div class="msgs">'+msgs.map(m=>`<div class="msg"><div class="e">${esc(m.e||'💖')}</div><div><b>${esc(m.text)}</b><small>من ${esc(who(m.by))} · ${ago(m.t)}</small></div></div>`).join('')+'</div>':'<div class="card empty">ستصلك هنا رسائل جميلة 😍</div>'}</div>`+
   `<div class="sec"><h2>❤️ هداياي المفضّلة</h2>${favs.length?'<div class="favs">'+favs.map(r=>{const p=S.points||0,can=p>=r.cost;return `<div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="font-size:42px">${esc(r.e)}</div><div style="flex:1"><b>${esc(r.name)}</b><div class="bar dark"><i style="width:${Math.min(100,p/r.cost*100)}%"></i></div><small style="color:var(--muted);font-weight:600">${can?'رصيدك يكفي! 🎉':'تبقّى '+(r.cost-p)+' عملة'} · 🪙 ${r.cost}</small></div>${can?`<button class="btn y" onclick="buy('${r.id}')">اشترِ</button>`:''}</div>`}).join('')+'</div>':'<div class="card empty">اضغط ❤️ على هدية في المتجر لتظهر هنا</div>'}</div>`+
   (pend.length?`<div class="sec"><h2>⏳ طلباتك</h2>${pend.map(o=>`<div class="order"><div class="em">${esc(o.e)}</div><div class="d"><b>${esc(o.name)}</b><small>بانتظار أن يسلّمها لك بابا وماما</small></div></div>`).join('')}</div>`:'');
@@ -712,11 +722,12 @@ function vLearn(){
   if(quranView) return vSurah();
   if(lessonView) return vLesson();
   const all=list(S.lessons).sort((a,b)=>(a.t||0)-(b.t||0));
-  const cur=all.filter(l=>l.levels).sort((a,b)=>a.ord-b.ord), extra=all.filter(l=>!l.levels);
+  const LD=S.lessonDone||{},solved=l=>!!LD[l.id];
+  const cur=all.filter(l=>l.levels&&!solved(l)).sort((a,b)=>a.ord-b.ord), extra=all.filter(l=>!l.levels&&!solved(l)), nSolved=all.filter(solved).length;
   let n=0;
   const worlds=Object.entries(SUBJ).map(([k,sj])=>{const ls=cur.filter(l=>l.subj===k);if(!ls.length)return'';
     return `<div class="world ${sj.cls}"><h3>${sj.e} عالم ${sj.name}</h3><div class="lessons">${ls.map(l=>lessonRow(l,n++)).join('')}</div></div>`}).join('');
-  return header()+`<div class="sec"><h2>📚 دروس هذا الأسبوع</h2>${worlds||'<div class="card empty">لا توجد دروس بعد 📭</div>'}</div>`+
+  return header()+`<div class="sec"><h2>📚 دروس هذا الأسبوع</h2>${worlds||(nSolved?'<div class="card empty">🎉 أحسنت! أنهيتَ كل دروس الأسبوع</div>':'<div class="card empty">لا توجد دروس بعد 📭</div>')}</div>`+
   (extra.length?`<div class="sec"><h2>🗂️ دروس إضافية</h2><div class="lessons">${extra.map(l=>lessonRow(l,n++)).join('')}</div></div>`:'')+
   `<div class="note">العب مهمات كل درس واجمع النجوم ⭐، وبعد موافقة بابا أو ماما تُضاف العملات إلى رصيدك 🪙</div>`+vAmma();
 }
@@ -786,6 +797,62 @@ function vLog(){
 }
 
 
+
+
+/* ======================= لعبة XO ======================= */
+const XO_LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function xoSide(){return myRole()==='hamood'?'h':'p'}
+function xoName(side,x){const kid=myRole()==='hamood';if(side==='h')return kid?'أنت':'حمود';const r=x&&x.p;if(!r)return kid?'بابا أو ماما':'الوالدين';if(r===myRole())return 'أنت';return kid?(r==='mama'?'ماما':'بابا'):(r==='mama'?'أم حمود':'أبو حمود')}
+function xoTx(fn){
+  if(db) return db.ref(ROOT+'/xo').transaction(fn).catch(()=>toast('لم يصل، حاول مرة أخرى'));
+  const r=fn(S.xo?JSON.parse(JSON.stringify(S.xo)):null);if(r!==undefined){S.xo=r;saveLocal()}return Promise.resolve();
+}
+function xoNew(){
+  const me_=myRole(),par=!db||(me_&&me_!=='hamood');
+  xoTx(x=>{x=x||{};const start=x.start==='h'?'p':'h';
+    return {b:'.........',start,turn:start,p:par?(db?me_:'baba'):(x.p||null),st:par?'play':'wait',w:null,line:null,sc:x.sc||{h:0,p:0},by:me_||'baba',t:Date.now()}});
+  go('xo');
+}
+function xoJoin(){const me_=myRole();xoTx(x=>{if(!x)return;x.p=me_;x.st='play';x.t=Date.now();return x});go('xo')}
+function xoMove(i){
+  const side=db?xoSide():(S.xo&&S.xo.turn);
+  if(db&&trial()&&myRole()==='hamood')return;
+  xoTx(x=>{if(!x||x.st!=='play'||x.turn!==side||x.b[i]!=='.')return;
+    if(db&&side==='p'&&x.p!==myRole())return;
+    const ch=side==='h'?'X':'O';x.b=x.b.slice(0,i)+ch+x.b.slice(i+1);
+    const L=XO_LINES.find(l=>l.every(k=>x.b[k]===ch));
+    if(L){x.st='end';x.w=side;x.line=L;x.sc=x.sc||{h:0,p:0};x.sc[side]=(x.sc[side]||0)+1}
+    else if(!x.b.includes('.')){x.st='end';x.w='d'}
+    else x.turn=side==='h'?'p':'h';
+    x.t=Date.now();return x});
+}
+let xoSeen=null;
+function xoInvite(){
+  const x=S.xo;if(!db||!x||tab==='xo')return'';const me_=myRole(),fresh=Date.now()-(x.t||0)<30*60000;
+  if(!fresh||x.st==='end')return'';
+  if(me_!=='hamood'&&x.st==='wait')return `<div class="xoinv" onclick="xoJoin()">🎮 <b>حمود يدعوك للعب XO</b><span class="btn">العب الآن</span></div>`;
+  if(me_==='hamood'&&x.st==='play'&&x.by!=='hamood')return `<div class="xoinv" onclick="go('xo')">🎮 <b>${x.p==='mama'?'ماما':'بابا'} ${x.p==='mama'?'تدعوك':'يدعوك'} للعب XO</b><span class="btn">العب الآن</span></div>`;
+  if(x.st==='play'&&(me_==='hamood'||x.p===me_)&&x.turn===xoSide())return `<div class="xoinv" onclick="go('xo')">🎮 <b>دورك في لعبة XO!</b><span class="btn">العب</span></div>`;
+  return'';
+}
+function vXO(){
+  const x=S.xo,me_=myRole(),side=db?xoSide():(x&&x.turn);
+  const top=`<div class="viewer"><div class="head"><button class="iconbtn" onclick="go('home')">→</button><h2>🎮 لعبة XO</h2></div>`;
+  if(!x) return top+`<div class="card empty" style="margin-top:14px">العب XO مع ${me_==='hamood'?'بابا أو ماما':'حمود'}، كل واحد من جهازه 📱</div><button class="btn y" style="width:100%;margin-top:12px" onclick="xoNew()">🎮 ابدأ لعبة جديدة</button></div>`;
+  const sc=x.sc||{h:0,p:0};
+  let status='';
+  if(x.st==='wait') status=me_==='hamood'?'⏳ أرسلنا الدعوة… ننتظر بابا أو ماما':`<button class="btn" onclick="xoJoin()">🎮 انضم للعب مع حمود</button>`;
+  else if(x.st==='play'){
+    const mine=!db||(x.turn===side&&(side==='h'||x.p===me_));
+    status=!db?`دور ${x.turn==='h'?'حمود (X)':'بابا (O)'}`:mine?'👆 دورك! اختر مربعًا':(side==='p'&&x.p!==me_)?`👀 ${xoName('p',x)} ${x.p==='mama'?'تلعب':'يلعب'} الآن`:`⏳ دور ${xoName(x.turn,x)}…`;
+  } else status=x.w==='d'?'🤝 تعادل!':(x.w===side&&db&&(side==='h'||x.p===me_))?'🎉 فزت!':`🏆 ${x.w==='h'?(me_==='hamood'?'أنت':'حمود'):xoName('p',x)} ${x.w==='p'&&x.p==='mama'?'فازت':'فاز'}!`;
+  if(x.st==='end'&&xoSeen!==x.t){xoSeen=x.t;if(x.w===side||!db)setTimeout(celebrate,100)}
+  const cell=(c,i)=>`<button class="xoc ${x.line&&x.line.includes(i)?'win':''} ${c==='X'?'cx':c==='O'?'co':''}" onclick="xoMove(${i})" ${c!=='.'||x.st!=='play'?'disabled':''}>${c==='X'?'X':c==='O'?'O':''}</button>`;
+  return top+`<div class="xoscore"><div class="${x.turn==='h'&&x.st==='play'?'on':''}"><span class="xl cx">X</span><b>${me_==='hamood'?'أنت':'حمود'}</b><i>${Z(sc.h||0)}</i></div><div class="vs">ضد</div><div class="${x.turn==='p'&&x.st==='play'?'on':''}"><span class="xl co">O</span><b>${db?(me_==='hamood'?xoName('p',x):(x.p&&x.p!==me_?xoName('p',x):'أنت')):'بابا'}</b><i>${Z(sc.p||0)}</i></div></div>
+   <div class="xostatus">${status}</div>
+   <div class="xob">${x.b.split('').map(cell).join('')}</div>
+   <button class="btn ${x.st==='end'?'y':'g'}" style="width:100%;margin-top:14px" onclick="${x.st==='end'?'xoNew()':"ask('تبدأ لعبة جديدة؟',xoNew)"}">🔁 لعبة جديدة</button></div>`;
+}
 
 /* ======================= جزء عمّ ======================= */
 const QURAN_PTS=50; let AMMA=null, quranView=null, ammaLoading=false;
@@ -908,7 +975,7 @@ function vParent(){
   const nPend=pendTasks.length+pendLessons.length+orders.length, nRec=list(S.recordings).length;
   const L=Object.keys(CURRICULUM),doneL=L.filter(id=>(S.lessonDone||{})[id]).length,stars=L.reduce((a,id)=>a+starsOf(id),0);
   const head=`<div class="top"><div class="brand"><div class="avatar" style="background:var(--blue);box-shadow:0 4px 0 #1E93CF">👨‍👩‍👦</div><div><h1>لوحة الوالدين</h1><small>${db?V('مسجّل الدخول: ','مسجّلة الدخول: ')+who(me()):'نسخة تجريبية'}</small></div></div><button class="iconbtn" onclick="lock()">🔓</button></div>
-  ${presenceBar()}
+  ${presenceBar()}${xoInvite()}
   <div class="pbal" onclick="setPtab('coins')"><div><small>رصيد حمود</small><b>🪙 ${S.points?S.points:Z(0)}</b></div><div class="prk">${level().e} ${level().name}<small>المستوى ${ar(level().n)}</small></div></div>
   <div class="ptabs">${PTABS.map(([k,e,n])=>{const c=k==='pending'?nPend:0;return `<button class="${ptab===k?'on':''}" onclick="setPtab('${k}')"><span>${e}</span>${n}${c?`<i>${ar(c)}</i>`:''}</button>`}).join('')}</div>`;
   let body='';
@@ -977,8 +1044,8 @@ function render(){
   const kidOnly=!!db&&isKid()&&!isParent();
   document.querySelector('.nav [data-t=parent]').classList.toggle('hide',kidOnly);
   if(kidOnly&&tab==='parent') tab='home';
-  app.innerHTML={home:vHome,learn:vLearn,shop:vShop,tasks:vTasks,log:vLog,badges:vBadges,parent:vParent}[tab]();
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===(tab==='badges'?'home':tab)));
+  app.innerHTML={home:vHome,learn:vLearn,shop:vShop,tasks:vTasks,log:vLog,badges:vBadges,parent:vParent,xo:vXO}[tab]();
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===(tab==='badges'||tab==='xo'?'home':tab)));
   const n=list(S.tasks).filter(t=>t.status==='pending').length+list(S.orders).filter(o=>o.status==='pending').length+list(S.lessonDone).filter(d=>d.status==='pending').length;
   document.querySelector('.nav [data-t=parent] span').textContent=n?'🔔':'🔒';
 }
